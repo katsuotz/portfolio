@@ -6,11 +6,9 @@
   "scripts": {
     "dev": "NODE_OPTIONS='--max-old-space-size=4096' next dev -p 8081 --turbopack",
     "build": "next build",
-    "start": "next start",
     "format": "oxfmt . --write",
     "lint": "oxlint --type-aware --type-check",
     "lint:fix": "oxlint --type-aware --type-check --fix",
-    "start-server": "bunx next start -p 2006",
     "prepare": "husky"
   },
   "dependencies": {
