@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Portfolio
 
-## Getting Started
+Muhammad Irfan Fakhri's personal portfolio, built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS 4. The site is statically exported, so production is served as static files without a Node.js runtime.
 
-First, install dependencies:
+## Stack
+
+- Next.js 16 App Router with `output: 'export'`
+- React 19 + TypeScript
+- Tailwind CSS 4 with shadcn-style primitives (`components/ui/`)
+- GSAP and Swiper for motion and carousels
+- Bun as the package manager and runtime
+
+## Getting started
 
 ```bash
 bun install
-```
-
-Then run the development server:
-
-```bash
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The dev server runs Turbopack on <http://localhost:8081>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Command                | Description                                      |
+| ---------------------- | ------------------------------------------------ |
+| `bun dev`              | Start the Turbopack dev server on port 8081      |
+| `bun run build`        | Build the static export into `out/`              |
+| `bun run lint`         | Type-aware Oxlint + TypeScript checks            |
+| `bunx oxfmt <files>`   | Format changed files with oxfmt                  |
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- `app/` — App Router pages, layouts, metadata, and global styles
+- `components/home/` — homepage and shared portfolio sections
+- `components/ui/` — shared Radix/shadcn-style primitives
+- `context/` and `hooks/` — client-side state and reusable hooks
+- `lib/` — shared utilities, including `cn()` for Tailwind classes
+- `public/` — static assets referenced with root-relative paths
