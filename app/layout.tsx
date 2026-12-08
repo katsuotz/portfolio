@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   description:
     'Experienced full-stack developer with over 7 years of industry expertise, actively engaged in startups and freelancing on side projects.',
   keywords:
-    'web design, web, web apps, html, css, js, ts, node.js, next, vue, react, go, golang, php, laravel, mongodb, sql, mysql, postgre',
+    'web design, web apps, html, css, javascript, typescript, next.js, react, vue, node.js, go, golang, php, laravel, mongodb, sql, mysql, postgresql, tailwindcss, gsap',
   authors: [{ name: 'Muhammad Irfan Fakhri' }, { name: 'Katsuotz' }],
   robots: {
     index: true,
