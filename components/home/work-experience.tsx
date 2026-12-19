@@ -1,8 +1,6 @@
 import WorkExperienceItem, {
   WorkExperienceType,
 } from '@/components/home/work-experience-item'
-import { cn } from '@/lib/utils'
-import { editorialType } from '@/lib/editorial-typography'
 
 export default function WorkExperience() {
   const experiences: WorkExperienceType[] = [
@@ -154,21 +152,12 @@ export default function WorkExperience() {
   return (
     <section
       id="experience"
-      className="mx-auto w-full max-w-[1440px] scroll-mt-24 border-t border-[var(--home-line)] px-5 py-20 md:px-8 md:py-28 lg:px-16"
+      className="mx-auto w-full max-w-[1440px] scroll-mt-24 px-5 py-10 md:px-8 md:py-14 lg:px-16"
     >
-      <div className="mb-[clamp(3rem,7vw,6rem)] grid max-w-[72rem] gap-[clamp(1.5rem,4vw,3rem)]">
-        <h2 className="max-w-[14ch] font-[family-name:var(--font-home-display)] text-[clamp(2.65rem,7vw,6rem)] leading-[0.94] font-normal tracking-[-0.04em] text-[var(--home-ink)]">
-          Built with teams across borders.
+      <div className="mb-6">
+        <h2 className="font-[family-name:var(--font-home-display)] text-[clamp(2.15rem,6vw,6rem)] leading-[1.08] font-medium tracking-[-0.04em] uppercase">
+          Experience
         </h2>
-        <p
-          className={cn(
-            editorialType.body,
-            'font-light text-[var(--home-muted)] md:col-start-2 lg:col-auto'
-          )}
-        >
-          Product engineering experience spanning AI, logistics, agritech,
-          localization, education, and custom enterprise software.
-        </p>
       </div>
 
       <div className="border-y border-[var(--home-line)]">

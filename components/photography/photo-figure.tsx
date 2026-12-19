@@ -7,7 +7,6 @@ import { cn } from '@/lib/utils'
 type PhotoFigureProps = {
   photo: PhotographyPhoto
   href?: string
-  index?: number
   priority?: boolean
   className?: string
 }
@@ -15,7 +14,6 @@ type PhotoFigureProps = {
 export default function PhotoFigure({
   photo,
   href,
-  index,
   priority = false,
   className,
 }: PhotoFigureProps) {
@@ -37,27 +35,20 @@ export default function PhotoFigure({
         <Link
           href={href}
           aria-label={`View ${photo.caption} in the photography gallery`}
-          className="block border border-[var(--home-line)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--home-accent)]"
+          className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--home-accent)]"
         >
           {image}
         </Link>
       ) : (
-        <div className="border border-[var(--home-line)]">{image}</div>
+        image
       )}
-      <figcaption className="mt-3 flex items-start justify-between gap-4 border-t border-[var(--home-line)] pt-3 text-[var(--home-muted)]">
-        <span className={cn(editorialType.secondary, 'font-light')}>
-          {photo.caption}
-        </span>
-        {index !== undefined && (
-          <span
-            className={cn(
-              editorialType.micro,
-              'shrink-0 font-[family-name:var(--font-home-mono)] tracking-[0.1em] text-[var(--home-accent)] uppercase'
-            )}
-          >
-            {String(index).padStart(2, '0')}
-          </span>
+      <figcaption
+        className={cn(
+          editorialType.secondary,
+          'mt-3 font-light text-[var(--home-muted)]'
         )}
+      >
+        {photo.caption}
       </figcaption>
     </figure>
   )

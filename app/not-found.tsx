@@ -1,3 +1,4 @@
+import Engraving from '@/components/home/engraving'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import EditorialShell from '@/components/home/editorial-shell'
@@ -15,7 +16,10 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <EditorialShell route="not-found">
-      <section className="mx-auto flex min-h-[72vh] w-full max-w-[1440px] flex-col justify-center px-5 py-24 sm:px-8 lg:px-16">
+      <section className="relative isolate flex min-h-[72svh] w-full flex-col items-center justify-center overflow-hidden text-center px-5 py-24 sm:px-8 lg:px-16">
+        <div className="absolute inset-0 -z-10 -scale-y-100 skew-x-6">
+          <Engraving />
+        </div>
         <p
           className={cn(
             'font-[family-name:var(--font-home-mono)] uppercase tracking-[0.18em] text-[var(--home-accent)]',
@@ -24,12 +28,12 @@ export default function NotFound() {
         >
           Error / 404
         </p>
-        <h1 className="mt-6 max-w-5xl text-balance font-[family-name:var(--font-home-display)] text-[clamp(4rem,10vw,6rem)] leading-[0.82] font-normal tracking-[-0.04em] text-[var(--home-ink)]">
+        <h1 className="mt-6 md:max-w-[46vw] text-balance font-[family-name:var(--font-home-display)] text-[clamp(2.6rem,6vw,6rem)] leading-[1.1] font-medium uppercase tracking-[-0.04em] text-[var(--home-ink)]">
           Page not found.
         </h1>
         <p
           className={cn(
-            'mt-8 max-w-xl text-[var(--home-muted)]',
+            'mt-8 max-w-[32ch] text-[var(--home-muted)]',
             editorialType.body
           )}
         >

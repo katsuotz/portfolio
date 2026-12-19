@@ -111,6 +111,7 @@ body {
 }
 html:has(.home-editorial) {
   color-scheme: light;
+  scrollbar-color: var(--color-muted) var(--color-paper);
 }
 html[data-home-theme='dark']:has(.home-editorial) {
   color-scheme: dark;
@@ -162,7 +163,7 @@ html:has(.home-editorial) body {
   --home-footer-hover-bg: var(--color-accent-ink);
   --home-footer-hover-ink: var(--color-accent);
   min-height: 100vh;
-  font-variant-numeric: oldstyle-nums;
+  font-variant-numeric: lining-nums;
 }
 .home-editorial :is(h1, h2, h3, h4, h5, h6) {
   min-width: 0;
@@ -245,7 +246,9 @@ html:has(.home-editorial) body {
 
 /* Legacy log presentation. */
 .log {
-  @apply rounded-lg p-4 font-mono dark:text-gray-300;
+  @apply rounded-lg p-4 dark:text-gray-300;
+  font-family: ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
 }
 .log p,
 .log img {

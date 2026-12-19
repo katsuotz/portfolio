@@ -103,13 +103,13 @@ export default function ShowcaseItem({ showcase }: { showcase: ShowcaseType }) {
           ))}
         {!showcase.livePreview && showcase.image && (
           <Image
-            loading="lazy"
+            loading="eager"
             src={showcase.image}
             alt={showcase.name}
-            width={480}
-            height={480}
+            width={2800}
+            height={1260}
             unoptimized={true}
-            className="h-full w-full object-contain transition-transform duration-500 md:group-hover/showcase:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none"
+            className="h-auto w-full object-contain transition-transform duration-500 md:group-hover/showcase:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none"
           />
         )}
 

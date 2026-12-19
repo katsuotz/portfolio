@@ -34,69 +34,77 @@ export default function WorkExperienceItem({
 }) {
   if (variant === 'compact') {
     return (
-      <article className="grid grid-cols-1 items-start gap-3 border-t border-[var(--home-subtle-line)] py-6 md:grid-cols-2 md:gap-x-8 md:gap-y-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-x-10 xl:py-7">
-        <div className="flex items-center gap-3">
-          <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden border border-[var(--home-line)] bg-[var(--home-panel-tint)] p-1.5">
-            <Image
-              loading="lazy"
-              src={experience.logo}
-              alt=""
-              width={44}
-              height={44}
-              className={cn(
-                'block max-h-full max-w-full object-contain',
-                experience.logoClassName
-              )}
-            />
-          </div>
-          <div className="min-w-0">
-            <h3 className="text-base font-medium xl:text-lg">
-              {experience.company}
-            </h3>
-            <span
-              className={cn(
-                editorialType.secondary,
-                'font-light text-[var(--home-muted)]'
-              )}
-            >
-              {experience.country} · {statusLabels[experience.status]}
-            </span>
-          </div>
-        </div>
-        <div className="font-[family-name:var(--font-home-mono)] text-[var(--home-muted)]">
-          {experience.position.map((position) => (
-            <p
-              className="flex flex-col"
-              key={`${position.title}-${position.date}`}
-            >
-              <strong
+      <details className="group border-b border-[var(--home-line)] last:border-b-0">
+        <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-3 py-4 md:grid-cols-[1fr_1fr_auto] md:gap-x-8 [&::-webkit-details-marker]:hidden">
+          <div className="flex items-center gap-3">
+            <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden border border-[var(--home-line)] bg-white p-1">
+              <Image
+                loading="lazy"
+                src={experience.logo}
+                alt=""
+                width={44}
+                height={44}
                 className={cn(
-                  editorialType.card,
-                  'font-medium font-[family-name:var(--font-home-sans)] text-[var(--home-ink)]'
+                  'block max-h-full max-w-full object-contain',
+                  experience.logoClassName
                 )}
-              >
-                {position.title}
-              </strong>
+              />
+            </div>
+            <div className="min-w-0">
+              <h3 className="text-base font-medium xl:text-lg">
+                {experience.company}
+              </h3>
               <span
                 className={cn(
-                  editorialType.micro,
-                  'font-[family-name:var(--font-home-mono)] text-[var(--home-muted)]'
+                  editorialType.secondary,
+                  'font-light text-[var(--home-muted)]'
                 )}
               >
-                {position.date}
+                {experience.country} · {statusLabels[experience.status]}
               </span>
-            </p>
-          ))}
-        </div>
+            </div>
+          </div>
+          <div className="font-[family-name:var(--font-home-mono)] text-[var(--home-muted)] max-md:col-start-1 max-md:pl-12">
+            {experience.position.map((position) => (
+              <p
+                className="flex flex-col lg:flex-row lg:items-baseline lg:justify-between lg:gap-3"
+                key={`${position.title}-${position.date}`}
+              >
+                <strong
+                  className={cn(
+                    editorialType.card,
+                    'font-medium font-[family-name:var(--font-home-sans)] text-[var(--home-ink)]'
+                  )}
+                >
+                  {position.title}
+                </strong>
+                <span
+                  className={cn(
+                    editorialType.micro,
+                    'font-[family-name:var(--font-home-mono)] text-[var(--home-muted)]'
+                  )}
+                >
+                  {position.date}
+                </span>
+              </p>
+            ))}
+          </div>
+          <span
+            aria-hidden="true"
+            className="col-start-2 row-start-1 text-2xl group-open:rotate-45 md:col-start-3"
+          >
+            +
+          </span>
+        </summary>
         <p
           className={cn(
             editorialType.card,
-            'font-light text-[var(--home-muted)] md:col-span-2 lg:col-span-1'
+            'max-w-[68ch] pb-6 text-[var(--home-muted)] md:ml-auto md:w-1/2'
           )}
         >
           {experience.description}
         </p>
-      </article>
+      </details>
     )
   }
 
