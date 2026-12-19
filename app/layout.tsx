@@ -26,7 +26,7 @@ const homeThemeInitializer = `
     document.documentElement.dataset.homeTheme = homeTheme;
     document.documentElement.classList.toggle('dark', homeTheme === 'dark');
     const favicon = document.getElementById('theme-favicon');
-    if (favicon) favicon.setAttribute('href', homeTheme === 'dark' ? '/favicon-dark.svg?v=3' : '/favicon-light.svg?v=3');
+    if (favicon) favicon.setAttribute('href', homeTheme === 'dark' ? '/favicon-dark.svg?v=5' : '/favicon-light.svg?v=5');
   } catch {
     document.documentElement.dataset.homeTheme = 'light';
     document.documentElement.classList.remove('dark');
@@ -158,7 +158,7 @@ export default function RootLayout({
           id="theme-favicon"
           rel="icon"
           type="image/svg+xml"
-          href="/favicon-light.svg?v=3"
+          href="/favicon-light.svg?v=5"
         />
         <script
           id="home-theme-initializer"

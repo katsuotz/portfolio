@@ -1,6 +1,5 @@
-'use client'
-
 import ProjectItem, { ProjectType } from '@/components/home/project-item'
+import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { editorialType } from '@/lib/editorial-typography'
@@ -22,7 +21,12 @@ export default function Project({
       tag: 'AI',
       description:
         'A no-code platform for building and running AI-powered business workflows via a visual drag-and-drop builder.',
-      image: '/project/shieldbase.webp',
+      image: {
+        alt: 'Shieldbase workflow editor with connected steps for staff onboarding',
+        src: '/project/shieldbase.webp',
+        width: 1419,
+        height: 720,
+      },
       highlight: true,
     },
     {
@@ -32,7 +36,12 @@ export default function Project({
       tag: 'Agritech',
       description:
         'A platform to manage orders from quotation to logistics, inbound, and grading.',
-      image: '/project/farmbyte_oms.webp',
+      image: {
+        alt: 'FarmByte order list with filters and a table of order details',
+        src: '/project/farmbyte_oms.webp',
+        width: 902,
+        height: 720,
+      },
       highlight: true,
     },
     {
@@ -42,7 +51,12 @@ export default function Project({
       tag: 'Education',
       description:
         'An all-in-one web app for students in West Java, enabling seamless high school registration by providing a user-friendly platform with over 1 million users.',
-      image: '/project/ppdb-1.webp',
+      image: {
+        alt: 'West Java admissions sign-in form with username and password fields',
+        src: '/project/ppdb-1.webp',
+        width: 856,
+        height: 609,
+      },
       highlight: true,
     },
     {
@@ -52,7 +66,12 @@ export default function Project({
       tag: 'Logistics',
       description:
         'A logistics CMS that manages first-mile pickup, middle-mile, and last-mile delivery to ensure smooth and reliable operations.',
-      image: '/project/paxel-cms.webp',
+      image: {
+        alt: 'Paxel task list with status indicators and filters',
+        src: '/project/paxel-cms.webp',
+        width: 1025,
+        height: 744,
+      },
       highlight: true,
     },
     {
@@ -62,7 +81,12 @@ export default function Project({
       tag: 'AI',
       description:
         'A project to Transcribe Audio/Video to Text with AI Technology.',
-      image: '/project/transkripid.webp',
+      image: {
+        alt: 'Transkrip.id transcription page with an audio upload area and supported platforms',
+        src: '/project/transkripid.webp',
+        width: 1424,
+        height: 720,
+      },
       url: 'https://transkrip.id/',
       highlight: true,
     },
@@ -73,7 +97,12 @@ export default function Project({
       tag: 'Portfolio',
       description:
         'A single page portfolio website for Professional Esports Dota 2 Player.',
-      image: '/project/dreamocel-web.jpg',
+      image: {
+        alt: 'Dreamocel portfolio opening with a portrait of the player in a team jersey',
+        src: '/project/dreamocel-web.jpg',
+        width: 1447,
+        height: 720,
+      },
       url: 'https://dreamocel.katsuotz.com/',
       highlight: true,
     },
@@ -84,7 +113,12 @@ export default function Project({
       tag: 'Politics',
       description:
         'UI Slicing Web App for analyzing political election data, offering insights into candidate historical data.',
-      image: '/project/cek-reputasi-1.webp',
+      image: {
+        alt: 'Cek Reputasi analysis results with a circular score and progress bars',
+        src: '/project/cek-reputasi-1.webp',
+        width: 1350,
+        height: 950,
+      },
     },
     {
       logo: '/project/sgara-book.webp',
@@ -93,7 +127,12 @@ export default function Project({
       tag: 'Agritech',
       description:
         'An AI-driven farm management system to monitor farms on a daily basis from day one to harvest.',
-      image: '/project/sgara-book-1.webp',
+      image: {
+        alt: 'Sgara Book dashboard with pond records and a sidebar menu',
+        src: '/project/sgara-book-1.webp',
+        width: 1074,
+        height: 720,
+      },
       url: 'https://book.sgara.id/',
       highlight: true,
     },
@@ -104,7 +143,12 @@ export default function Project({
       tag: 'Education',
       description:
         'A customizable LMS designed for students and lecturers in ITB (Bandung Institute of Technology).',
-      image: '/project/edunex-1.webp',
+      image: {
+        alt: 'Edunex sign-in screen beside a campus illustration',
+        src: '/project/edunex-1.webp',
+        width: 1282,
+        height: 676,
+      },
       url: 'https://edunex.itb.ac.id/',
       highlight: true,
     },
@@ -115,7 +159,12 @@ export default function Project({
       tag: 'Education',
       description:
         'A web app for managing Unikom students who have taken a network class.',
-      image: '/project/ccna.webp',
+      image: {
+        alt: 'Cisco Network Education sign-in form for a school account',
+        src: '/project/ccna.webp',
+        width: 817,
+        height: 438,
+      },
     },
     {
       logo: '/achievement/kemdikbud.webp',
@@ -124,7 +173,12 @@ export default function Project({
       tag: 'Education',
       description:
         'A 3d virtual showcase exhibition in Ministry of Education and Culture Indonesia yearly event for Vocational School.',
-      image: '/project/virtual-exhibition.webp',
+      image: {
+        alt: 'Virtual exhibition hall with illuminated displays on both sides',
+        src: '/project/virtual-exhibition.webp',
+        width: 730,
+        height: 410,
+      },
       highlight: false,
     },
     {
@@ -133,7 +187,12 @@ export default function Project({
       year: '2020',
       tag: 'Education',
       description: 'Online e-book library for Ministry of Manpower Indonesia.',
-      image: '/project/emodul.webp',
+      image: {
+        alt: 'Digital module library with illustrated book covers',
+        src: '/project/emodul.webp',
+        width: 730,
+        height: 410,
+      },
       highlight: false,
     },
     {
@@ -143,7 +202,12 @@ export default function Project({
       tag: 'Healthcare',
       description:
         "A web application designed to monitor the COVID virus's transmission within Indonesia.",
-      image: '/project/pantau-covid.webp',
+      image: {
+        alt: 'COVID-19 dashboard with a regional map of Indonesia',
+        src: '/project/pantau-covid.webp',
+        width: 730,
+        height: 410,
+      },
     },
     {
       logo: '/project/middle-space.webp',
@@ -152,7 +216,12 @@ export default function Project({
       tag: 'Game',
       description:
         'Middle Space is an exhilarating shooter space game where players take on the role of a high-tech aircraft spaceship navigating through the vast cosmos.',
-      image: '/project/middle-space-gameplay.jpg',
+      image: {
+        alt: 'Middle Space gameplay with a spaceship, asteroids and a combo counter',
+        src: '/project/middle-space-gameplay.jpg',
+        width: 1121,
+        height: 796,
+      },
       url: 'https://middle-space.katsuotz.com',
     },
     {
@@ -162,7 +231,12 @@ export default function Project({
       tag: 'Education',
       description:
         'A web app to manage all aspects of school including student enrollment, teacher management, subject allocation, and scheduling.',
-      image: '/project/eschool.webp',
+      image: {
+        alt: 'eSchool dashboard with summary tiles above a data table',
+        src: '/project/eschool.webp',
+        width: 1447,
+        height: 720,
+      },
       url: 'https://eschool.smkn4bdg.sch.id/',
     },
     {
@@ -171,7 +245,12 @@ export default function Project({
       year: '2017',
       tag: 'Education',
       description: 'A customizable Landing Page and CMS for SMKN 4 Bandung.',
-      image: '/project/smkn4-landing-page.webp',
+      image: {
+        alt: 'SMKN 4 Bandung homepage with a classroom photograph',
+        src: '/project/smkn4-landing-page.webp',
+        width: 918,
+        height: 460,
+      },
       url: 'https://smkn4bdg.sch.id/',
     },
   ]
@@ -186,35 +265,30 @@ export default function Project({
     return (
       <section
         id="selected-work"
-        className="mx-auto w-full max-w-[1440px] scroll-mt-24 px-5 py-12 sm:px-8 md:py-16 lg:px-16"
+        className="mx-auto w-full max-w-[1440px] scroll-mt-24 px-5 pb-12 sm:px-8 lg:px-16"
       >
-        <div className="border-b border-[var(--home-line)] py-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-[family-name:var(--font-home-display)] text-[clamp(2.2rem,5vw,4.5rem)] leading-[0.9] font-normal tracking-[-0.04em] text-[var(--home-ink)]">
-              Systems made useful.
-            </h2>
-            <Link
-              href="/projects"
-              className="inline-flex min-h-11 items-center font-[family-name:var(--font-home-sans)] text-sm font-medium text-[var(--home-muted)] underline decoration-[var(--home-line)] underline-offset-4 transition-colors hover:text-[var(--home-accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--home-accent)] motion-reduce:transition-none"
-            >
-              View all projects
-            </Link>
-          </div>
-          <p
-            className={cn(
-              editorialType.body,
-              'mt-4 max-w-[48ch] text-[var(--home-muted)]'
-            )}
+        <div className="flex flex-wrap items-end justify-between gap-3 border-t border-[var(--home-line)] pt-5 pb-8">
+          <h2 className="font-[family-name:var(--font-home-display)] text-[clamp(2.15rem,6vw,6rem)] leading-[1.08] font-medium tracking-[-0.04em] uppercase">
+            Selected work
+          </h2>
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 text-sm hover:underline"
           >
-            A selection of platforms built for complex operations, from AI
-            workflows and agriculture to education and logistics.
-          </p>
+            All projects <ArrowUpRightIcon aria-hidden="true" />
+          </Link>
         </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
-          {filteredProject.map((project) => (
-            <div key={project.name} className="min-w-0">
-              <ProjectItem project={project} variant="bento" />
+        <div className="grid grid-cols-1 items-start gap-x-8 gap-y-14 md:grid-cols-12 md:gap-y-16">
+          {filteredProject.map((project, index) => (
+            <div
+              key={project.name}
+              className="md:col-span-7 md:first:col-span-12 md:nth-[3n]:col-span-5 md:nth-[3n]:mt-20 md:nth-[3n+4]:col-span-9 md:nth-[3n+4]:col-start-4"
+            >
+              <ProjectItem
+                project={project}
+                variant="bento"
+                priority={index === 0}
+              />
             </div>
           ))}
         </div>
@@ -225,16 +299,16 @@ export default function Project({
   return (
     <section
       id="work"
-      className="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 lg:px-16"
+      className="mx-auto w-full max-w-[1440px] px-5 py-12 sm:px-8 sm:py-20 lg:px-16"
     >
-      <div className="mb-12 max-w-[42rem]">
-        <h1 className="text-balance font-[family-name:var(--font-home-display)] text-[clamp(2.75rem,7vw,4rem)] leading-[0.92] font-normal tracking-[-0.04em] text-[var(--home-ink)]">
-          Selected works.
+      <div className="mb-8 grid items-end gap-4 border-b border-[var(--home-line)] py-6 sm:mb-12 sm:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(15rem,0.48fr)] lg:gap-x-12">
+        <h1 className="text-balance font-[family-name:var(--font-home-display)] text-[clamp(3.1rem,9.5vw,9rem)] leading-none font-medium tracking-[-0.045em] text-[var(--home-ink)] uppercase">
+          Projects
         </h1>
         <p
           className={cn(
             editorialType.body,
-            'mt-5 max-w-[52ch] text-[var(--home-muted)]'
+            'max-w-[52ch] text-[var(--home-muted)]'
           )}
         >
           Products, platforms, and experiments spanning AI, operations,
@@ -242,13 +316,22 @@ export default function Project({
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 md:gap-y-20">
-        {filteredProject.map((project) => (
-          <div key={project.name} className="min-w-0">
-            <ProjectItem project={project} variant="registry" />
-          </div>
+      <div className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2">
+        {filteredProject.map((project, index) => (
+          <ProjectItem
+            key={project.name}
+            project={project}
+            variant="registry"
+            priority={index < 2}
+          />
         ))}
       </div>
+      <Link
+        className="mt-14 flex items-center justify-between border-t border-[var(--home-line)] py-6 text-2xl"
+        href="/showcase"
+      >
+        Showcases <ArrowUpRightIcon aria-hidden="true" />
+      </Link>
     </section>
   )
 }

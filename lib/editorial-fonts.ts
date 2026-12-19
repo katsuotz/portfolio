@@ -1,6 +1,6 @@
-import { Geist, IBM_Plex_Mono } from 'next/font/google'
+import { Antonio, Geist, IBM_Plex_Mono } from 'next/font/google'
 
-const display = Geist({
+const display = Antonio({
   subsets: ['latin'],
   variable: '--font-home-display',
   display: 'swap',

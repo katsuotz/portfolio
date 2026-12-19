@@ -81,12 +81,12 @@ export default function Showcase() {
   return (
     <section
       id="showcase"
-      className="mx-auto w-full max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28 lg:px-16"
+      className="mx-auto w-full max-w-[1440px] px-5 py-12 sm:px-8 sm:py-20 lg:px-16"
     >
-      <div className="mb-12 grid max-w-[72rem] gap-5 border-b border-[var(--home-line)] pb-8">
+      <div className="mb-12 grid gap-5 border-b border-[var(--home-line)] pb-8">
         <div>
-          <h1 className="text-balance font-[family-name:var(--font-home-display)] text-[clamp(3.4rem,8vw,6rem)] leading-[0.86] font-normal tracking-[-0.04em] text-[var(--home-ink)]">
-            Showcases.
+          <h1 className="text-balance font-[family-name:var(--font-home-display)] text-[clamp(3rem,9.5vw,9rem)] leading-[1.08] font-medium uppercase tracking-[-0.04em] text-[var(--home-ink)]">
+            Showcases
           </h1>
         </div>
         <p
@@ -100,7 +100,7 @@ export default function Showcase() {
         </p>
       </div>
       <div>
-        <div className="grid grid-cols-12 gap-5 sm:gap-6">
+        <div className="grid grid-cols-12 gap-x-6 gap-y-16">
           {showcases.map((showcase, key) => {
             return <ShowcaseItem showcase={showcase} key={key} />
           })}

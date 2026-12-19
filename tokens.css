@@ -1,19 +1,17 @@
-/* Swiss/product-gallery design tokens for non-log editorial routes. */
-
 :root {
-  --color-paper: #f7f8fa;
+  --color-paper: #fafafa;
   --color-paper-raised: #ffffff;
-  --color-paper-deep: #eceef2;
-  --color-ink: #151820;
-  --color-muted: #596170;
-  --color-rule: rgba(21, 24, 32, 0.14);
-  --color-rule-soft: rgba(21, 24, 32, 0.09);
-  --color-accent: #2448d8;
-  --color-accent-hover: #1938b5;
+  --color-paper-deep: #eaeaea;
+  --color-ink: #101010;
+  --color-muted: #555555;
+  --color-rule: rgba(16, 16, 16, 0.32);
+  --color-rule-soft: rgba(16, 16, 16, 0.09);
+  --color-accent: #101010;
+  --color-accent-hover: #383838;
   --color-accent-ink: #ffffff;
-  --color-focus: #2448d8;
-  --color-panel-tint: rgba(21, 24, 32, 0.03);
-  --color-shadow: rgba(21, 24, 32, 0.08);
+  --color-focus: #101010;
+  --color-panel-tint: rgba(16, 16, 16, 0.03);
+  --color-shadow: rgba(16, 16, 16, 0.08);
 
   --ui-background: var(--color-paper);
   --ui-foreground: var(--color-ink);
@@ -51,23 +49,23 @@
   --dur-short: 180ms;
   --dur-medium: 280ms;
 
-  --radius-control: 0.25rem;
-  --radius-card: 0.5rem;
-  --radius-dialog: 0.5rem;
+  --radius-control: 0;
+  --radius-card: 0;
+  --radius-dialog: 0;
 }
 
 html[data-home-theme='dark'] {
-  --color-paper: #111318;
-  --color-paper-raised: #1b1e26;
-  --color-paper-deep: #242833;
-  --color-ink: #f2f4f8;
-  --color-muted: #a8b0bf;
-  --color-rule: rgba(242, 244, 248, 0.16);
-  --color-rule-soft: rgba(242, 244, 248, 0.09);
-  --color-accent: #93acff;
-  --color-accent-hover: #b2c3ff;
-  --color-accent-ink: #111318;
-  --color-focus: #b2c3ff;
-  --color-panel-tint: rgba(242, 244, 248, 0.035);
+  --color-paper: #0a0a0a;
+  --color-paper-raised: #151515;
+  --color-paper-deep: #222222;
+  --color-ink: #fafafa;
+  --color-muted: #b0b0b0;
+  --color-rule: rgba(250, 250, 250, 0.32);
+  --color-rule-soft: rgba(250, 250, 250, 0.09);
+  --color-accent: #fafafa;
+  --color-accent-hover: #cccccc;
+  --color-accent-ink: #0a0a0a;
+  --color-focus: #cccccc;
+  --color-panel-tint: rgba(250, 250, 250, 0.035);
   --color-shadow: rgba(0, 0, 0, 0.24);
 }

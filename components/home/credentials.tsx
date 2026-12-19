@@ -79,33 +79,15 @@ export default function Credentials() {
   return (
     <section
       id="credentials"
-      className="mx-auto w-full max-w-[1440px] scroll-mt-24 border-t border-[var(--home-line)] px-5 py-20 md:px-8 md:py-28 lg:px-16"
+      className="mx-auto w-full max-w-[1440px] scroll-mt-24 px-5 py-10 md:px-8 md:py-14 lg:px-16"
     >
-      <div className="mb-[clamp(3rem,7vw,6rem)] grid max-w-[72rem] gap-[clamp(1.5rem,4vw,3rem)]">
-        <h2 className="max-w-[14ch] font-[family-name:var(--font-home-display)] text-[clamp(2.65rem,7vw,6rem)] leading-[0.94] font-normal tracking-[-0.04em] text-[var(--home-ink)]">
-          Proof, practice, and the tools between.
-        </h2>
-        <p
-          className={cn(
-            'font-light text-[var(--home-muted)] md:col-start-2 lg:col-auto',
-            editorialType.body
-          )}
-        >
-          Formal education, national recognition, and a working stack shaped by
-          products that had to perform outside the prototype.
-        </p>
-      </div>
+      <h2 className="sr-only">Credentials</h2>
 
       <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-x-12 md:gap-y-16">
         <article className="md:col-span-1">
-          <div
-            className={cn(
-              'flex justify-between gap-4 border-b border-[var(--home-line)] py-4 font-[family-name:var(--font-home-sans)] font-medium text-[var(--home-ink)]',
-              editorialType.micro
-            )}
-          >
-            <span>Education</span>
-          </div>
+          <h3 className="border-b border-[var(--home-line)] pb-4 text-2xl font-medium tracking-tight">
+            Education
+          </h3>
           <div>
             {education.map((item) => (
               <div
@@ -130,9 +112,9 @@ export default function Credentials() {
                   >
                     {item.year}
                   </p>
-                  <h3 className="mt-1.5 text-[clamp(1.1rem,2vw,1.55rem)] leading-[1.15] font-medium">
+                  <h4 className="mt-1.5 text-[clamp(1.1rem,2vw,1.55rem)] leading-[1.15] font-medium">
                     {item.school}
-                  </h3>
+                  </h4>
                   <span
                     className={cn(
                       'mt-2 block text-[var(--home-muted)]',
@@ -148,14 +130,9 @@ export default function Credentials() {
         </article>
 
         <article className="md:col-span-1">
-          <div
-            className={cn(
-              'flex justify-between gap-4 border-b border-[var(--home-line)] py-4 font-[family-name:var(--font-home-sans)] font-medium text-[var(--home-ink)]',
-              editorialType.micro
-            )}
-          >
-            <span>Recognition</span>
-          </div>
+          <h3 className="border-b border-[var(--home-line)] pb-4 text-2xl font-medium tracking-tight">
+            Recognition
+          </h3>
           <div>
             {achievements.map((achievement) => (
               <a
@@ -198,14 +175,9 @@ export default function Credentials() {
         </article>
 
         <article className="md:col-span-2">
-          <div
-            className={cn(
-              'flex justify-between gap-4 border-b border-[var(--home-line)] py-4 font-[family-name:var(--font-home-sans)] font-medium text-[var(--home-ink)]',
-              editorialType.micro
-            )}
-          >
-            <span>Working stack</span>
-          </div>
+          <h3 className="border-b border-[var(--home-line)] pb-4 text-2xl font-medium tracking-tight">
+            Tools
+          </h3>
           <div className="grid grid-cols-1 gap-x-12 md:grid-cols-3">
             {skillGroups.map((group) => (
               <div

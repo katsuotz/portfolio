@@ -1,9 +1,8 @@
-'use client'
+import Link from 'next/link'
+import Logo from '@/components/home/logo'
 
 import SocialMedia from '@/components/home/social-media'
-import { ArrowUpRightIcon } from '@phosphor-icons/react'
-import { cn } from '@/lib/utils'
-import { editorialType } from '@/lib/editorial-typography'
+import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr'
 
 export default function Footer({
   variant = 'default',
@@ -14,45 +13,49 @@ export default function Footer({
     return (
       <footer
         id="contact"
-        className="mx-auto w-full max-w-[1440px] border-t border-[var(--home-line)] bg-[var(--home-canvas)] px-5 pt-16 pb-6 text-[var(--home-ink)] transition-[background-color,color,border-color] duration-200 md:px-8 md:pt-24 lg:px-16 motion-reduce:transition-none"
+        className="mx-auto w-full max-w-[1440px] px-5 pb-8 md:px-8 lg:px-16"
       >
-        <div>
-          <h2 className="max-w-[14ch] font-[family-name:var(--font-home-display)] text-[clamp(3rem,8vw,6rem)] leading-[0.86] font-normal tracking-[-0.04em]">
-            Have a hard problem?
-            <span className="block text-[var(--home-muted)]">
-              Let&apos;s make it clear.
-            </span>
-          </h2>
-        </div>
-
         <a
-          className="mt-12 flex items-center justify-between border-y border-[var(--home-line)] py-5 text-[clamp(1rem,2.5vw,2rem)] tracking-[-0.035em] text-[var(--home-ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--home-accent)] max-[420px]:text-[0.9rem] [&_svg]:size-6 [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:-translate-y-1 hover:[&_svg]:translate-x-1 motion-reduce:[&_svg]:transform-none motion-reduce:[&_svg]:transition-none"
+          className="flex items-center justify-between border-y border-[var(--home-line)] py-10 text-[clamp(1rem,5.5vw,5.5rem)] tracking-[-0.055em] hover:text-[var(--home-muted)]"
           href="mailto:m.irfan.fakhri66@gmail.com"
         >
-          <span>m.irfan.fakhri66@gmail.com</span>
-          <ArrowUpRightIcon aria-hidden="true" />
+          m.irfan.fakhri66@gmail.com <ArrowUpRightIcon aria-hidden="true" />
         </a>
-
-        <div
-          className={cn(
-            'mt-12 grid grid-cols-1 items-center gap-8 font-[family-name:var(--font-home-mono)] tracking-[0.07em] text-[var(--home-muted)] uppercase min-[421px]:grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr]',
-            editorialType.micro
-          )}
-        >
-          <p>© {new Date().getFullYear()} Muhammad Irfan Fakhri</p>
-          <div
-            className="row-start-1 flex gap-4 min-[421px]:col-span-2 md:col-span-1 md:col-start-2 [&_a]:grid [&_a]:size-11 [&_a]:place-items-center [&_a]:border [&_a]:border-[var(--home-line)] [&_a]:transition-colors [&_a]:duration-200 [&_a:hover]:border-[var(--home-accent)] [&_a:hover]:text-[var(--home-accent)] [&_svg]:size-4"
-            aria-label="Social links"
+        <div className="grid grid-cols-[1fr_auto] items-center gap-2 py-6 text-sm sm:grid-cols-[1fr_auto_1fr]">
+          <Link
+            href="/"
+            aria-label="Katsuotz home"
+            className="grid size-12 place-items-center"
           >
-            <SocialMedia />
+            <Logo />
+          </Link>
+          <div className="flex items-center gap-6 max-sm:col-span-2 max-sm:row-start-2">
+            {[
+              ['GitHub', 'https://github.com/katsuotz/'],
+              ['LinkedIn', 'https://www.linkedin.com/in/irfan-fakhri/'],
+              ['Instagram', 'https://www.instagram.com/katsuotz/'],
+            ].map(([name, href]) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center hover:underline"
+              >
+                {name}
+              </a>
+            ))}
           </div>
           <a
-            className="inline-flex min-h-11 items-center justify-self-start text-[var(--home-ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--home-accent)] min-[421px]:col-start-2 min-[421px]:justify-self-end md:col-start-3"
             href="#top"
+            className="justify-self-end inline-flex items-center hover:underline"
           >
-            Back to top ↑
+            Top ↑
           </a>
         </div>
+        <p className="text-xs text-[var(--home-muted)]">
+          © {new Date().getFullYear()} Muhammad Irfan Fakhri
+        </p>
       </footer>
     )
   }
