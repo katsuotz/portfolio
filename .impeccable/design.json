@@ -22,12 +22,12 @@
       "on-accent-dark": { "role": "neutral", "displayName": "On-Dark Accent", "canonical": "#0A0A0A", "tonalRamp": ["oklch(15% 0 0)", "oklch(26% 0 0)", "oklch(37% 0 0)", "oklch(48% 0 0)", "oklch(59% 0 0)", "oklch(70% 0 0)", "oklch(81% 0 0)", "oklch(92% 0 0)"] }
     },
     "typographyMeta": {
-      "display": { "displayName": "Antonio Display", "purpose": "Opening identity and major section statements; uppercase medium weight with tight tracking." },
-      "headline": { "displayName": "Antonio Headline", "purpose": "Section introductions and editorial statements; uppercase medium weight with tight tracking." },
-      "title": { "displayName": "Geist Title", "purpose": "Featured project names and supporting headings." },
-      "body": { "displayName": "Geist Body", "purpose": "Descriptions and explanatory copy." },
-      "label": { "displayName": "Measured Mono", "purpose": "Dates and compact technical metadata values." },
-      "control": { "displayName": "IBM Plex Mono Control", "purpose": "Navigation, actions, and theme controls." }
+      "display": { "displayName": "Onest Display", "purpose": "Opening identity and major section statements; uppercase medium weight with tight tracking." },
+      "headline": { "displayName": "Onest Headline", "purpose": "Section introductions and editorial statements; uppercase medium weight with tight tracking." },
+      "title": { "displayName": "Onest Title", "purpose": "Featured project names and supporting headings." },
+      "body": { "displayName": "Onest Body", "purpose": "Descriptions and explanatory copy." },
+      "label": { "displayName": "Space Mono Label", "purpose": "Dates and compact technical metadata values." },
+      "control": { "displayName": "Space Mono Control", "purpose": "Compact actions and labels." }
     },
     "shadows": [
       { "name": "dialog-depth", "value": "0 28px 80px var(--color-shadow)", "purpose": "Separates project detail from the page." }
@@ -52,7 +52,7 @@
       "refersTo": "button-primary",
       "description": "The high-contrast action for visiting a project.",
       "html": "<a class=\"ds-btn-primary\" href=\"/projects\">All projects ↗</a>",
-      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:.5rem; min-height:3rem; padding:0 1rem; background:var(--color-accent); color:var(--color-accent-ink); font:500 .75rem/1.45 var(--font-mono); letter-spacing:.01em; transition:background-color 180ms var(--ease-out),color 180ms var(--ease-out); } .ds-btn-primary:hover { background:var(--color-accent-hover); } .ds-btn-primary:focus-visible { outline:2px solid var(--color-focus); outline-offset:4px; }"
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:.5rem; min-height:3rem; padding:0 1rem; background:var(--color-accent); color:var(--color-accent-ink); font:400 .75rem/1.45 var(--font-mono); letter-spacing:.01em; transition:background-color 180ms var(--ease-out),color 180ms var(--ease-out); } .ds-btn-primary:hover { background:var(--color-accent-hover); } .ds-btn-primary:focus-visible { outline:2px solid var(--color-focus); outline-offset:4px; }"
     },
     {
       "name": "Secondary Action",
@@ -68,7 +68,7 @@
       "refersTo": "navigation",
       "description": "A compact route bar with a persistent theme control.",
       "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"/\" aria-label=\"Katsuotz home\"><img src=\"/favicon-light.svg\" alt=\"\" width=\"56\" height=\"56\"></a><a class=\"ds-nav-link\" href=\"/projects\">Work</a><button class=\"ds-nav-toggle\" type=\"button\">THEME</button></nav>",
-      "css": ".ds-nav { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; min-height:4.5rem; padding:0 1.25rem; border-bottom:1px solid var(--color-rule); background:var(--color-paper); color:var(--color-ink); } .ds-nav-mark { color:var(--color-ink); font:400 1rem/.95 var(--font-display); letter-spacing:-.03em; } .ds-nav-link,.ds-nav-toggle { display:inline-flex; min-height:2.75rem; align-items:center; justify-content:center; padding:0 .75rem; color:var(--color-muted); font:400 .75rem/1.45 var(--font-mono); letter-spacing:.01em; transition:color 180ms var(--ease-out); } .ds-nav-link:hover,.ds-nav-toggle:hover { color:var(--color-ink); } .ds-nav-link:focus-visible,.ds-nav-toggle:focus-visible { outline:2px solid var(--color-focus); outline-offset:4px; }"
+      "css": ".ds-nav { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; min-height:4.5rem; padding:0 1.25rem; border-bottom:1px solid var(--color-rule); background:var(--color-paper); color:var(--color-ink); } .ds-nav-mark { color:var(--color-ink); font:400 1rem/.95 var(--font-display); letter-spacing:-.03em; } .ds-nav-link,.ds-nav-toggle { display:inline-flex; min-height:2.75rem; align-items:center; justify-content:center; padding:0 .75rem; color:var(--color-muted); font:500 .875rem/1.45 var(--font-body); letter-spacing:.01em; transition:color 180ms var(--ease-out); } .ds-nav-link:hover,.ds-nav-toggle:hover { color:var(--color-ink); } .ds-nav-link:focus-visible,.ds-nav-toggle:focus-visible { outline:2px solid var(--color-focus); outline-offset:4px; }"
     },
     {
       "name": "Image Caption",
@@ -84,7 +84,7 @@
       "refersTo": "grouped-list",
       "description": "Plain grouped text for education, recognition, and skills.",
       "html": "<section class=\"ds-list\"><h3>EDUCATION</h3><p><strong>Universitas Komputer Indonesia</strong><br><span>TECHNICAL INFORMATION · 2014 - 2018</span></p></section>",
-      "css": ".ds-list { color:var(--color-ink); } .ds-list h3 { margin:0; padding:1rem 0; border-bottom:1px solid var(--color-rule); color:var(--color-ink); font:500 .75rem/1.45 var(--font-mono); letter-spacing:.01em; } .ds-list p { margin:0; padding:1.25rem 0; border-bottom:1px solid var(--color-rule-soft); } .ds-list strong { color:var(--color-ink); font:500 .9375rem/1.55 var(--font-body); } .ds-list span { color:var(--color-muted); font:400 .75rem/1.45 var(--font-mono); letter-spacing:.06em; }"
+      "css": ".ds-list { color:var(--color-ink); } .ds-list h3 { margin:0; padding:1rem 0; border-bottom:1px solid var(--color-rule); color:var(--color-ink); font:400 .75rem/1.45 var(--font-mono); letter-spacing:.01em; } .ds-list p { margin:0; padding:1.25rem 0; border-bottom:1px solid var(--color-rule-soft); } .ds-list strong { color:var(--color-ink); font:500 .9375rem/1.55 var(--font-body); } .ds-list span { color:var(--color-muted); font:400 .75rem/1.45 var(--font-mono); letter-spacing:.06em; }"
     },
     {
       "name": "Theme Control",
@@ -92,16 +92,16 @@
       "refersTo": "button-secondary",
       "description": "A visible, keyboard-accessible control for the shared light and dark preference.",
       "html": "<button class=\"ds-theme\" type=\"button\" aria-label=\"Switch theme\"><span aria-hidden=\"true\">◐</span> THEME</button>",
-      "css": ".ds-theme { display:inline-flex; min-height:2.75rem; align-items:center; gap:.5rem; padding:0 .75rem; border:0; background:transparent; color:var(--color-muted); font:500 .75rem/1.45 var(--font-mono); letter-spacing:.04em; text-transform:uppercase; transition:border-color 180ms var(--ease-out),color 180ms var(--ease-out); } .ds-theme:hover { border-color:var(--color-accent); color:var(--color-accent); } .ds-theme:focus-visible { outline:2px solid var(--color-focus); outline-offset:4px; }"
+      "css": ".ds-theme { display:inline-flex; min-height:2.75rem; align-items:center; gap:.5rem; padding:0 .75rem; border:0; background:transparent; color:var(--color-muted); font:400 .75rem/1.45 var(--font-mono); letter-spacing:.04em; text-transform:uppercase; transition:border-color 180ms var(--ease-out),color 180ms var(--ease-out); } .ds-theme:hover { border-color:var(--color-accent); color:var(--color-accent); } .ds-theme:focus-visible { outline:2px solid var(--color-focus); outline-offset:4px; }"
     }
   ],
   "narrative": {
     "northStar": "Monochrome Portfolio",
-    "overview": "Manga eyes frame the Katsuotz wordmark on wide screens and sit above it on smaller screens. The pupils repeat the four-point spark from the O. The KO Spark mark anchors the masthead. Black and white surfaces, thin rules, and restrained typography frame the work across both themes. The galleries retain the original colors of screenshots and photography. Project captions pair descriptions with technical metadata.",
-    "keyCharacteristics": ["Oversized uppercase Antonio headings.", "Manga eyes with four-point sparks in the pupils.", "Square controls and thin ink rules.", "Full-color screenshots and photographs. Project viewers link to the original images."],
+    "overview": "The homepage opens with a full-screen manga composition. The eyes frame the Katsuotz wordmark on wide screens and sit above it on smaller screens. The pupils repeat the four-point spark from the O. The KO Spark mark anchors the masthead. The About arrow leads to the professional introduction before Selected Work. Reveal the wordmark and spark on entry. Keep blinking brief and iris tracking subtle. Limit tracking to a mouse with a fine pointer. With reduced motion, keep the artwork still and let the About link jump immediately. The galleries retain the original colors of screenshots and photography. Project captions pair descriptions with technical metadata.",
+    "keyCharacteristics": ["Oversized uppercase Onest headings.", "Manga eyes with four-point sparks in the pupils.", "Square controls and thin ink rules.", "Full-color screenshots and photographs. Project viewers link to the original images."],
     "rules": [
       { "name": "Monochrome Palette", "body": "Use the theme-specific ink for actions and focus treatment.", "section": "colors" },
-      { "name": "Typography", "body": "Set display headings in Antonio, narrative copy and navigation in Geist, and metadata in IBM Plex Mono.", "section": "typography" }
+      { "name": "Typography", "body": "Use Onest for headings, names, navigation and body text. Set the hero role, labels, dates and metadata in Space Mono.", "section": "typography" }
     ],
     "dos": ["Use real project imagery and existing descriptions.", "Preserve visible focus and support reduced motion."],
     "donts": ["Avoid decorative color effects on shared surfaces."]
