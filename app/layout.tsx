@@ -1,16 +1,11 @@
 import '@/app/globals.css'
-import { Inter, Playfair_Display } from 'next/font/google'
+import { Playfair_Display } from 'next/font/google'
 import Script from 'next/script'
 import { Metadata } from 'next'
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
 const playfair = Playfair_Display({
   subsets: ['latin'],
+  preload: false,
   variable: '--font-playfair',
   display: 'swap',
 })
@@ -147,11 +142,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html
-      suppressHydrationWarning
-      className={`${playfair.variable} ${inter.variable}`}
-      lang="en"
-    >
+    <html suppressHydrationWarning className={playfair.variable} lang="en">
       <head>
         <meta httpEquiv="x-ua-compatible" content="ie=edge" />
         <link

@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-radius",
+        "value": "999px",
+        "files": [
+          "app/globals.css"
+        ],
+        "createdAt": "2026-12-20T13:21:31.048Z",
+        "reason": "The six-pixel code scrollbar uses a fully rounded thumb."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "consolas",
+        "files": [
+          "app/globals.css"
+        ],
+        "createdAt": "2026-12-20T13:21:31.184Z",
+        "reason": "Legacy log pages retain their console font stack."
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(0, 0, 0, 0.1)",
+        "files": [
+          "app/globals.css"
+        ],
+        "createdAt": "2026-12-20T13:21:31.272Z",
+        "reason": "Preserve the legacy log theme toggle surface and shadows."
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(15, 23, 42, 0.6)",
+        "files": [
+          "app/globals.css"
+        ],
+        "createdAt": "2026-12-20T13:21:31.357Z",
+        "reason": "Preserve the legacy log theme toggle surface and shadows."
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(0, 0, 0, 0.3)",
+        "files": [
+          "app/globals.css"
+        ],
+        "createdAt": "2026-12-20T13:21:31.444Z",
+        "reason": "Preserve the legacy log theme toggle surface and shadows."
+      }
+    ]
+  }
+}

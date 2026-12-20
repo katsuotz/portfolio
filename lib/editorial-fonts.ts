@@ -1,22 +1,16 @@
-import { Antonio, Geist, IBM_Plex_Mono } from 'next/font/google'
+import { Onest, Space_Mono } from 'next/font/google'
 
-const display = Antonio({
-  subsets: ['latin'],
-  variable: '--font-home-display',
-  display: 'swap',
-})
-
-const sans = Geist({
+const sans = Onest({
   subsets: ['latin'],
   variable: '--font-home-sans',
   display: 'swap',
 })
 
-const mono = IBM_Plex_Mono({
+const mono = Space_Mono({
   subsets: ['latin'],
-  weight: ['400', '500'],
+  weight: '400',
   variable: '--font-home-mono',
   display: 'swap',
 })
 
-export const editorialFontVariables = `${display.variable} ${sans.variable} ${mono.variable}`
+export const editorialFontVariables = `${sans.variable} ${mono.variable}`

@@ -13,7 +13,7 @@ Experience: five existing creative studies, including a linked image project and
 
 THESIS: Give each working study enough room to experience the interface, with open image-and-caption framing and direct implementation access.
 
-OWN-WORLD: Swiss-inspired product gallery with Geist Sans, neutral light and dark surfaces, blue actions in both themes, generous whitespace, and original-color imagery. IBM Plex Mono serves dates and technical metadata.
+OWN-WORLD: Swiss-inspired product gallery with Onest, neutral light and dark surfaces, blue actions in both themes, generous whitespace, and original-color imagery. Space Mono serves dates and technical metadata.
 
 REFERENCE: Use the open, separated image-and-caption rhythm visible in [Helena Zhang's homepage](https://www.helenazhang.com/) while preserving the showcase's interactive study controls.
 

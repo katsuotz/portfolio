@@ -13,7 +13,7 @@ Experience: ten original photographs and the three-image homepage introduction. 
 
 THESIS: Let the original photographs carry the experience through open image-and-caption entries, quiet captions, and generous spacing.
 
-OWN-WORLD: Swiss-inspired product gallery with Geist Sans, neutral light and dark surfaces, blue actions in both themes, generous whitespace, and original-color imagery. IBM Plex Mono serves dates and technical metadata.
+OWN-WORLD: Swiss-inspired product gallery with Onest, neutral light and dark surfaces, blue actions in both themes, generous whitespace, and original-color imagery. Space Mono serves dates and technical metadata.
 
 REFERENCE: The open composition follows the calm editorial rhythm visible in [Helena Zhang's homepage](https://www.helenazhang.com/), where imagery and captions remain distinct from enclosing cards.
 
