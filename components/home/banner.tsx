@@ -4,7 +4,7 @@ export default function Banner() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[clamp(32rem,76svh,64rem)] flex-col items-center justify-center overflow-hidden px-5 pt-[min(65vw,22rem)] pb-12 text-center lg:py-20"
+      className="relative isolate flex min-h-[calc(100dvh_-_--spacing(18))] flex-col items-center justify-center overflow-hidden px-5 pt-[min(65vw,22rem)] pb-20 text-center lg:py-20"
     >
       <div
         aria-hidden="true"
@@ -51,10 +51,20 @@ export default function Banner() {
         Software Engineer
       </p>
       <a
-        href="#selected-work"
-        className="mt-7 inline-flex items-center gap-3 text-sm underline-offset-4 hover:underline md:mt-10"
+        href="#about"
+        aria-label="Scroll to About"
+        className="group absolute bottom-4 left-1/2 grid size-12 -translate-x-1/2 place-items-center focus-visible:outline-2 focus-visible:outline-offset-2 lg:bottom-6"
       >
-        Selected work <span aria-hidden="true">↓</span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          className="size-7 motion-safe:transition-transform motion-safe:group-hover:translate-y-1"
+        >
+          <path d="M12 2v19m-8-8 8 8 8-8" />
+        </svg>
       </a>
     </section>
   )

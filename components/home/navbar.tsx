@@ -102,7 +102,7 @@ export default function Navbar({ route = 'home' }: { route?: EditorialRoute }) {
   }, [])
 
   return (
-    <header className="sticky top-0 z-40 flex justify-center border-b border-[var(--home-line)] bg-[var(--home-canvas)]">
+    <header className="sticky top-0 z-40 flex justify-center bg-[var(--home-canvas)]">
       <nav
         className="grid min-h-18 w-full max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-5 md:px-8 lg:px-16 max-lg:grid-cols-[auto_1fr]"
         aria-label="Primary navigation"
