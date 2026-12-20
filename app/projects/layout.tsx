@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/project/ppdb-1.webp',
-        alt: 'PPDB Jawa Barat project interface',
+        alt: 'SPMB Jabar 2025 registration confirmation with a five-step progress bar and document upload',
       },
     ],
   },
