@@ -21,7 +21,7 @@ STORY: Visitors follow the About arrow to the introduction, browse four selected
 
 FIRST VIEWPORT: The masthead and hero fill the viewport. Keep the name, wordmark, role and labeled About arrow legible as one composition. Frame the identity with eyes on wide screens and stack the artwork above it on narrower screens. Preserve the complete illustration and identity with reduced motion.
 
-FORM: Selected work uses a compact `clamp(2.2rem, 5vw, 4.5rem)` heading with its projects link on the same row, description beneath, and four project entries in a two-column desktop grid beginning with Shieldbase; each entry uses image, title, concise caption, and factual metadata without an enclosing filled card. Education, recognition, and skills remain plain grouped lists. Selecting a project opens its existing accessible details dialog.
+FORM: Selected Work opens with Shieldbase and presents four case studies. On wide screens, alternate the text and screenshot columns between projects. On mobile, lead with the project name, role, and overview before the screenshot. Use thin rules between entries. View details opens an accessible dialog with the engineer’s contribution and a link to the full image. Education, recognition, and skills remain plain grouped lists.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 

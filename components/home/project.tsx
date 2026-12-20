@@ -22,10 +22,15 @@ export default function Project({
       description:
         'A no-code platform for building and running AI-powered business workflows via a visual drag-and-drop builder.',
       image: {
-        alt: 'Shieldbase workflow editor with connected steps for staff onboarding',
+        alt: 'Shieldbase workflow that turns a floor plan into four 3D views and a video',
         src: '/project/shieldbase.webp',
-        width: 1419,
-        height: 720,
+        width: 2400,
+        height: 1680,
+      },
+      caseStudy: {
+        role: 'Software Engineer',
+        contribution:
+          'I helped build the AI workspace that brings models, data, and agents together and gives teams a way to assemble workflows without writing code.',
       },
       highlight: true,
     },
@@ -42,6 +47,11 @@ export default function Project({
         width: 902,
         height: 720,
       },
+      caseStudy: {
+        role: 'Frontend Developer',
+        contribution:
+          'I built reusable UI components, integrated APIs, and refined the business logic behind FarmByte’s web applications.',
+      },
       highlight: true,
     },
     {
@@ -52,10 +62,19 @@ export default function Project({
       description:
         'An all-in-one web app for students in West Java, enabling seamless high school registration by providing a user-friendly platform with over 1 million users.',
       image: {
-        alt: 'West Java admissions sign-in form with username and password fields',
+        alt: 'SPMB Jabar 2025 registration confirmation with a five-step progress bar and document upload',
         src: '/project/ppdb-1.webp',
-        width: 856,
-        height: 609,
+        width: 1229,
+        height: 473,
+      },
+      caseStudy: {
+        role: 'Full-Stack Developer',
+        contribution:
+          'I worked on frontend and backend performance for the 2025 admissions cycle. We cached configuration in the browser and frequently requested data with Redis to reduce repeat requests and database queries.',
+        writeup: {
+          href: '/log/2025/full-stack-web-performance-optimization-frontend-backend-database-strategies',
+          label: 'Read the 2025 performance write-up',
+        },
       },
       highlight: true,
     },
@@ -67,10 +86,15 @@ export default function Project({
       description:
         'A logistics CMS that manages first-mile pickup, middle-mile, and last-mile delivery to ensure smooth and reliable operations.',
       image: {
-        alt: 'Paxel task list with status indicators and filters',
+        alt: 'Paxel CMS table of customer ratings and comments',
         src: '/project/paxel-cms.webp',
         width: 1025,
         height: 744,
+      },
+      caseStudy: {
+        role: 'Full-Stack Developer',
+        contribution:
+          'I improved and maintained the shipment applications used by customers, businesses, and warehouses.',
       },
       highlight: true,
     },
@@ -265,33 +289,31 @@ export default function Project({
     return (
       <section
         id="selected-work"
-        className="mx-auto w-full max-w-[1440px] scroll-mt-24 px-5 pb-12 sm:px-8 lg:px-16"
+        aria-labelledby="selected-work-title"
+        className="mx-auto w-full max-w-[1440px] scroll-mt-24 px-5 pb-12 md:px-8 md:pb-20 lg:px-16"
       >
-        <div className="flex flex-wrap items-end justify-between gap-3 border-t border-[var(--home-line)] pt-5 pb-8">
-          <h2 className="font-[family-name:var(--font-home-display)] text-[clamp(2.15rem,6vw,6rem)] leading-[1.08] font-medium tracking-[-0.04em] uppercase">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 border-t border-[var(--home-line)] pt-6 pb-4 md:pt-8 md:pb-6">
+          <h2
+            id="selected-work-title"
+            className="font-[family-name:var(--font-home-display)] text-[clamp(2.6rem,6vw,6rem)] leading-none font-medium tracking-[-0.04em] uppercase"
+          >
             Selected work
           </h2>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 text-sm hover:underline"
+            className="inline-flex min-h-11 items-center gap-2 text-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--home-accent)]"
           >
             All projects <ArrowUpRightIcon aria-hidden="true" />
           </Link>
         </div>
-        <div className="grid grid-cols-1 items-start gap-x-8 gap-y-14 md:grid-cols-12 md:gap-y-16">
-          {filteredProject.map((project, index) => (
-            <div
-              key={project.name}
-              className="md:col-span-7 md:first:col-span-12 md:nth-[3n]:col-span-5 md:nth-[3n]:mt-20 md:nth-[3n+4]:col-span-9 md:nth-[3n+4]:col-start-4"
-            >
-              <ProjectItem
-                project={project}
-                variant="bento"
-                priority={index === 0}
-              />
-            </div>
-          ))}
-        </div>
+        {filteredProject.map((project, index) => (
+          <ProjectItem
+            key={project.name}
+            project={project}
+            variant="bento"
+            imageFirst={index % 2 === 1}
+          />
+        ))}
       </section>
     )
   }
