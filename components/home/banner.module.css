@@ -163,7 +163,7 @@
   }
 
   .artwork {
-    animation: blink 8s 2;
+    animation: blink 8s 0.8s 2;
   }
 
   @supports (animation-timeline: scroll()) {
@@ -199,12 +199,11 @@
 
 @keyframes blink {
   0%,
-  72%,
-  75%,
+  3%,
   100% {
     --hero-lid: 1;
   }
-  73% {
+  1% {
     --hero-lid: 0.09;
   }
 }
