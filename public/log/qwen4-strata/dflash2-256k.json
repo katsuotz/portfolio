@@ -1,0 +1,53 @@
+{
+  "vision": {
+    "gpu": false,
+    "model": "C:\\QwenStrata\\trunk.gguf",
+    "exe": "C:\\QwenStrata\\strata-vision.exe",
+    "mmproj": "C:\\Models\\Qwen4\\mmproj.gguf"
+  },
+  "args": [
+    "--pack",
+    "C:\\QwenStrata\\pack",
+    "--native",
+    "C:\\QwenStrata\\trunk.gguf",
+    "--native-dense-gguf",
+    "C:\\QwenStrata\\trunk.gguf",
+    "--ple-gguf",
+    "C:\\Models\\Qwen4\\Qwen4-35B-A3B-Uncensored-AD-IQ3_S-00002-of-00002.gguf",
+    "--expert-profile",
+    "C:\\QwenStrata\\profile.bin",
+    "--expert-cache",
+    "auto",
+    "--prefill",
+    "16384",
+    "--vram-reserve-mib",
+    "640",
+    "--kv",
+    "int8",
+    "--max-context",
+    "262144",
+    "--kv-resident",
+    "32768",
+    "--vision",
+    "--draft-model",
+    "C:\\QwenStrata\\dflash2\\qwen4-35b-a3b-dflash2.q4_0-selq4.pack",
+    "--draft",
+    "dflash2",
+    "--spec",
+    "7"
+  ],
+  "context": 262144,
+  "exe": "C:\\QwenStrata\\q4\\strata.exe",
+  "tokenizer": "C:\\QwenStrata\\pack\\tokenizer",
+  "model_name": "Qwen4-35B-A3B-IQ3_S",
+  "cwd": "C:\\QwenStrata",
+  "log": "C:\\QwenStrata\\engine.log",
+  "arch": "qwen4exp_q4_lite",
+  "drafting": "dflash2",
+  "geometry": "q4_lite",
+  "backend": "cuda",
+  "user_args": [
+    "--draft-conf",
+    "0.25"
+  ]
+}

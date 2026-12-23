@@ -18,6 +18,12 @@ export default function Log() {
           <div>
             <h2>2026</h2>
             <p>
+              <Link href="/log/2026/qwen4-strata">
+                🔗 How I Got Qwen4 Uncensored Running on Windows with Strata and
+                a 16 GB GPU <time dateTime="2026-12-23">(2026/12/23)</time>
+              </Link>
+            </p>
+            <p>
               <Link href="/log/2026/windows-home-server">
                 🔗 How I Set Up a Windows Home Server for Photos and Files{' '}
                 <time dateTime="2026-12-23">(2026/12/23)</time>
