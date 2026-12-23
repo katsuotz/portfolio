@@ -8,16 +8,18 @@ import ThemeToggle from '@/components/home/theme-toggle'
 import { cn } from '@/lib/utils'
 
 export type EditorialRoute =
-  | 'home'
-  | 'projects'
-  | 'showcase'
-  | 'photography'
-  | 'log'
-  | 'not-found'
+  'home' | 'projects' | 'showcase' | 'photography' | 'log' | 'not-found'
+
+const workLink = {
+  href: '/projects',
+  homeHref: '#selected-work',
+  label: 'Work',
+  route: 'projects',
+} as const
 
 const links = [
-  { href: '/#selected-work', label: 'Work', route: 'projects' },
-  { href: '/#about', label: 'About', route: undefined },
+  workLink,
+  { href: '/#about', homeHref: '#about', label: 'About', route: undefined },
   { href: '/photography', label: 'Photography', route: 'photography' },
   { href: '/log', label: 'Log', route: 'log' },
 ] as const
@@ -36,6 +38,12 @@ function LinkSet({
       className={cn(mobile ? 'grid gap-1' : 'flex items-center gap-6 xl:gap-7')}
     >
       {links.map((link) => {
+        if (mobile && route === 'home' && link === workLink) return null
+
+        const fragment =
+          route === 'home' && 'homeHref' in link ? link.homeHref : undefined
+        // Native fragments move the keyboard tab sequence to the destination.
+        const NavLink = fragment ? 'a' : Link
         const active = link.route === route
         const className = cn(
           'text-sm',
@@ -48,19 +56,15 @@ function LinkSet({
         )
 
         return (
-          <Link
+          <NavLink
             key={link.href}
-            href={
-              route !== 'home' && link.route === 'projects'
-                ? '/projects'
-                : link.href
-            }
+            href={fragment ?? link.href}
             aria-current={active ? 'page' : undefined}
             className={className}
             onClick={onNavigate}
           >
             {link.label}
-          </Link>
+          </NavLink>
         )
       })}
     </div>
@@ -130,9 +134,27 @@ export default function Navbar({ route = 'home' }: { route?: EditorialRoute }) {
         </div>
 
         <div className="flex items-center gap-2 justify-self-end">
+          {isHome && (
+            <a
+              href={workLink.homeHref}
+              className="inline-flex min-h-11 items-center px-2 text-sm font-medium underline-offset-4 hover:underline lg:hidden"
+            >
+              {workLink.label}
+            </a>
+          )}
+          <a
+            className={cn(
+              'text-sm',
+              'inline-flex items-center gap-2 px-3 underline-offset-4 hover:underline max-lg:hidden'
+            )}
+            href="mailto:m.irfan.fakhri66@gmail.com"
+          >
+            Contact <span>↗</span>
+          </a>
+          <ThemeToggle />
           <details
             ref={mobileDetailsRef}
-            className="relative order-last hidden max-lg:block"
+            className="relative hidden max-lg:block"
           >
             <summary
               ref={mobileSummaryRef}
@@ -157,16 +179,6 @@ export default function Navbar({ route = 'home' }: { route?: EditorialRoute }) {
               </a>
             </div>
           </details>
-          <a
-            className={cn(
-              'text-sm',
-              'inline-flex items-center gap-2 px-3 underline-offset-4 hover:underline max-lg:hidden'
-            )}
-            href="mailto:m.irfan.fakhri66@gmail.com"
-          >
-            Contact <span>↗</span>
-          </a>
-          <ThemeToggle />
         </div>
       </nav>
     </header>

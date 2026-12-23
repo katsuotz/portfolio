@@ -5,7 +5,7 @@ export default function Banner() {
   return (
     <section
       aria-labelledby="hero-title"
-      className={`relative isolate grid min-h-[calc(100dvh_-_--spacing(18))] grid-cols-1 overflow-hidden pt-4 pb-6 text-center ${styles.hero}`}
+      className={`relative isolate grid h-[calc(100dvh_-_--spacing(18))] min-h-min grid-cols-1 overflow-hidden pt-4 pb-6 text-center [@media(max-height:36rem)]:py-3 ${styles.hero}`}
     >
       <div
         aria-hidden="true"
@@ -13,12 +13,12 @@ export default function Banner() {
       />
       <div className="row-start-2 grid justify-items-center">
         <HeroEyes />
-        <h1 id="hero-title" className={styles.title}>
+        <h1 id="hero-title" className="grid justify-items-center">
           <span className="sr-only">Katsuotz</span>
           <svg
             aria-hidden="true"
             viewBox="0 0 674 200"
-            className={`block w-full stroke-none ${styles.wordmark}`}
+            className={`block stroke-none ${styles.wordmark}`}
             fill="currentColor"
             fillRule="evenodd"
           >
@@ -35,20 +35,18 @@ export default function Banner() {
               d="M459 49C457 90 455 97 438 100C455 103 457 110 459 151C461 110 463 103 480 100C463 97 461 90 459 49Z"
             />
           </svg>
-        </h1>
-        <div className="mt-5 grid gap-1 lg:mt-7">
-          <p className="text-[clamp(1.125rem,2vw,1.625rem)] leading-tight font-semibold tracking-tight">
+          <span className="mt-5 text-[clamp(1.125rem,2vw,1.625rem)] leading-tight font-semibold tracking-tight lg:mt-7 [@media(max-height:24rem)]:mt-3">
             Muhammad Irfan Fakhri
-          </p>
-          <p className="font-[family-name:var(--font-home-mono)] text-xs tracking-[0.1em] text-[var(--home-muted)] uppercase sm:text-sm">
+          </span>
+          <span className="mt-1 font-[family-name:var(--font-home-mono)] text-xs tracking-[0.1em] text-[var(--home-muted)] uppercase sm:text-sm">
             Software Engineer
-          </p>
-        </div>
+          </span>
+        </h1>
       </div>
       <a
         href="#about"
         aria-label="Scroll to About"
-        className="group row-start-3 grid h-12 min-w-16 self-end justify-self-center place-items-center content-center gap-1 px-2 font-[family-name:var(--font-home-mono)] text-xs tracking-[0.1em] uppercase focus-visible:outline-2 focus-visible:outline-offset-4"
+        className="group row-start-3 grid h-12 min-w-16 scroll-mt-20 self-end justify-self-center place-items-center content-center gap-1 px-2 font-[family-name:var(--font-home-mono)] text-xs tracking-[0.1em] uppercase focus-visible:outline-2 focus-visible:outline-offset-4"
       >
         About
         <svg
