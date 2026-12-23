@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/showcase',
     '/photography',
     '/log',
+    '/log/2026/qwen4-strata',
     '/log/2026/windows-home-server',
     '/log/2025/full-stack-web-performance-optimization-frontend-backend-database-strategies',
     '/log/2024/2-weeks-in-new-zealand',
