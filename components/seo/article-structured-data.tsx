@@ -13,12 +13,13 @@ const siteUrl = 'https://katsuotz.com'
 export default function ArticleStructuredData({
   headline,
   description,
-  url,
+  url: articlePath,
   datePublished,
   image,
   articleSection,
   keywords,
 }: ArticleStructuredDataProps) {
+  const url = new URL(articlePath, siteUrl).href
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',

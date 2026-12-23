@@ -16,9 +16,16 @@ export default function Log() {
 
         <div className="container max-w-[600px]">
           <div>
-            <h4 className="text-lg font-bold flex items-center text-blue-500 mt-4">
-              2025
-            </h4>
+            <h2>2026</h2>
+            <p>
+              <Link href="/log/2026/windows-home-server">
+                🔗 How I Set Up a Windows Home Server for Photos and Files{' '}
+                <time dateTime="2026-12-23">(2026/12/23)</time>
+              </Link>
+            </p>
+          </div>
+          <div>
+            <h2>2025</h2>
             <p>
               <Link href="/log/2025/full-stack-web-performance-optimization-frontend-backend-database-strategies">
                 🔗 Full-Stack Web Performance Optimization: Frontend, Backend,
@@ -27,9 +34,7 @@ export default function Log() {
             </p>
           </div>
           <div>
-            <h4 className="text-lg font-bold flex items-center text-blue-500 mt-4">
-              2024
-            </h4>
+            <h2>2024</h2>
             <p>
               <Link href="/log/2024/2-weeks-in-new-zealand">
                 🔗 2 Weeks in New Zealand (2024/11/30)
@@ -37,9 +42,7 @@ export default function Log() {
             </p>
           </div>
           <div>
-            <h4 className="text-lg font-bold flex items-center text-blue-500 mt-4">
-              2023
-            </h4>
+            <h2>2023</h2>
             <p>
               <Link href="/log/2023/esl-one-kuala-lumpur">
                 🔗 ESL One Kuala Lumpur (2023/12/17)
