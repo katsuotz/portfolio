@@ -6,9 +6,9 @@
   "scripts": {
     "dev": "NODE_OPTIONS='--max-old-space-size=4096' next dev -p 8081 --turbopack",
     "build": "next build",
-    "format": "oxfmt . --write",
-    "lint": "oxlint --type-aware --type-check",
-    "lint:fix": "oxlint --type-aware --type-check --fix",
+    "format": "bun fmt",
+    "lint": "bun lint",
+    "lint:fix": "bun lint --fix",
     "prepare": "husky"
   },
   "dependencies": {
@@ -36,17 +36,14 @@
     "@types/react-syntax-highlighter": "^15.5.13",
     "husky": "^9.1.7",
     "lint-staged": "17.7.0",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0",
-    "oxlint-tsgolint": "^7.1.2000",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2"
   },
   "lint-staged": {
     "*.{js,tsx,ts}": [
-      "oxlint --type-aware --type-check --fix",
-      "oxfmt"
+      "bun lint --fix",
+      "bun format"
     ]
   }
 }
