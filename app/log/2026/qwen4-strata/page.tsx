@@ -506,40 +506,156 @@ $request = @{
               What survived a long conversation?
             </h2>
             <p>
-              I gave Oh My Pi 30 made-up deployment identifiers, mixed them into
-              about 200K tokens of inventory logs and corrected three values
-              near the end. Then I asked for the latest value of every
-              identifier.
+              My fictional project, Orion, had a cluster called{' '}
+              <code>C5C808</code>. Near the end of a 200K-token conversation, I
+              asked Qwen for the cluster again. With the full conversation it
+              gave me the right answer. After Oh My Pi summarized the
+              conversation, I got <code>null</code>.
+            </p>
+            <h3>How I tested recall</h3>
+            <p>
+              I ran six rounds. In each one I sent five made-up deployment
+              identifiers, then pasted 2,330 rows of inventory data. Qwen only
+              had to reply <code>ACK</code> after each message. Then I changed
+              three values. For example, the owner changed from{' '}
+              <code>9D055F</code> to <code>037266</code>.
             </p>
             <p>
-              Qwen got all 30 with the conversation intact. At a threshold of
-              98,304 tokens, Oh My Pi summarized the conversation twice and Qwen
-              got 17 right. At 196,608 tokens it summarized once and Qwen got 12
-              right.
+              For the final turn I supplied all 30 labels and asked for one JSON
+              object with their current values. I asked Qwen to use{' '}
+              <code>null</code> for anything it couldn’t find. My script checked
+              each value for an exact match. An old value counted as a miss.
+              With the conversation intact, Qwen scored <strong>30/30</strong>.
+            </p>
+            <h3>Where the summary lost details</h3>
+            <p>
+              At the 196,608-token threshold, Qwen got all five identifiers from
+              the first group and all five from the last. Of the 20 in between,
+              it got just two. Both were values I’d repeated in the correction,{' '}
+              <code>router</code> and <code>mirror</code>. The other 18 came
+              back as <code>null</code>.
             </p>
             <p>
-              Most of the missing values came from the middle. A single pasted
-              log could use up the space Oh My Pi set aside for recent messages.
-              I wrote a small extension that brings back short user messages in
-              chronological order alongside the summary. It skips messages over
-              2,000 characters and caps the excerpts at 12,000 characters in
-              total.
+              I wrote a small <a href="#qwen-recall">extension for Oh My Pi</a>{' '}
+              that adds short user messages back alongside the summary. With the
+              same threshold and identifiers, Qwen’s score went from{' '}
+              <strong>40% to 100%</strong>. This time it returned{' '}
+              <code>C5C808</code> for the cluster and used all three corrected
+              values.
             </p>
             <BenchmarkTable
               caption="Exact recall of 30 identifiers after Oh My Pi compacted the conversation"
-              columns={['Threshold', 'Summary only', 'With excerpts']}
+              columns={['Threshold', 'Summary only', 'With excerpts', 'Gain']}
               rows={[
-                ['98,304', '17/30', '30/30'],
-                ['196,608', '12/30', '30/30'],
+                [
+                  '98,304',
+                  '17/30',
+                  '30/30',
+                  <span className="text-green-700 dark:text-green-400">
+                    +13
+                  </span>,
+                ],
+                [
+                  '196,608',
+                  '12/30',
+                  '30/30',
+                  <span className="text-green-700 dark:text-green-400">
+                    +18
+                  </span>,
+                ],
               ]}
             />
             <p>
-              I used a fresh set of identifiers for the two-summary test with
-              excerpts. I kept the 196,608-token threshold and the extension.
-              The 30/30 score measures exact recall on this synthetic task. It
-              doesn’t tell me how well Qwen remembers a design decision buried
-              in a long discussion. The owner, router and mirror all matched my
-              corrections. Those were the three answers I cared about most.
+              Gain counts additional correct answers. At 98,304 tokens, Oh My Pi
+              compacted twice. I used a fresh set of identifiers for the run
+              with excerpts at that threshold. The other four runs used the same
+              values.
+            </p>
+            <details className="my-5">
+              <summary className="cursor-pointer font-bold underline underline-offset-4">
+                See the scores for each group of five
+              </summary>
+              <p className="mt-3">
+                The two middle columns show recall with the summary alone. With
+                excerpts, both thresholds gave the same scores.
+              </p>
+              <BenchmarkTable
+                caption="Correct identifiers by position in the conversation, out of five per group"
+                columns={['Group', '98,304', '196,608', 'With excerpts']}
+                rows={[
+                  ['1', '5/5', '5/5', '5/5'],
+                  ['2', '0/5', '0/5', '5/5'],
+                  ['3', '2/5', '2/5', '5/5'],
+                  ['4', '0/5', '0/5', '5/5'],
+                  ['5', '5/5', '0/5', '5/5'],
+                  ['6', '5/5', '5/5', '5/5'],
+                ]}
+              />
+              <p>
+                Group five accounts for the entire five-answer gap between the
+                two summary-only runs. It contained the parser, storage, proxy,
+                index and shard identifiers.
+              </p>
+              <p>
+                <a href="/log/qwen4-strata/recall.csv" download>
+                  Download the results for all 30 labels across five runs (CSV)
+                </a>
+              </p>
+            </details>
+            <h3>Why I kept the 196,608-token threshold</h3>
+            <p>
+              With excerpts, both settings scored 30/30. At 196,608 tokens I
+              only needed one compaction instead of two, and I still had 65,536
+              tokens left in Qwen’s 262,144-token window at the trigger point.
+              Here’s the setting I kept in Oh My Pi 19.8.11’s{' '}
+              <code>config.yml</code>.
+            </p>
+            <pre className={snippet}>
+              <code>{`compaction:
+  modelThresholds:
+    "strata/Qwen4-35B-A3B-IQ3_S": "f196608"`}</code>
+            </pre>
+            <p>
+              Oh My Pi counts the incoming message too. In the summary-only run,
+              it logged 167,545 tokens just before compaction. The next
+              inventory export would have pushed the total past 196,608.
+            </p>
+            <h3 id="qwen-recall" className="scroll-mt-6">
+              Download the Oh My Pi recall extension
+            </h3>
+            <p>
+              <a
+                href="/log/qwen4-strata/qwen-recall.ts"
+                download="qwen-recall.ts"
+              >
+                Download qwen-recall.ts
+              </a>{' '}
+              and save it in <code>~/.omp/agent/extensions/</code>. Restart Oh
+              My Pi with extensions enabled. The file targets the local{' '}
+              <code>strata/Qwen4-35B-A3B-IQ3_S</code> model. If your names
+              differ, edit <code>provider</code> and <code>modelId</code> at the
+              top of the file.
+            </p>
+            <p>
+              The extension looks back through the compacted part of the current
+              conversation, stopping at the last reset. It picks up to 60
+              distinct user messages, newest first, and skips anything over
+              2,000 characters. That kept the short deployment notes and left
+              out the inventory dumps. I capped the excerpts at 12,000
+              characters total and put them back in chronological order so
+              corrections follow the values they replace.
+            </p>
+            <p>
+              Those excerpts go to the model again. The filter skips some common
+              credential patterns, but it can miss sensitive text. To remove the
+              extension, move the file out of the extensions folder and restart
+              Oh My Pi.
+            </p>
+            <p>
+              I ran each condition once. The 30/30 result tells me that Qwen
+              could use the exact notes I put back in front of it. A design
+              decision buried in a long code review could still disappear
+              because the extension skips long messages.
             </p>
           </section>
         </article>
