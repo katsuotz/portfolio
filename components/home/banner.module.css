@@ -5,7 +5,7 @@
 }
 
 .hero {
-  grid-template-rows: minmax(0, 0.9fr) auto minmax(5rem, 1fr);
+  grid-template-rows: minmax(0, 0.9fr) auto minmax(3.5rem, 1fr);
 }
 
 .hero::before {
@@ -19,7 +19,7 @@
   opacity: 0.24;
 }
 
-.title {
+.wordmark {
   width: min(88vw, 42rem);
 }
 
@@ -95,12 +95,14 @@
   transform-origin: center;
 }
 
-@media (min-width: 64rem), (orientation: landscape) and (max-height: 36rem) {
+@media (min-width: 64rem),
+  (max-height: 34rem),
+  (min-aspect-ratio: 4/5) and (max-height: 54rem) {
   .hero::before {
     inset-inline: 12%;
   }
 
-  .title {
+  .wordmark {
     width: min(49vw, 96dvh, 54rem);
   }
 
@@ -139,13 +141,10 @@
   }
 }
 
-@media (orientation: landscape) and (max-height: 30rem) {
-  .hero {
-    grid-template-rows: minmax(0, 0.9fr) auto minmax(3.5rem, 1fr);
-  }
-
+@media (max-height: 34rem) {
   .eye {
-    width: min(26%, 53dvh);
+    /* Leave room for the name between the eyes in narrow windows. */
+    width: min(26%, 53dvh, 50% - 6rem);
   }
 }
 
