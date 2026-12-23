@@ -6,3 +6,43 @@ yarn = false
 [install.lockfile]
 # Use bun.lock instead of package-lock.json
 print = "bun"
+
+[lint]
+typeAware = true
+typeCheck = true
+ignorePatterns = [
+  "package.*json",
+  "node_modules/",
+  "dist/",
+  "**/*.min.js",
+  "src/assets/",
+  "*.d.ts",
+  "public/firebase-messaging-sw.js",
+]
+
+[lint.rules]
+"react/no-unescaped-entities" = "off"
+"@next/next/no-page-custom-font" = "off"
+"unicorn/no-useless-spread" = "off"
+"unicorn/no-new-array" = "off"
+
+[fmt]
+trailingComma = "es5"
+tabWidth = 2
+semi = false
+singleQuote = true
+htmlWhitespaceSensitivity = "ignore"
+printWidth = 80
+ignorePatterns = [
+  ".DS_Store",
+  "node_modules",
+  "/dist",
+  "/package",
+  ".env",
+  ".env.*",
+  "!.env.example",
+  "/public",
+  "pnpm-lock.yaml",
+  "package-lock.json",
+  "yarn.lock",
+]

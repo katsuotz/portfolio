@@ -15,9 +15,10 @@
 - Prefer existing dependencies and platform APIs before adding a package.
 - Common commands:
   - `bun dev` starts Turbopack on port 8081.
-  - `bun run lint` runs type-aware Oxlint and TypeScript checks.
+  - `bun lint` (or `bun run lint`) runs Bun's type-aware lint and TypeScript checks.
+  - `bun lint --fix <touched-files>` applies lint fixes to specific files.
   - `bun run build` creates the static export in `out/`.
-  - `bunx oxfmt <touched-files>` formats only the files changed by the task.
+  - `bun format <touched-files>` runs `bun fmt` on only the files changed by the task.
 - Do not run the repository-wide formatter in a dirty worktree unless the user explicitly requests a full formatting pass.
 
 ## Repository Structure
