@@ -18,6 +18,12 @@ export default function Log() {
           <div>
             <h2>2026</h2>
             <p>
+              <Link href="/log/2026/my-coding-workflow-with-orca-and-tailscale">
+                🔗 How I Work Across Devices with Orca and Tailscale{' '}
+                <time dateTime="2026-12-25">(2026/12/25)</time>
+              </Link>
+            </p>
+            <p>
               <Link href="/log/2026/qwen4-strata">
                 🔗 How I Got Qwen4 Uncensored Running on Windows with Strata and
                 a 16 GB GPU <time dateTime="2026-12-23">(2026/12/23)</time>
