@@ -1,4 +1,5 @@
 import HeroEyes from './hero-eyes'
+import HeroRain from './hero-rain'
 import styles from './banner.module.css'
 
 export default function Banner() {
@@ -11,6 +12,7 @@ export default function Banner() {
         aria-hidden="true"
         className={`pointer-events-none absolute -z-20 ${styles.frame}`}
       />
+      <HeroRain />
       <div className="row-start-2 grid justify-items-center">
         <HeroEyes />
         <h1 id="hero-title" className="grid justify-items-center">

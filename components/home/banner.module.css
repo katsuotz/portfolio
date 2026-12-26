@@ -8,19 +8,17 @@
   grid-template-rows: minmax(0, 0.9fr) auto minmax(3.5rem, 1fr);
 }
 
-.hero::before {
-  position: absolute;
-  inset: 0.125rem 0 0;
-  z-index: -15;
-  pointer-events: none;
-  content: '';
-  background: currentColor;
-  mask: url('/hero-impact.svg') center / 100% 100% no-repeat;
-  opacity: 0.24;
-}
-
 .wordmark {
   width: min(88vw, 42rem);
+}
+
+.rain {
+  image-rendering: pixelated;
+  opacity: 0.48;
+  mask-image:
+    radial-gradient(ellipse 67% 34% at 50% 62%, transparent 48%, black),
+    radial-gradient(ellipse 6rem 8rem at 50% 100%, transparent 45%, black);
+  mask-composite: intersect;
 }
 
 .frame {
@@ -40,7 +38,7 @@
 .artwork {
   position: relative;
   width: 100%;
-  height: min(48vw, 38dvh, 21rem);
+  height: min(57vw, 45dvh, 25rem);
   margin-bottom: clamp(0.5rem, 1.6vw, 1.5rem);
   pointer-events: none;
   overflow: hidden;
@@ -67,6 +65,7 @@
   top: 52%;
   width: 51%;
   max-width: 25rem;
+  scale: 1.15;
 }
 
 .eye svg {
@@ -75,14 +74,29 @@
   height: auto;
 }
 
+.eye::after {
+  position: absolute;
+  inset: 16% 0 22%;
+  content: '';
+  background: repeating-conic-gradient(
+      var(--home-canvas) 0 25%,
+      transparent 0 50%
+    )
+    0 0 / 4px 4px;
+  mask-image: linear-gradient(transparent, black 32% 66%, transparent);
+  opacity: 0.18;
+}
+
 .eye:first-child {
   left: 0;
   translate: 0 -46%;
+  transform-origin: 70% 44%;
 }
 
 .eye:last-child {
   right: 0;
   translate: 0 -46.4%;
+  transform-origin: 30% 44%;
 }
 
 :global(.dark) .eye {
@@ -98,8 +112,10 @@
 @media (min-width: 64rem),
   (max-height: 34rem),
   (min-aspect-ratio: 4/5) and (max-height: 54rem) {
-  .hero::before {
-    inset-inline: 12%;
+  .rain {
+    mask-image:
+      radial-gradient(ellipse 44% 48% at 50% 48%, transparent 52%, black),
+      radial-gradient(ellipse 7rem 9rem at 50% 100%, transparent 45%, black);
   }
 
   .wordmark {
@@ -122,8 +138,8 @@
 
   .eye {
     top: 49%;
-    width: 26%;
-    max-width: 35rem;
+    width: max(22%, 50% - 30rem);
+    max-width: clamp(35rem, 64dvh, 42rem);
   }
 
   .eye svg {
@@ -144,7 +160,7 @@
 @media (max-height: 34rem) {
   .eye {
     /* Leave room for the name between the eyes in narrow windows. */
-    width: min(26%, 53dvh, 50% - 6rem);
+    width: min(22%, 53dvh, 50% - 6rem);
   }
 }
 
