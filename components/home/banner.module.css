@@ -14,9 +14,9 @@
 
 .rain {
   image-rendering: pixelated;
-  opacity: 0.48;
+  opacity: 0.6;
   mask-image:
-    radial-gradient(ellipse 67% 34% at 50% 62%, transparent 48%, black),
+    radial-gradient(ellipse 44% 34% at 50% 62%, transparent 48%, black),
     radial-gradient(ellipse 6rem 8rem at 50% 100%, transparent 45%, black);
   mask-composite: intersect;
 }
@@ -113,6 +113,7 @@
   (max-height: 34rem),
   (min-aspect-ratio: 4/5) and (max-height: 54rem) {
   .rain {
+    opacity: 0.48;
     mask-image:
       radial-gradient(ellipse 44% 48% at 50% 48%, transparent 52%, black),
       radial-gradient(ellipse 7rem 9rem at 50% 100%, transparent 45%, black);
@@ -174,11 +175,11 @@
   }
 
   .spark {
-    animation: glint 550ms 240ms ease-out;
+    animation: glint 550ms 240ms ease-out, pulse 3.2s 1.2s ease-in-out infinite;
   }
 
   .artwork {
-    animation: blink 8s 0.8s 2;
+    animation: blink 8s 0.8s infinite;
   }
 
   @supports (animation-timeline: scroll()) {
@@ -226,5 +227,16 @@
 @keyframes drift {
   to {
     transform: translateY(2rem);
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    scale: 1;
+  }
+  50% {
+    opacity: 0.55;
+    scale: 0.85;
   }
 }

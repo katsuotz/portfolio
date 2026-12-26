@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 
 const eyes = [
   { side: 'left', x: 0.43, y: 0.439, direction: 1 },
-  { side: 'right', x: 0.546, y: 0.443, direction: -1 },
+  { side: 'right', x: 0.586, y: 0.443, direction: -1 },
 ] as const
 
 export default function HeroEyeMotion() {
