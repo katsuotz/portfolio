@@ -6,7 +6,7 @@ export default function Banner() {
   return (
     <section
       aria-labelledby="hero-title"
-      className={`relative isolate grid h-[calc(100dvh_-_--spacing(18))] min-h-min grid-cols-1 overflow-hidden pt-4 pb-6 text-center [@media(max-height:36rem)]:py-3 ${styles.hero}`}
+      className={`relative isolate grid h-[calc(100dvh_-_4.5rem)] min-h-min grid-cols-1 overflow-hidden pt-4 pb-6 text-center [@media(max-height:36rem)]:py-3 ${styles.hero}`}
     >
       <div
         aria-hidden="true"
@@ -40,17 +40,16 @@ export default function Banner() {
           <span className="mt-5 text-[clamp(1.125rem,2vw,1.625rem)] leading-tight font-semibold tracking-tight lg:mt-7 [@media(max-height:24rem)]:mt-3">
             Muhammad Irfan Fakhri
           </span>
-          <span className="mt-1 font-[family-name:var(--font-home-mono)] text-xs tracking-[0.1em] text-[var(--home-muted)] uppercase sm:text-sm">
-            Software Engineer
-          </span>
         </h1>
+        <p className="mt-1 font-[family-name:var(--font-home-mono)] text-xs tracking-[0.1em] text-[var(--home-muted)] uppercase sm:text-sm">
+          Software Engineer
+        </p>
       </div>
       <a
         href="#about"
         aria-label="Scroll to About"
-        className="group row-start-3 grid h-12 min-w-16 scroll-mt-20 self-end justify-self-center place-items-center content-center gap-1 px-2 font-[family-name:var(--font-home-mono)] text-xs tracking-[0.1em] uppercase focus-visible:outline-2 focus-visible:outline-offset-4"
+        className="group row-start-3 grid h-12 min-w-16 scroll-mt-20 self-end justify-self-center place-items-center focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        About
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
