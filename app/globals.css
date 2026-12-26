@@ -257,10 +257,10 @@ html:has(.home-editorial) body {
   margin-bottom: 1rem;
 }
 .log a {
-  @apply text-blue-400;
+  @apply text-blue-700 dark:text-blue-400;
 }
 .log a:hover {
-  @apply dark:text-white;
+  @apply text-blue-900 underline underline-offset-4 dark:text-white;
 }
 .log h2 {
   @apply text-xl;

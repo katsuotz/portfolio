@@ -2,20 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Document</title>
+    <title>Drawing Canvas</title>
     <link rel="stylesheet" href="style.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   </head>
   <body>
-    <canvas id="canvas" width="800" height="400"></canvas>
+    <canvas
+      id="canvas"
+      width="800"
+      height="400"
+      aria-label="Drawing canvas"
+      aria-describedby="drawing-help"
+    ></canvas>
 
-    <p style="color: #ffffff; margin-top: 1rem">
-      Choose color and draw on the canvas above
-    </p>
-    <div class="flex">
-      <div class="color red" data-color="#f00"></div>
-      <div class="color green" data-color="#0f0"></div>
-      <div class="color blue" data-color="#00f"></div>
+    <p id="drawing-help">Pick a color, then draw on the canvas.</p>
+    <div class="palette" role="group" aria-label="Drawing color">
+      <input class="color red" type="radio" name="ink" value="#f00" aria-label="Red" checked />
+      <input class="color green" type="radio" name="ink" value="#0f0" aria-label="Green" />
+      <input class="color blue" type="radio" name="ink" value="#00f" aria-label="Blue" />
     </div>
 
     <script src="app.js"></script>

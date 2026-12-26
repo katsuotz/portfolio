@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import CodeBlock from '@/components/ui/code-block'
 import { editorialType } from '@/lib/editorial-typography'
 
@@ -23,35 +23,57 @@ interface ShowcaseSource {
   src: string
 }
 
+type CodeView = { source: ShowcaseSource } & (
+  { status: 'loading' | 'error' } | { status: 'ready'; code: string }
+)
+
 const controlClassName = `inline-flex min-h-11 items-center justify-center border border-[var(--home-line)] bg-[var(--home-surface-raised)] px-4 font-[family-name:var(--font-home-mono)] uppercase tracking-[0.11em] text-[var(--home-ink)] transition-colors hover:border-[var(--home-accent)] hover:text-[var(--home-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--home-accent)] motion-reduce:transition-none ${editorialType.micro}`
 
 const activeControlClassName =
   'border-[var(--home-accent)] bg-[var(--home-accent)] text-[var(--home-on-accent)] hover:bg-[var(--home-accent-hover)] hover:text-[var(--home-on-accent)]'
 
 export default function ShowcaseItem({ showcase }: { showcase: ShowcaseType }) {
-  const [showCode, setShowCode] = useState(false)
-  const [indexCode, setIndexCode] = useState(0)
-  const [code, setCode] = useState({
-    code: '',
-    type: 'html',
-  })
+  const [codeView, setCodeView] = useState<CodeView | null>(null)
+  const requestRef = useRef<AbortController | null>(null)
+  const codePanelRef = useRef<HTMLDivElement>(null)
+  const statusId = useId()
+  const showCode = codeView !== null
+  const sourceType = codeView?.source.type.toUpperCase()
 
-  const loadCode = async (index: number = 0) => {
-    if (!Array.isArray(showcase.src)) return
-    const res = await fetch(showcase.src[index].src)
-    const text = await res.text()
-    setIndexCode(index)
-    setCode({
-      code: text,
-      type: showcase.src[index].type,
-    })
-  }
+  useEffect(() => () => requestRef.current?.abort(), [])
 
   useEffect(() => {
-    if (showCode) {
-      void loadCode()
-    }
+    if (showCode) codePanelRef.current?.focus()
   }, [showCode])
+
+  const loadCode = async (
+    source: ShowcaseSource,
+    cache: RequestCache = 'default'
+  ) => {
+    requestRef.current?.abort()
+    const request = new AbortController()
+    requestRef.current = request
+    setCodeView({ source, status: 'loading' })
+
+    const code = await fetch(source.src, { signal: request.signal, cache })
+      .then((response) => (response.ok ? response.text() : null))
+      .catch(() => null)
+
+    if (request.signal.aborted) return
+
+    requestRef.current = null
+    setCodeView(
+      code === null
+        ? { source, status: 'error' }
+        : { source, status: 'ready', code }
+    )
+  }
+
+  const showPreview = () => {
+    requestRef.current?.abort()
+    requestRef.current = null
+    setCodeView(null)
+  }
 
   return (
     <div
@@ -68,27 +90,79 @@ export default function ShowcaseItem({ showcase }: { showcase: ShowcaseType }) {
       >
         {Array.isArray(showcase.src) &&
           showcase.livePreview &&
-          (showCode ? (
-            <div className="w-full p-4 sm:p-5">
-              <div className="mb-4 flex gap-2">
-                {showcase.src.length > 1 &&
-                  showcase.src.map((src, index) => (
-                    <button
-                      type="button"
-                      key={src.src}
-                      className={cn(
-                        controlClassName,
-                        'grow',
-                        indexCode === index && activeControlClassName
-                      )}
-                      aria-pressed={indexCode === index}
-                      onClick={() => loadCode(index)}
-                    >
-                      {src.type}
-                    </button>
-                  ))}
-              </div>
-              <CodeBlock code={code.code} language={code.type} />
+          (codeView ? (
+            <div
+              ref={codePanelRef}
+              role="region"
+              tabIndex={-1}
+              aria-label={`${showcase.name} source code`}
+              aria-describedby={statusId}
+              className="w-full p-4 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[var(--home-accent)] sm:p-5"
+            >
+              {showcase.src.length > 1 && (
+                <div
+                  role="group"
+                  aria-label="Source files"
+                  className="mb-4 flex flex-wrap gap-2"
+                >
+                  {showcase.src.map((source) => {
+                    const active = codeView.source.src === source.src
+
+                    return (
+                      <button
+                        type="button"
+                        key={source.src}
+                        className={cn(
+                          controlClassName,
+                          'grow',
+                          active && activeControlClassName
+                        )}
+                        aria-pressed={active}
+                        onClick={() => {
+                          if (!active) void loadCode(source)
+                        }}
+                      >
+                        {source.type}
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+              <p
+                id={statusId}
+                role="status"
+                className={
+                  codeView.status === 'ready'
+                    ? 'sr-only'
+                    : cn(editorialType.card, 'text-[var(--home-ink)]')
+                }
+              >
+                {codeView.status === 'loading'
+                  ? `Loading ${sourceType} source…`
+                  : codeView.status === 'error'
+                    ? `Could not load ${sourceType} source.`
+                    : `${sourceType} source loaded.`}
+              </p>
+              {codeView.status === 'error' && (
+                <button
+                  type="button"
+                  className={cn(controlClassName, 'mt-3')}
+                  aria-label={`Retry loading ${sourceType} source`}
+                  onClick={() => {
+                    codePanelRef.current?.focus()
+                    void loadCode(codeView.source, 'reload')
+                  }}
+                >
+                  Retry
+                </button>
+              )}
+              {codeView.status === 'ready' && (
+                <CodeBlock
+                  key={codeView.source.src}
+                  code={codeView.code}
+                  language={codeView.source.type}
+                />
+              )}
             </div>
           ) : (
             <iframe
@@ -139,7 +213,7 @@ export default function ShowcaseItem({ showcase }: { showcase: ShowcaseType }) {
                     !showCode && activeControlClassName
                   )}
                   aria-pressed={!showCode}
-                  onClick={() => setShowCode(false)}
+                  onClick={showPreview}
                 >
                   Preview
                 </button>
@@ -151,7 +225,11 @@ export default function ShowcaseItem({ showcase }: { showcase: ShowcaseType }) {
                     showCode && activeControlClassName
                   )}
                   aria-pressed={showCode}
-                  onClick={() => setShowCode(true)}
+                  onClick={() => {
+                    if (!showCode && Array.isArray(showcase.src)) {
+                      void loadCode(showcase.src[0])
+                    }
+                  }}
                 >
                   Code
                 </button>

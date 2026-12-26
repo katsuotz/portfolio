@@ -1,74 +1,59 @@
 (function () {
-  let color = "#f00";
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+  const palette = document.querySelector(".palette");
+  let pointerId = null;
+  let lastX;
+  let lastY;
 
-  let canvas = document.getElementById("canvas");
-  let ctx = canvas.getContext("2d");
+  ctx.lineCap = "round";
 
-  let x1, x2, y1, y2;
+  function draw(event, start = false) {
+    const { left, top, width, height } = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / width;
+    const x = (event.clientX - left) * scaleX;
+    const y = ((event.clientY - top) * canvas.height) / height;
 
-  // Get coordinates from mouse or touch event
-  function getCoords(e) {
-    if (e.touches && e.touches.length > 0) {
-      return {
-        x: e.touches[0].clientX - canvas.getBoundingClientRect().left,
-        y: e.touches[0].clientY - canvas.getBoundingClientRect().top,
-      };
-    } else {
-      return {
-        x: e.offsetX,
-        y: e.offsetY,
-      };
-    }
-  }
-
-  function startDrawing(e) {
-    const coords = getCoords(e);
-    x2 = coords.x;
-    y2 = coords.y;
-
-    if (e.type.startsWith("touch")) {
-      canvas.addEventListener("touchmove", drag, { passive: false });
-      canvas.addEventListener("touchend", stopDrag);
-    } else {
-      canvas.onmousemove = drag;
-      canvas.onmouseup = stopDrag;
-    }
-  }
-
-  function drag(e) {
-    e.preventDefault();
-
-    x1 = x2;
-    y1 = y2;
-
-    const coords = getCoords(e);
-    x2 = coords.x;
-    y2 = coords.y;
+    if (!start && x === lastX && y === lastY) return;
 
     ctx.beginPath();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2;
-    ctx.moveTo(x1, y1);
-    ctx.lineTo(x2, y2);
-    ctx.stroke();
-    ctx.closePath();
-  }
-
-  function stopDrag() {
-    canvas.onmousemove = null;
-    canvas.onmouseup = null;
-
-    canvas.removeEventListener("touchmove", drag);
-    canvas.removeEventListener("touchend", stopDrag);
-  }
-
-  canvas.addEventListener("mousedown", startDrawing);
-  canvas.addEventListener("touchstart", startDrawing, { passive: false });
-
-  document.addEventListener("click", function (e) {
-    let el = e.target;
-    if (el.className.includes("color")) {
-      color = el.getAttribute("data-color");
+    if (start) {
+      ctx.lineWidth = 2 * scaleX;
+      ctx.arc(x, y, ctx.lineWidth / 2, 0, 2 * Math.PI);
+      ctx.fill();
+    } else {
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(x, y);
+      ctx.stroke();
     }
+    lastX = x;
+    lastY = y;
+  }
+
+  function stopDrawing(event) {
+    if (event.pointerId === pointerId) pointerId = null;
+  }
+
+  canvas.addEventListener("pointerdown", function (event) {
+    if (pointerId !== null || event.button !== 0) return;
+
+    canvas.setPointerCapture(event.pointerId);
+    pointerId = event.pointerId;
+    ctx.fillStyle = ctx.strokeStyle = palette.querySelector("input:checked").value;
+    draw(event, true);
   });
+
+  canvas.addEventListener("pointermove", function (event) {
+    if (event.pointerId === pointerId) draw(event);
+  });
+
+  canvas.addEventListener("pointerup", function (event) {
+    if (event.pointerId !== pointerId) return;
+
+    draw(event);
+    stopDrawing(event);
+  });
+
+  canvas.addEventListener("pointercancel", stopDrawing);
+  canvas.addEventListener("lostpointercapture", stopDrawing);
 })();

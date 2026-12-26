@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr'
+import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr'
 import Link from 'next/link'
 import PhotoFigure from '@/components/photography/photo-figure'
 import { featuredPhotography } from '@/lib/photography'
@@ -22,7 +22,7 @@ export default function Photography() {
             href="/photography"
             className="inline-flex items-center gap-2 text-sm hover:underline"
           >
-            View all <ArrowUpRightIcon aria-hidden="true" />
+            View all <ArrowRightIcon aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -44,10 +44,10 @@ export default function Photography() {
           <Link
             key={label}
             href={label === 'Log' ? '/log' : '/showcase'}
-            className="flex items-center justify-between border-b border-[var(--home-line)] py-5 text-2xl tracking-tight hover:text-[var(--home-muted)] md:text-4xl"
+            className="flex items-center justify-between border-b border-[var(--home-line)] py-4 text-xl tracking-tight hover:text-[var(--home-muted)] md:py-5 md:text-4xl"
           >
             {label}
-            <ArrowUpRightIcon aria-hidden="true" />
+            <ArrowRightIcon aria-hidden="true" />
           </Link>
         ))}
       </div>

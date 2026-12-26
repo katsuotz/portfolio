@@ -36,7 +36,7 @@ const achievements = [
 
 const skillGroups = [
   {
-    label: 'Interfaces',
+    label: 'Frontend',
     skills: [
       'JavaScript',
       'TypeScript',
@@ -49,7 +49,7 @@ const skillGroups = [
     ],
   },
   {
-    label: 'Systems',
+    label: 'Backend & Testing',
     skills: ['Node.js', 'Go', 'Python', 'PHP', 'Laravel', 'Vitest'],
   },
   {
@@ -184,14 +184,9 @@ export default function Credentials() {
                 className="border-b border-[var(--home-line)] py-5 last:border-b-0 md:border-b-0 md:border-l md:pl-6 md:first:border-l-0"
                 key={group.label}
               >
-                <p
-                  className={cn(
-                    'mb-4 font-[family-name:var(--font-home-sans)] font-medium text-[var(--home-ink)]',
-                    editorialType.micro
-                  )}
-                >
+                <h4 className={cn('mb-3 font-medium', editorialType.secondary)}>
                   {group.label}
-                </p>
+                </h4>
                 <ul className="flex flex-wrap gap-x-4 gap-y-2">
                   {group.skills.map((skill) => (
                     <li

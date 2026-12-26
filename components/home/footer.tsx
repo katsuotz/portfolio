@@ -16,10 +16,14 @@ export default function Footer({
         className="mx-auto w-full max-w-[1440px] px-5 pb-8 md:px-8 lg:px-16"
       >
         <a
-          className="flex items-center justify-between border-y border-[var(--home-line)] py-10 text-[clamp(1rem,5.5vw,5.5rem)] tracking-[-0.055em] hover:text-[var(--home-muted)]"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 border-y border-[var(--home-line)] py-7 text-[clamp(1rem,5.5vw,5.5rem)] tracking-[-0.035em] hover:text-[var(--home-muted)] md:py-10"
           href="mailto:m.irfan.fakhri66@gmail.com"
         >
-          m.irfan.fakhri66@gmail.com <ArrowUpRightIcon aria-hidden="true" />
+          <h2 className="col-span-2 text-[clamp(2.65rem,7vw,6rem)] leading-none font-medium tracking-[-0.04em] uppercase md:hidden">
+            Contact
+          </h2>
+          <span>m.irfan.fakhri66@gmail.com</span>
+          <ArrowUpRightIcon aria-hidden="true" />
         </a>
         <div className="grid grid-cols-[1fr_auto] items-center gap-2 py-6 text-sm sm:grid-cols-[1fr_auto_1fr]">
           <Link

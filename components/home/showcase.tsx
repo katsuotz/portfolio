@@ -50,7 +50,7 @@ export default function Showcase() {
         },
       ],
       className: 'col-span-12 md:col-span-6',
-      iframeClassName: 'w-full aspect-square',
+      iframeClassName: 'aspect-square w-full md:min-h-96',
       highlight: true,
       livePreview: true,
     },
@@ -72,7 +72,7 @@ export default function Showcase() {
       ],
       className: 'col-span-12 md:col-span-6',
       cardClassName: 'h-full',
-      iframeClassName: 'w-full h-full min-h-[700px]',
+      iframeClassName: 'aspect-square min-h-96 w-full',
       highlight: true,
       livePreview: true,
     },
@@ -95,8 +95,8 @@ export default function Showcase() {
             editorialType.body
           )}
         >
-          Welcome to my showcase — a collection of projects I crafted from
-          scratch during my competitive journey between 2018 and 2020.
+          I built these demos from scratch for competitions between 2018 and
+          2020. Try them here or explore the source code.
         </p>
       </div>
       <div>
