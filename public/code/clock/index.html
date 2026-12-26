@@ -2,10 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>Clock</title>
 
@@ -29,52 +26,44 @@
       }
 
       #clock {
-        min-width: 560px;
-        min-height: 560px;
-        border-radius: 1000px;
+        --size: min(92vmin, 560px);
+        --unit: calc(var(--size) / 560);
+        width: var(--size);
+        aspect-ratio: 1;
+        border-radius: 50%;
         position: relative;
         background-image: url("./clock.png");
         background-size: cover;
       }
 
-      #clock::after {
-        width: 20px;
-        height: 20px;
-        content: "";
-        /*background-color: #f00;*/
-        border-radius: 30px;
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-      }
-
       #time > div {
+        --tail: -20;
         position: absolute;
         left: 50%;
         top: 50%;
-        width: 200px;
-        height: 20px;
+        height: calc(20 * var(--unit));
         background-color: #242424;
         transform-origin: left;
-        transform: translateY(-50%) rotate(-90deg) translateX(-45px);
+        transform: translateY(-50%) rotate(var(--angle, -90deg))
+          translateX(calc(var(--tail) * var(--unit)));
       }
 
       #time > div#hours {
-        width: 170px;
+        width: calc(170 * var(--unit));
       }
 
       #time > div#minutes {
-        width: 235px;
+        width: calc(235 * var(--unit));
       }
 
       #time > div#seconds {
+        --tail: -45;
         background-color: transparent;
         background-image: url("./seconds.png");
         background-size: contain;
         background-position: center;
-        width: 230px;
-        height: 60px;
+        width: calc(230 * var(--unit));
+        height: calc(60 * var(--unit));
         background-repeat: no-repeat;
       }
     </style>
@@ -91,28 +80,21 @@
     </div>
 
     <script>
-      let hourItem = document.getElementById("hours");
-      let minuteItem = document.getElementById("minutes");
-      let secondItem = document.getElementById("seconds");
-
-      setInterval(function () {
-        changeTime();
-      }, 1000);
+      const hourItem = document.getElementById("hours");
+      const minuteItem = document.getElementById("minutes");
+      const secondItem = document.getElementById("seconds");
 
       function changeTime() {
-        let time = new Date();
+        const time = new Date();
+        const seconds = time.getSeconds();
+        const minutes = time.getMinutes() + seconds / 60;
+        const hours = time.getHours() + minutes / 60;
 
-        let hours = time.getHours();
-        let minutes = time.getMinutes();
-        let seconds = time.getSeconds();
+        hourItem.style.setProperty("--angle", `${hours * 30 - 90}deg`);
+        minuteItem.style.setProperty("--angle", `${minutes * 6 - 90}deg`);
+        secondItem.style.setProperty("--angle", `${seconds * 6 - 90}deg`);
 
-        let hourAngle = (hours / 12) * 360 - 90;
-        let minutesAngle = (minutes / 60) * 360 - 90;
-        let secondAngle = (seconds / 60) * 360 - 90;
-
-        hourItem.style.transform = `translateY(-50%) rotate(${hourAngle}deg) translateX(-20px)`;
-        minuteItem.style.transform = `translateY(-50%) rotate(${minutesAngle}deg) translateX(-20px)`;
-        secondItem.style.transform = `translateY(-50%) rotate(${secondAngle}deg) translateX(-45px)`;
+        setTimeout(changeTime, 1000 - time.getMilliseconds());
       }
 
       changeTime();

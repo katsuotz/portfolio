@@ -1,5 +1,5 @@
 import ProjectItem, { ProjectType } from '@/components/home/project-item'
-import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr'
+import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { editorialType } from '@/lib/editorial-typography'
@@ -20,7 +20,7 @@ export default function Project({
       year: '2025 - Now',
       tag: 'AI',
       description:
-        'A no-code platform for building and running AI-powered business workflows via a visual drag-and-drop builder.',
+        'Teams build AI workflows without writing code. One Shieldbase workflow turns a floor plan into four 3D views and a video.',
       image: {
         alt: 'Shieldbase workflow that turns a floor plan into four 3D views and a video',
         src: '/project/shieldbase.webp',
@@ -30,7 +30,7 @@ export default function Project({
       caseStudy: {
         role: 'Software Engineer',
         contribution:
-          'I helped build the AI workspace that brings models, data, and agents together and gives teams a way to assemble workflows without writing code.',
+          'I helped bring AI models, data, and agents into one workspace so teams could connect them in a drag-and-drop editor.',
       },
       highlight: true,
     },
@@ -40,7 +40,7 @@ export default function Project({
       year: '2025',
       tag: 'Agritech',
       description:
-        'A platform to manage orders from quotation to logistics, inbound, and grading.',
+        'FarmByte manages orders from the initial quote through shipping, receiving, and grading.',
       image: {
         alt: 'FarmByte order list with filters and a table of order details',
         src: '/project/farmbyte_oms.webp',
@@ -50,7 +50,7 @@ export default function Project({
       caseStudy: {
         role: 'Frontend Developer',
         contribution:
-          'I built reusable UI components, integrated APIs, and refined the business logic behind FarmByte’s web applications.',
+          'I built reusable UI components, integrated APIs, and refined the order management logic in FarmByte’s web apps.',
       },
       highlight: true,
     },
@@ -60,7 +60,7 @@ export default function Project({
       year: '2019 - 2025',
       tag: 'Education',
       description:
-        'An all-in-one web app for students in West Java, enabling seamless high school registration by providing a user-friendly platform with over 1 million users.',
+        'About 1.5 million people visited West Java’s high school admissions portal during the 2025 intake. A total of 570,874 students completed registration.',
       image: {
         alt: 'SPMB Jabar 2025 registration confirmation with a five-step progress bar and document upload',
         src: '/project/ppdb-1.webp',
@@ -70,7 +70,7 @@ export default function Project({
       caseStudy: {
         role: 'Full-Stack Developer',
         contribution:
-          'I worked on frontend and backend performance for the 2025 admissions cycle. We cached configuration in the browser and frequently requested data with Redis to reduce repeat requests and database queries.',
+          'I worked on performance for West Java’s school admissions portal. We cached settings in the browser and student records in Redis to cut repeat API calls and database queries.',
         writeup: {
           href: '/log/2025/full-stack-web-performance-optimization-frontend-backend-database-strategies',
           label: 'Read the 2025 performance write-up',
@@ -84,7 +84,7 @@ export default function Project({
       year: '2022 - 2025',
       tag: 'Logistics',
       description:
-        'A logistics CMS that manages first-mile pickup, middle-mile, and last-mile delivery to ensure smooth and reliable operations.',
+        'Paxel’s logistics system tracks shipments from pickup through transit to final delivery.',
       image: {
         alt: 'Paxel CMS table of customer ratings and comments',
         src: '/project/paxel-cms.webp',
@@ -94,7 +94,7 @@ export default function Project({
       caseStudy: {
         role: 'Full-Stack Developer',
         contribution:
-          'I improved and maintained the shipment applications used by customers, businesses, and warehouses.',
+          'I maintained and improved the tools that customers, businesses, and warehouse teams use to manage shipments at Paxel.',
       },
       highlight: true,
     },
@@ -297,13 +297,13 @@ export default function Project({
             id="selected-work-title"
             className="font-[family-name:var(--font-home-display)] text-[clamp(2.6rem,6vw,6rem)] leading-none font-medium tracking-[-0.04em] uppercase"
           >
-            Selected work
+            Selected projects
           </h2>
           <Link
             href="/projects"
             className="inline-flex min-h-11 items-center gap-2 text-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--home-accent)]"
           >
-            All projects <ArrowUpRightIcon aria-hidden="true" />
+            All projects <ArrowRightIcon aria-hidden="true" />
           </Link>
         </div>
         {filteredProject.map((project, index) => (
@@ -327,15 +327,24 @@ export default function Project({
         <h1 className="text-balance font-[family-name:var(--font-home-display)] text-[clamp(3.1rem,9.5vw,9rem)] leading-none font-medium tracking-[-0.045em] text-[var(--home-ink)] uppercase">
           Projects
         </h1>
-        <p
-          className={cn(
-            editorialType.body,
-            'max-w-[52ch] text-[var(--home-muted)]'
-          )}
-        >
-          Products, platforms, and experiments spanning AI, operations,
-          education, logistics, and the public sector.
-        </p>
+        <div>
+          <p
+            className={cn(
+              editorialType.body,
+              'max-w-[52ch] text-[var(--home-muted)]'
+            )}
+          >
+            Products and platforms I’ve worked on in AI, logistics, education,
+            agriculture, and the public sector.
+          </p>
+          <Link
+            href="/showcase"
+            className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium underline decoration-[var(--home-line)] underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            Competition demos &amp; source code
+            <ArrowRightIcon aria-hidden="true" className="shrink-0" />
+          </Link>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2">
@@ -352,7 +361,7 @@ export default function Project({
         className="mt-14 flex items-center justify-between border-t border-[var(--home-line)] py-6 text-2xl"
         href="/showcase"
       >
-        Showcases <ArrowUpRightIcon aria-hidden="true" />
+        Showcases <ArrowRightIcon aria-hidden="true" />
       </Link>
     </section>
   )

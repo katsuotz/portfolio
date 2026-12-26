@@ -41,7 +41,8 @@ export default function Log() {
             <p>
               <Link href="/log/2025/full-stack-web-performance-optimization-frontend-backend-database-strategies">
                 🔗 Full-Stack Web Performance Optimization: Frontend, Backend,
-                and Database Strategies (2024/11/30)
+                and Database Strategies{' '}
+                <time dateTime="2025-07-14">(2025/07/14)</time>
               </Link>
             </p>
           </div>

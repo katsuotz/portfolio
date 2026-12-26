@@ -3,7 +3,6 @@ import {
   ArrowRightIcon,
   ArrowSquareOutIcon,
   ArrowUpRightIcon,
-  MagnifyingGlassPlusIcon,
 } from '@phosphor-icons/react/dist/ssr'
 import {
   Dialog,
@@ -49,8 +48,36 @@ export default function ProjectItem({
   priority?: boolean
   imageFirst?: boolean
 }) {
-  const isCaseStudy = variant === 'bento'
-  const caseStudy = isCaseStudy ? project.caseStudy : undefined
+  const { caseStudy } = project
+  const overview = (
+    <>
+      <div className="mt-3 flex flex-col gap-1 font-[family-name:var(--font-home-mono)] text-xs text-[var(--home-muted)]">
+        <p>
+          {project.tag} · {project.year}
+        </p>
+        {caseStudy && <p>{caseStudy.role}</p>}
+      </div>
+      <p
+        className={cn(
+          'text-[var(--home-muted)]',
+          variant === 'bento'
+            ? [editorialType.body, 'mt-4 max-w-[38ch] md:mt-6']
+            : [editorialType.card, 'mt-3 max-w-[60ch]']
+        )}
+      >
+        {caseStudy?.contribution ?? project.description}
+      </p>
+      <DialogTrigger
+        aria-label={`View details for ${project.name}`}
+        className={cn(
+          'mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium underline decoration-[var(--home-line)] underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--home-accent)] md:mt-3',
+          variant === 'registry' && 'self-start after:absolute after:inset-0'
+        )}
+      >
+        View details <ArrowRightIcon aria-hidden="true" />
+      </DialogTrigger>
+    </>
+  )
   const description = (
     <DialogDescription
       className={cn(
@@ -64,7 +91,7 @@ export default function ProjectItem({
 
   return (
     <Dialog>
-      {isCaseStudy ? (
+      {variant === 'bento' ? (
         <article
           className={cn(
             'grid min-w-0 items-center gap-5 border-t border-[var(--home-line)] py-8 text-[var(--home-ink)] md:gap-8 md:py-12 lg:gap-14 lg:py-[4.5rem]',
@@ -82,26 +109,7 @@ export default function ProjectItem({
             <h3 className="text-balance font-[family-name:var(--font-home-display)] text-[clamp(2.25rem,4.25vw,4.5rem)] leading-[1.05] font-medium tracking-[-0.04em]">
               {project.name}
             </h3>
-            <div className="mt-3 flex flex-col gap-1 font-[family-name:var(--font-home-mono)] text-xs text-[var(--home-muted)] md:mt-4">
-              <p>
-                {project.tag} · {project.year}
-              </p>
-              {caseStudy && <p>{caseStudy.role}</p>}
-            </div>
-            <p
-              className={cn(
-                editorialType.body,
-                'mt-4 max-w-[38ch] text-[var(--home-muted)] md:mt-6'
-              )}
-            >
-              {project.description}
-            </p>
-            <DialogTrigger
-              aria-label={`View details for ${project.name}`}
-              className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium underline decoration-[var(--home-line)] underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--home-accent)] md:mt-3"
-            >
-              View details <ArrowRightIcon aria-hidden="true" />
-            </DialogTrigger>
+            {overview}
           </div>
           <Image
             {...project.image}
@@ -122,28 +130,8 @@ export default function ProjectItem({
               className="h-auto w-full transition-transform duration-300 group-hover/project:scale-[1.015] group-focus-within/project:scale-[1.015] motion-reduce:transform-none motion-reduce:transition-none"
             />
           </div>
-          <div className="mt-5 flex items-start justify-between gap-4">
-            <h2 className={projectTitle}>{project.name}</h2>
-            <MagnifyingGlassPlusIcon
-              aria-hidden="true"
-              className="size-6 shrink-0 transition-transform group-hover/project:scale-110 motion-reduce:transition-none"
-            />
-          </div>
-          <p className="mt-2 font-[family-name:var(--font-home-mono)] text-xs text-[var(--home-muted)]">
-            {project.tag} · {project.year}
-          </p>
-          <p
-            className={cn(
-              editorialType.card,
-              'mt-3 max-w-[60ch] text-[var(--home-muted)]'
-            )}
-          >
-            {project.description}
-          </p>
-          <DialogTrigger
-            aria-label={`View ${project.name} details`}
-            className="absolute inset-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[var(--home-accent)]"
-          />
+          <h2 className={cn(projectTitle, 'mt-5')}>{project.name}</h2>
+          {overview}
         </article>
       )}
       <DialogContent
@@ -206,7 +194,7 @@ export default function ProjectItem({
           >
             <Image
               {...project.image}
-              sizes={isCaseStudy ? 'calc(100vw - 16px)' : undefined}
+              sizes="calc(100vw - 16px)"
               className="h-auto w-full"
             />
             <span className="flex min-h-11 items-center justify-end gap-2 px-4 text-sm group-hover:underline sm:px-6">

@@ -10,15 +10,15 @@ import { cn } from '@/lib/utils'
 export type EditorialRoute =
   'home' | 'projects' | 'showcase' | 'photography' | 'log' | 'not-found'
 
-const workLink = {
+const projectsLink = {
   href: '/projects',
   homeHref: '#selected-work',
-  label: 'Work',
+  label: 'Projects',
   route: 'projects',
 } as const
 
 const links = [
-  workLink,
+  projectsLink,
   { href: '/#about', homeHref: '#about', label: 'About', route: undefined },
   { href: '/photography', label: 'Photography', route: 'photography' },
   { href: '/log', label: 'Log', route: 'log' },
@@ -38,12 +38,14 @@ function LinkSet({
       className={cn(mobile ? 'grid gap-1' : 'flex items-center gap-6 xl:gap-7')}
     >
       {links.map((link) => {
-        if (mobile && route === 'home' && link === workLink) return null
-
-        const fragment =
-          route === 'home' && 'homeHref' in link ? link.homeHref : undefined
+        const showAllProjects =
+          mobile && route === 'home' && link === projectsLink
+        const href =
+          route === 'home' && 'homeHref' in link && !showAllProjects
+            ? link.homeHref
+            : link.href
         // Native fragments move the keyboard tab sequence to the destination.
-        const NavLink = fragment ? 'a' : Link
+        const NavLink = href.startsWith('#') ? 'a' : Link
         const active = link.route === route
         const className = cn(
           'text-sm',
@@ -58,12 +60,12 @@ function LinkSet({
         return (
           <NavLink
             key={link.href}
-            href={fragment ?? link.href}
+            href={href}
             aria-current={active ? 'page' : undefined}
             className={className}
             onClick={onNavigate}
           >
-            {link.label}
+            {showAllProjects ? 'All projects' : link.label}
           </NavLink>
         )
       })}
@@ -136,10 +138,10 @@ export default function Navbar({ route = 'home' }: { route?: EditorialRoute }) {
         <div className="flex items-center gap-2 justify-self-end">
           {isHome && (
             <a
-              href={workLink.homeHref}
+              href={projectsLink.homeHref}
               className="inline-flex min-h-11 items-center px-2 text-sm font-medium underline-offset-4 hover:underline lg:hidden"
             >
-              {workLink.label}
+              {projectsLink.label}
             </a>
           )}
           <a
@@ -163,7 +165,7 @@ export default function Navbar({ route = 'home' }: { route?: EditorialRoute }) {
             >
               <ListIcon className="size-4" aria-hidden="true" />
             </summary>
-            <div className="absolute top-[calc(100%+0.75rem)] right-0 grid min-w-56 border border-[var(--home-line)] bg-[var(--home-canvas)] p-2 shadow-[0_18px_40px_var(--home-shadow)]">
+            <div className="absolute top-[calc(100%+0.75rem)] right-0 grid max-h-[calc(100dvh-5rem)] min-w-56 overflow-y-auto border border-[var(--home-line)] bg-[var(--home-canvas)] p-2">
               <LinkSet
                 route={route}
                 mobile

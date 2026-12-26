@@ -11,24 +11,38 @@
         box-sizing: border-box;
       }
 
-      html,
       body {
-        height: 100%;
+        --side: min(24vw, 50vh, 200px);
+        min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
+        gap: min(4vw, 4vh);
+      }
+
+      @media (max-width: 400px) {
+        body {
+          --side: min(50vw, 24vh, 200px);
+          flex-direction: column;
+        }
       }
 
       .scene {
-        margin: 0 100px;
+        /* The cube's space diagonal is √3 times its side. */
+        width: calc(1.8 * var(--side));
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
       }
 
       .cube {
-        width: 200px;
-        height: 200px;
+        --depth: calc(var(--side) / 2);
+        width: var(--side);
+        aspect-ratio: 1;
         position: relative;
         transform: rotateX(-30deg) rotateY(60deg);
         transform-style: preserve-3d;
+        animation: spin 4s linear 0.5s infinite;
       }
 
       .cube > div {
@@ -43,82 +57,59 @@
       .cube > div > span {
         flex: 0 0 33.3333%;
         height: 33.33333%;
-        border: 2px solid #fff;
+        border: clamp(1px, calc(var(--side) / 100), 2px) solid #fff;
       }
 
       .front {
-        transform: translateZ(100px);
+        transform: translateZ(var(--depth));
         background-color: #fa5252;
       }
 
       .back {
-        transform: translateZ(-100px);
+        transform: translateZ(calc(-1 * var(--depth)));
         background-color: #f76707;
       }
 
       .top {
-        transform: rotateX(90deg) translateZ(100px);
+        transform: rotateX(90deg) translateZ(var(--depth));
         background-color: #fab005;
       }
 
       .bottom {
-        transform: rotateX(90deg) translateZ(-100px);
+        transform: rotateX(90deg) translateZ(calc(-1 * var(--depth)));
         background-color: #7950f2;
       }
 
       .left {
-        transform: rotateY(90deg) translateZ(-100px);
+        transform: rotateY(90deg) translateZ(calc(-1 * var(--depth)));
         background-color: #4c6ef5;
       }
 
       .right {
-        transform: rotateY(90deg) translateZ(100px);
+        transform: rotateY(90deg) translateZ(var(--depth));
         background-color: #12b886;
       }
 
-      .rotateY > .cube {
-        animation: rotateYAnimation 4s infinite;
-        animation-delay: 0.5s;
+      .rotateY {
+        --axis: 0, 1, 0;
       }
 
-      .rotateX > .cube {
-        animation: rotateXAnimation 4s infinite;
-        animation-delay: 0.5s;
+      .rotateX {
+        --axis: 1, 0, 0;
       }
 
-      @keyframes rotateYAnimation {
-        0% {
-          transform: rotateX(-30deg) rotateY(60deg) rotate3d(0, 1, 0, 0);
+      @keyframes spin {
+        from {
+          transform: rotateX(-30deg) rotateY(60deg) rotate3d(var(--axis), 0deg);
         }
-        25% {
-          transform: rotateX(-30deg) rotateY(60deg) rotate3d(0, 1, 0, -90deg);
-        }
-        50% {
-          transform: rotateX(-30deg) rotateY(60deg) rotate3d(0, 1, 0, -180deg);
-        }
-        75% {
-          transform: rotateX(-30deg) rotateY(60deg) rotate3d(0, 1, 0, -270deg);
-        }
-        100% {
-          transform: rotateX(-30deg) rotateY(60deg) rotate3d(0, 1, 0, -360deg);
+        to {
+          transform: rotateX(-30deg) rotateY(60deg) rotate3d(var(--axis), -360deg);
         }
       }
 
-      @keyframes rotateXAnimation {
-        0% {
-          transform: rotateX(-30deg) rotateY(60deg) rotate3d(0, 0, 0, 0);
-        }
-        25% {
-          transform: rotateX(-30deg) rotateY(60deg) rotate3d(1, 0, 0, -90deg);
-        }
-        50% {
-          transform: rotateX(-30deg) rotateY(60deg) rotate3d(1, 0, 0, -180deg);
-        }
-        75% {
-          transform: rotateX(-30deg) rotateY(60deg) rotate3d(1, 0, 0, -270deg);
-        }
-        100% {
-          transform: rotateX(-30deg) rotateY(60deg) rotate3d(1, 0, 0, -360deg);
+      @media (prefers-reduced-motion: reduce) {
+        .cube {
+          animation: none;
         }
       }
     </style>
