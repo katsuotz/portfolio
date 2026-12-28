@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import ArticleStructuredData from '@/components/seo/article-structured-data'
 
-const headline = 'How I Work Across Devices with Orca and Tailscale'
+const headline = 'How I Run Orca on My Home Server and Connect with Tailscale'
 const description =
-  'How I use Orca, Tailscale, and Oh My Pi to review code from my phone, run local and cloud models, and recover my Windows setup from encrypted backups.'
+  'My Windows PC doubles as a home server. I run Orca and Oh My Pi there and use Tailscale to review code and check builds from my laptop or phone.'
 const url = '/log/2026/my-coding-workflow-with-orca-and-tailscale'
 const datePublished = '2026-12-25'
 const image = '/about-finisher.webp'
@@ -18,7 +18,7 @@ const keywords = [
   'Discord',
   'agent skills',
   'Mnemopi',
-  'Windows',
+  'Windows home server',
   'browser automation',
 ]
 

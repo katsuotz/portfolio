@@ -1,3 +1,4 @@
+import { DiscordLogoIcon } from '@phosphor-icons/react/dist/ssr'
 import { editorialType } from '@/lib/editorial-typography'
 import { cn } from '@/lib/utils'
 
@@ -97,14 +98,14 @@ export function Infrastructure() {
   return (
     <Diagram
       id="infrastructure"
-      title="How I reach my Windows PC"
-      description="Android and laptop connect to Orca over Tailscale. Discord reaches Orca separately through KatsuBot. On Windows, OMP uses Docker, Phoenix, NexusWindows, local Qwen4 through Strata, and cloud models. Encrypted backups go to GitHub Releases."
-      caption="The dotted line marks the PC. Discord gives me a second way to check on jobs if I can’t reach Tailscale."
+      title="How I reach Orca on my home server"
+      description="My Windows PC is the home server. It runs Orca and KatsuBot. My phone and laptop connect to Orca over Tailscale. Discord connects through KatsuBot. OMP uses Docker, Phoenix, NexusWindows, local Qwen4 through Strata, and cloud models. Encrypted backups go to GitHub Releases."
+      caption="Everything inside the dotted line runs on my Windows PC. I can still check on jobs through Discord if I can’t reach the server over Tailscale."
       height={448}
     >
       <g className={wire} strokeWidth="1.6" strokeLinejoin="round">
         <rect x="53" y="3" width="16" height="26" rx="3" />
-        <path d="M59 25h4 M170 24V6h32v18 M165 24h42l-4 4h-34z M318 4h30v19h-17l-8 7v-7h-5z M325 11h16m-16 5h10" />
+        <path d="M59 25h4 M170 24V6h32v18 M165 24h42l-4 4h-34z" />
         <path d="M333 59V153 M208 171H263 M208 247H263 M125 265V291H78V315 M125 291H342V315 M198 291V315 M303 373V409" />
         <rect x="2" y="123" width="416" height="250" strokeDasharray="3 4" />
       </g>
@@ -112,6 +113,13 @@ export function Infrastructure() {
         <path d="M61 59V74H186V59 M125 74V153 M125 189V229 M42 247H19V390H103V409" />
         <path d="M120 146l5 6 5-6 M120 222l5 6 5-6 M98 402l5 6 5-6" />
       </g>
+      <DiscordLogoIcon
+        x={315}
+        y={-2}
+        size={36}
+        weight="fill"
+        className="text-slate-500 dark:text-slate-400"
+      />
       <g fontWeight="bold">
         <text x="61" y="50">
           Android
@@ -139,7 +147,7 @@ export function Infrastructure() {
         className="fill-background"
       />
       <text x="269" y="129" fontSize="0.9em">
-        Windows PC
+        Home server
       </text>
       <Node x={125} y={171} width={166} label="Orca" primary />
       <Node x={333} y={171} width={140} label="KatsuBot" />

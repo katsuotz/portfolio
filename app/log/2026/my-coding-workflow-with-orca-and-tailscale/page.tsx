@@ -14,7 +14,7 @@ export default function CodingWorkflow() {
         <article className="w-full max-w-[72ch] px-1 sm:px-4 [&_h2]:text-balance [&_h3]:text-balance">
           <header className="mb-8 text-center">
             <h1 className="mb-4 text-3xl font-bold text-balance text-blue-500 [text-shadow:1px_1px_0_rgb(255_255_255/100%)]">
-              How I Work Across Devices with Orca and Tailscale
+              How I Run Orca on My Home Server and Connect with Tailscale
             </h1>
             <div
               className={cn(
@@ -37,6 +37,12 @@ export default function CodingWorkflow() {
             without walking back to my desk.
           </p>
           <p>
+            Orca runs on my everyday Windows PC. It doubles as my{' '}
+            <Link href="/log/2026/windows-home-server">home server</Link>, the
+            same machine that stores my photos and shares my files. When I open
+            Orca on my phone, I’m looking at a session running back home.
+          </p>
+          <p>
             I used to follow a green test report with one more message:{' '}
             <em>“Did we miss anything?”</em> Sometimes that second look turned
             up a bug. I wanted the agent to take that look before my phone
@@ -44,24 +50,31 @@ export default function CodingWorkflow() {
           </p>
 
           <section>
-            <h2>What runs where</h2>
+            <h2>What runs on my home server</h2>
             <p>
-              My <Link href="/log/2026/windows-home-server">Windows PC</Link>{' '}
-              runs the code, Docker containers, Chrome, and a local language
-              model. I can pick up the same session on my laptop or Android
-              phone without copying the checkout.
+              I keep the Git checkout on the PC. If I start a build from my
+              laptop and check the result on my Android phone, both devices see
+              the same files and terminal output. There’s no second checkout to
+              keep in sync.
             </p>
             <table className="text-sm leading-relaxed sm:text-base [&_th]:align-top [&_th]:wrap-normal [&_td]:align-top">
               <caption className="sr-only">
-                Tools in my development workflow
+                My home server and the tools I use to work remotely
               </caption>
               <thead className="bg-slate-100 dark:bg-white/10">
                 <tr>
-                  <th scope="col">Tool</th>
+                  <th scope="col">Component</th>
                   <th scope="col">What I use it for</th>
                 </tr>
               </thead>
               <tbody>
+                <tr>
+                  <th scope="row">Home server (Windows PC)</th>
+                  <td>
+                    Host Orca and run builds, Docker containers, Chrome, and a
+                    local language model.
+                  </td>
+                </tr>
                 <tr>
                   <th scope="row">Orca</th>
                   <td>
@@ -116,7 +129,7 @@ export default function CodingWorkflow() {
               don’t have to make a throwaway commit just to switch tasks.
             </p>
             <p>
-              I pair my laptop with the desktop in Orca and reach it over{' '}
+              I pair my laptop with the home server in Orca and connect over{' '}
               <a href="https://tailscale.com/">Tailscale</a>. That keeps the
               workspace private. I don’t need to put Orca on a public URL. When
               I need to read a diff on my phone, I open the same workspace in
@@ -131,8 +144,9 @@ export default function CodingWorkflow() {
               phone can’t reach the private network.
             </p>
             <p>
-              If my phone loses signal during a build, the build keeps running.
-              If the PC goes to sleep, I lose both connections.
+              If my phone loses signal, the build keeps running on the PC. If
+              the PC goes to sleep, the build pauses and I lose access through
+              both Orca and Discord.
             </p>
           </section>
 

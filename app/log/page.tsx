@@ -19,7 +19,7 @@ export default function Log() {
             <h2>2026</h2>
             <p>
               <Link href="/log/2026/my-coding-workflow-with-orca-and-tailscale">
-                🔗 How I Work Across Devices with Orca and Tailscale{' '}
+                🔗 How I Run Orca on My Home Server and Connect with Tailscale{' '}
                 <time dateTime="2026-12-25">(2026/12/25)</time>
               </Link>
             </p>
