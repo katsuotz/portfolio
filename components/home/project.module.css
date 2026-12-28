@@ -1,0 +1,32 @@
+.filters a:target,
+.filters:not(:has(:target)) a[href='#all'] {
+  color: var(--home-ink);
+  border-color: currentColor;
+}
+
+.filters:has(:target) a:not(:target) .current,
+.filters:not(:has(:target)) a:not([href='#all']) .current,
+.filters:has([href='#personal']:target) ~ .gallery,
+.filters:has([href='#professional']:target) ~ .personal {
+  display: none;
+}
+
+.gallery + .personal {
+  margin-top: clamp(5rem, 9vw, 8rem);
+}
+
+.filters:has([href='#personal']:target) ~ .personal {
+  margin-top: 0;
+}
+
+.filters:has([href='#personal']:target) ~ .personal > div {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.filters:has([href='#personal']:target) ~ .personal > ul {
+  border-top: 0;
+}

@@ -1,8 +1,12 @@
+import PersonalProjects, {
+  personalProjectCount,
+} from '@/components/home/personal-projects'
 import ProjectItem, { ProjectType } from '@/components/home/project-item'
 import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { editorialType } from '@/lib/editorial-typography'
+import styles from './project.module.css'
 
 export interface ProjectProps {
   showAllProjects?: boolean
@@ -323,7 +327,7 @@ export default function Project({
       id="work"
       className="mx-auto w-full max-w-[1440px] px-5 py-12 sm:px-8 sm:py-20 lg:px-16"
     >
-      <div className="mb-8 grid items-end gap-4 border-b border-[var(--home-line)] py-6 sm:mb-12 sm:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(15rem,0.48fr)] lg:gap-x-12">
+      <div className="grid items-end gap-4 py-6 sm:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(15rem,0.48fr)] lg:gap-x-12">
         <h1 className="text-balance font-[family-name:var(--font-home-display)] text-[clamp(3.1rem,9.5vw,9rem)] leading-none font-medium tracking-[-0.045em] text-[var(--home-ink)] uppercase">
           Projects
         </h1>
@@ -334,8 +338,8 @@ export default function Project({
               'max-w-[52ch] text-[var(--home-muted)]'
             )}
           >
-            Products and platforms I’ve worked on in AI, logistics, education,
-            agriculture, and the public sector.
+            Personal tools and work in AI, logistics, education, agriculture,
+            and the public sector.
           </p>
           <Link
             href="/showcase"
@@ -347,7 +351,49 @@ export default function Project({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2">
+      <nav
+        aria-label="Filter projects"
+        className={cn(
+          styles.filters,
+          'flex flex-wrap gap-x-4 border-b border-[var(--home-line)] sm:gap-x-8'
+        )}
+      >
+        {[
+          {
+            id: 'all',
+            label: 'All',
+            count: filteredProject.length + personalProjectCount,
+          },
+          {
+            id: 'professional',
+            label: 'Professional',
+            count: filteredProject.length,
+          },
+          { id: 'personal', label: 'Personal', count: personalProjectCount },
+        ].map(({ id, label, count }) => (
+          <a
+            key={id}
+            id={id}
+            href={`#${id}`}
+            className="inline-flex scroll-mt-[min(55vh,28rem)] items-center gap-1.5 border-b-2 border-transparent text-sm font-medium text-[var(--home-muted)] hover:text-[var(--home-ink)] sm:gap-2 sm:text-base"
+          >
+            {label}
+            <span className="font-[family-name:var(--font-home-mono)] text-xs">
+              {count}
+            </span>
+            <span className={cn(styles.current, 'sr-only')}>
+              current filter
+            </span>
+          </a>
+        ))}
+      </nav>
+
+      <div
+        className={cn(
+          styles.gallery,
+          'mt-8 grid grid-cols-1 gap-x-10 gap-y-16 sm:mt-12 md:grid-cols-2'
+        )}
+      >
         {filteredProject.map((project, index) => (
           <ProjectItem
             key={project.name}
@@ -357,6 +403,7 @@ export default function Project({
           />
         ))}
       </div>
+      <PersonalProjects />
       <Link
         className="mt-14 flex items-center justify-between border-t border-[var(--home-line)] py-6 text-2xl"
         href="/showcase"
