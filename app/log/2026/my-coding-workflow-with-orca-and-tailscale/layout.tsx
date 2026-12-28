@@ -3,7 +3,7 @@ import ArticleStructuredData from '@/components/seo/article-structured-data'
 
 const headline = 'How I Work Across Devices with Orca and Tailscale'
 const description =
-  'My Windows coding setup with Orca and Tailscale, and how I tune Oh My Pi with specialist agents, on-demand skills, and project memory.'
+  'How I use Orca, Tailscale, and Oh My Pi to review code from my phone, run local and cloud models, and recover my Windows setup from encrypted backups.'
 const url = '/log/2026/my-coding-workflow-with-orca-and-tailscale'
 const datePublished = '2026-12-25'
 const image = '/about-finisher.webp'
@@ -12,6 +12,10 @@ const keywords = [
   'Tailscale',
   'Oh My Pi',
   'coding agents',
+  'code review',
+  'Qwen4',
+  'Strata',
+  'Discord',
   'agent skills',
   'Mnemopi',
   'Windows',
@@ -30,6 +34,7 @@ export const metadata: Metadata = {
     description,
     url,
     publishedTime: datePublished,
+    modifiedTime: '2026-12-28',
     images: [image],
   },
   twitter: {

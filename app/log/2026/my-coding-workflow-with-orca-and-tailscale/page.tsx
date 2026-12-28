@@ -1,8 +1,10 @@
+import Link from 'next/link'
 import BackToTop from '@/components/home/back-to-top'
 import FooterLog from '@/components/home/footer-log'
 import ToggleDarkMode from '@/components/home/toggle-dark-mode'
 import { editorialType } from '@/lib/editorial-typography'
 import { cn } from '@/lib/utils'
+import { AgentHierarchy, Infrastructure } from './diagrams'
 
 export default function CodingWorkflow() {
   return (
@@ -14,15 +16,15 @@ export default function CodingWorkflow() {
             <h1 className="mb-4 text-3xl font-bold text-balance text-blue-500 [text-shadow:1px_1px_0_rgb(255_255_255/100%)]">
               How I Work Across Devices with Orca and Tailscale
             </h1>
-            <time
-              dateTime="2026-12-25"
+            <div
               className={cn(
                 'text-slate-600 dark:text-white/80',
                 editorialType.secondary
               )}
             >
-              2026/12/25
-            </time>
+              <time dateTime="2026-12-25">2026/12/25</time> · Updated{' '}
+              <time dateTime="2026-12-28">2026/12/28</time>
+            </div>
           </header>
 
           <p>
@@ -35,17 +37,19 @@ export default function CodingWorkflow() {
             without walking back to my desk.
           </p>
           <p>
-            To answer that, I need the failing test, the diff, and a few lines
-            of context. Here’s how I get those onto my phone, and how I’ve tuned
-            my coding agent to give me something worth reviewing.
+            I used to follow a green test report with one more message:{' '}
+            <em>“Did we miss anything?”</em> Sometimes that second look turned
+            up a bug. I wanted the agent to take that look before my phone
+            buzzed.
           </p>
 
           <section>
             <h2>What runs where</h2>
             <p>
-              My Windows PC runs the code, Docker containers, and Chrome.
-              Whether I’m at my desk or on my phone, I’m looking at the same
-              checkout.
+              My <Link href="/log/2026/windows-home-server">Windows PC</Link>{' '}
+              runs the code, Docker containers, Chrome, and a local language
+              model. I can pick up the same session on my laptop or Android
+              phone without copying the checkout.
             </p>
             <table className="text-sm leading-relaxed sm:text-base [&_th]:align-top [&_th]:wrap-normal [&_td]:align-top">
               <caption className="sr-only">
@@ -60,7 +64,9 @@ export default function CodingWorkflow() {
               <tbody>
                 <tr>
                   <th scope="row">Orca</th>
-                  <td>Keep the terminal, chat, and diff together.</td>
+                  <td>
+                    Keep chats, worktrees, diffs, and scheduled jobs together.
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">Tailscale</th>
@@ -72,11 +78,15 @@ export default function CodingWorkflow() {
                 </tr>
                 <tr>
                   <th scope="row">Linear</th>
-                  <td>Read the ticket through OMP’s MCP connection.</td>
+                  <td>Read the ticket through Orca’s built-in integration.</td>
                 </tr>
                 <tr>
                   <th scope="row">Discord</th>
-                  <td>Get a message when I need to weigh in.</td>
+                  <td>Get alerts and check on workers through KatsuBot.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Strata</th>
+                  <td>Run Qwen4 locally for two of my bots.</td>
                 </tr>
                 <tr>
                   <th scope="row">Phoenix</th>
@@ -86,8 +96,15 @@ export default function CodingWorkflow() {
                   <th scope="row">NexusWindows</th>
                   <td>Interact with native Windows dialogs.</td>
                 </tr>
+                <tr>
+                  <th scope="row">GitHub Releases</th>
+                  <td>
+                    Store encrypted snapshots I can test on a fresh profile.
+                  </td>
+                </tr>
               </tbody>
             </table>
+            <Infrastructure />
           </section>
 
           <section>
@@ -99,24 +116,95 @@ export default function CodingWorkflow() {
               don’t have to make a throwaway commit just to switch tasks.
             </p>
             <p>
-              I pair my other devices with the desktop and use{' '}
-              <a href="https://tailscale.com/">Tailscale</a> to reach it away
-              from home. When Discord flags a blocker, I open the workspace in
-              Orca’s Android app, read the terminal output, and reply to the
-              agent that’s waiting.
+              I pair my laptop with the desktop in Orca and reach it over{' '}
+              <a href="https://tailscale.com/">Tailscale</a>. That keeps the
+              workspace private. I don’t need to put Orca on a public URL. When
+              I need to read a diff on my phone, I open the same workspace in
+              Orca’s Android app.
+            </p>
+            <p>
+              For a quick check, I use a private Discord channel. A webhook
+              tells me when a worker needs a decision. My Discord bot, KatsuBot,
+              handles the other direction. I can type <code>/workers</code> to
+              see what’s running or <code>/staff</code> to ask what’s blocked.
+              The bot connects out from the PC, so I can still check on it if my
+              phone can’t reach the private network.
             </p>
             <p>
               If my phone loses signal during a build, the build keeps running.
-              The tradeoff is that my PC has to stay awake and online.
+              If the PC goes to sleep, I lose both connections.
             </p>
           </section>
 
           <section>
-            <h2>How I tune Oh My Pi</h2>
+            <h2>Who checks the fix?</h2>
             <p>
-              I run OMP in Orca’s terminal. I keep its replies short and its
-              tool activity detailed. On my phone I want the answer first. At my
-              desk I want to see which files it read and which tests it ran.
+              I keep five bots in Orca. Each has its own chat, instructions, and
+              memory. Two of them handle a coding request before I see the
+              result.
+            </p>
+            <p>
+              <strong>Orchestrator</strong> keeps track of what I asked for,
+              what I’ve approved, and what would count as fixed. It sends the
+              ticket and those checks to <strong>Architect</strong>, which
+              starts a separate Oh My Pi session in the right project. I call
+              that session the <strong>Lead Engineer</strong>. It lasts for the
+              assignment. I don’t keep a sixth bot around between jobs.
+            </p>
+            <p>
+              The Lead can ask Architect a question halfway through a fix. When
+              the Lead reports back, Architect opens the diff, follows the
+              callers, and tries a case the tests might have missed. If it finds
+              a problem, the same Lead gets the failing input and a chance to
+              fix it. Architect checks the revision before Orchestrator reports
+              back to me.
+            </p>
+
+            <AgentHierarchy />
+            <h3>Two passing tests and one wrong number</h3>
+            <p>
+              I gave the bots a small JavaScript example and a fictional report
+              from a Lead: the fix was ready and the tests were green. The rule
+              was simple. If someone entered a quantity, even <code>0</code>, it
+              had to override the suggested value of <code>6</code>.
+            </p>
+            <p>
+              The single-row test used zero. The batch test used two. Both
+              passed. Architect tried zero in both paths and got two different
+              answers: <strong>0 for a single row, 6 for a batch.</strong> The
+              fix used <code>quantity ?? suggested</code> for a single row. The
+              batch still used <code>quantity || suggested</code>, which treats
+              zero as missing.
+            </p>
+            <p>
+              Architect rejected the change on the first pass. It also pointed
+              out that the database test had been skipped. We knew what the
+              functions returned, but we hadn’t proved what got saved. That’s
+              the distinction I want in the message on my phone.
+            </p>
+
+            <h3>What happens when a worker goes quiet</h3>
+            <p>
+              An Orca automation checks once a minute for workers that exited
+              without reporting back. A small script does the check, so an idle
+              minute doesn’t cost a model call. If a report is missing, I get an
+              alert in Orca and Discord. I don’t automatically retry the job. A
+              worker could have finished writing a file before it lost the
+              connection.
+            </p>
+            <p>
+              That check runs inside Orca, so it can’t tell me when Orca itself
+              is down. I can still run OMP directly in a terminal on the PC.
+            </p>
+          </section>
+
+          <section>
+            <h2>Inside a Lead Engineer session</h2>
+            <p>
+              The Lead decides whether to do the work directly or split it among
+              OMP’s specialist agents. I keep replies short and tool activity
+              detailed. On my phone I want the answer first. At my desk I want
+              to see which files the agents read and which tests they ran.
             </p>
 
             <h3>Give each agent a specific question</h3>
@@ -146,15 +234,37 @@ export default function CodingWorkflow() {
               </li>
             </ol>
             <p className="mt-4">
-              I use GPT-6.3 Astra for the main session, GPT-6.1 Terra for
-              exploration, and GPT-6.2 Sol for implementation and review. I keep
-              routine lookups at low reasoning effort and turn it up for changes
-              that cross service boundaries.
+              Architect can run up to four Leads across independent projects.
+              Inside each OMP session I allow up to six concurrent subagents,
+              one level deep. If two changes touch the same code, I keep them
+              with one Lead. For a one-line fix, I’d rather read the line than
+              coordinate a team to change it.
+            </p>
+
+            <h3>Which model gets the job?</h3>
+            <p>
+              Orchestrator runs GPT-6.3 Astra at medium reasoning effort.
+              Architect and the Lead both use Astra at high by default. The
+              useful difference is that Architect starts from the original
+              request and can question the Lead’s assumptions. Inside OMP, I use
+              GPT-6.1 Terra for exploration and GPT-6.2 Sol for implementation
+              and code review.
             </p>
             <p>
-              My limit is <strong>six concurrent agents, one level deep</strong>
-              . Only the main session delegates. For a one-line fix, I’d rather
-              read the line than coordinate a team to change it.
+              The other three bots have narrower jobs.{' '}
+              <strong>Archivist</strong> uses Terra to look up past decisions
+              and Astra for a weekly review. <strong>Treasurer</strong> prepares
+              my morning market briefing. <strong>Sentinel</strong> checks
+              things like whether a service is reachable from somewhere it
+              shouldn’t be.
+            </p>
+            <p>
+              Treasurer and Sentinel run on{' '}
+              <Link href="/log/2026/qwen4-strata">Qwen4-35B-A3B in Strata</Link>{' '}
+              on my PC. I switched those chats from Muse because picking up a
+              long conversation was slow. If either bot needs a code change, it
+              sends Orchestrator a stripped-down example. A financial
+              calculation, for instance, can be tested with made-up numbers.
             </p>
 
             <h3>Keep rules short and load skills on demand</h3>
@@ -166,11 +276,11 @@ export default function CodingWorkflow() {
               a static site.
             </p>
             <p>
-              I have over a hundred skills installed. OMP can see a short
-              description of each one and open the full instructions when the
-              task calls for them. A bug report calls for the debugging skill. A
-              pull request calls for the writing guide. I don’t need the
-              publishing checklist in the middle of tracing a database query.
+              OMP sees a short description of each installed skill and opens the
+              full instructions when the task calls for them. A bug report calls
+              for the debugging skill. A pull request calls for the writing
+              guide. I don’t need the publishing checklist in the middle of
+              tracing a database query.
             </p>
             <p>
               I use the same idea for command output. My RTK extension condenses
@@ -237,21 +347,52 @@ export default function CodingWorkflow() {
                 </dd>
               </div>
             </dl>
+
+            <h3>What I share between machines</h3>
+            <p>
+              A project memory helps the next OMP session. For a decision I want
+              to find from either computer, I keep a dated Markdown note with
+              the reason and a reference to the evidence. My local search tool
+              can point me to a file and line. I still open the source before
+              relying on it.
+            </p>
+            <p>
+              The PC holds the main copy. Archivist reviews indexed sessions and
+              saved lessons from both machines daily, then checks for duplicates
+              and conflicting decisions each week. I mirror the notes to my
+              laptop over Tailscale. I keep secrets out of them: even a locally
+              stored note can end up in a cloud model’s context when an agent
+              recalls it.
+            </p>
           </section>
 
           <section>
             <h2>What survives a fresh install</h2>
             <p>
-              I run a manual PowerShell backup of my agent instructions, skills,
-              plugins, MCP settings, and memory databases. The script encrypts
-              them with <code>age</code> before they go into a private GitHub
-              repository. I keep the recovery key outside Git.
+              I used to run a PowerShell backup by hand. Now Windows Task
+              Scheduler checks for changes every hour while I’m signed in and
+              takes a full snapshot every afternoon, even if only a memory
+              database changed.
             </p>
             <p>
-              I tested the restore in a separate folder. I checked that the
-              plugin links resolved, the MCP paths pointed to the new location,
-              and the memory databases opened. I still sign in again on a new
-              PC.
+              The recovery scripts live in a private GitHub repository. The
+              snapshots go into GitHub Releases as <code>age</code>-encrypted
+              archives. They include the five bot profiles, their instructions
+              and schedules, my OMP settings, skills, memory databases, and
+              shared notes. I keep the recovery key outside Git and download the
+              large model weights again on a fresh machine.
+            </p>
+            <p>
+              When I added Architect, I checked the backup script. It still
+              listed four bots. Every scheduled run could have succeeded while
+              leaving out the one responsible for reviewing my code.
+            </p>
+            <p>
+              I added the fifth bot, downloaded the encrypted release, and
+              restored it into a temporary folder. I also tested that the older
+              four-bot snapshots still work. That isolated restore now runs once
+              a month. It checks the files and databases, but I still have to
+              sign in again on a new PC.
             </p>
             <p>
               Back to that question on my phone. Once I can see that the query
