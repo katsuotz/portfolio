@@ -28,16 +28,16 @@ export default function CodingWorkflow() {
           </header>
 
           <p>
-            I rarely write code on my phone. I use it to answer questions like{' '}
-            <em>
-              “Should the UI accept a missing ID, or should the API return one?”
-            </em>
+            I can start a build from my laptop, close the lid, and review the
+            result on my phone. The build keeps running on my Windows PC at
+            home.
           </p>
           <p>
-            Orca runs on my everyday Windows PC, the same{' '}
-            <Link href="/log/2026/windows-home-server">home server</Link> I use
-            for photos and files. I can start a build from my laptop, close the
-            lid, and check the result on my phone. The build runs on the PC.
+            That PC doubles as my{' '}
+            <Link href="/log/2026/windows-home-server">home server</Link>. It
+            runs <a href="https://orca.dev/">Orca</a> and keeps my projects in
+            one place. I use <a href="https://tailscale.com/">Tailscale</a> to
+            open the same workspace from my laptop or Android phone.
           </p>
 
           <section>
@@ -76,7 +76,7 @@ export default function CodingWorkflow() {
                 </tr>
                 <tr>
                   <th scope="row">Linear</th>
-                  <td>Read the ticket through Orca’s built-in integration.</td>
+                  <td>Read tickets directly in Orca.</td>
                 </tr>
                 <tr>
                   <th scope="row">Discord</th>
@@ -96,9 +96,7 @@ export default function CodingWorkflow() {
                 </tr>
                 <tr>
                   <th scope="row">GitHub Releases</th>
-                  <td>
-                    Store encrypted snapshots I can test on a fresh profile.
-                  </td>
+                  <td>Store encrypted backups of my setup.</td>
                 </tr>
               </tbody>
             </table>
@@ -108,33 +106,35 @@ export default function CodingWorkflow() {
           <section>
             <h2>Working away from my desk</h2>
             <p>
-              I pair my laptop with the PC in{' '}
-              <a href="https://orca.dev/">Orca</a> over{' '}
-              <a href="https://tailscale.com/">Tailscale</a>. Orca’s Android app
-              opens the same workspace without a public URL. I use separate Git
-              worktrees on the PC to switch tasks without disturbing unfinished
-              edits.
+              On my laptop, I review diffs and switch between Git worktrees
+              without disturbing unfinished edits. On my phone, I mostly answer
+              questions like{' '}
+              <em>
+                “Should the UI accept a missing ID, or should the API return
+                one?”
+              </em>
             </p>
             <p>
-              A Discord webhook alerts me when a worker needs a decision. In my
-              private channel, I type <code>/workers</code> to see what’s
-              running or <code>/staff</code> to ask what’s blocked. KatsuBot
-              connects out from the PC, so this works even if my phone loses
-              Tailscale. If the PC sleeps, both routes go offline.
+              Discord alerts me when a worker needs a decision. In my private
+              channel, I use <code>/workers</code> to see what’s running and{' '}
+              <code>/staff</code> to ask what’s blocked. KatsuBot connects to
+              Discord from the PC, so my phone can reach it without Tailscale.
+              Both routes go offline when the PC sleeps.
             </p>
           </section>
 
           <section>
             <h2>Who checks the fix?</h2>
             <p>
-              I used to ask “Did we miss anything?” after the tests passed.
-              Sometimes that uncovered a bug. Now Architect, one of my five Orca
-              bots, checks the code before I get the report.
+              I send a Linear ticket to Orchestrator. It hands the engineering
+              work to Architect, who starts a temporary OMP session for the Lead
+              Engineer.
             </p>
             <p>
-              For each task, Architect starts a temporary OMP session called the
-              Lead Engineer. If a check fails, Architect sends the failing case
-              back to that Lead and checks the revision.
+              The Lead implements and tests the fix. Before I get the result,
+              Architect reads the diff, traces the affected callers, and checks
+              a case the tests might have missed. If it fails, the same Lead
+              gets the failing case and Architect reviews the revision.
             </p>
 
             <AgentHierarchy />
@@ -170,7 +170,7 @@ export default function CodingWorkflow() {
                 </tr>
                 <tr>
                   <th scope="row">Sentinel</th>
-                  <td>Checks for exposed services and other security risks.</td>
+                  <td>Reviews security settings and investigates incidents.</td>
                 </tr>
                 <tr>
                   <th scope="row">Archivist</th>
@@ -195,22 +195,17 @@ export default function CodingWorkflow() {
               </tbody>
             </table>
 
-            <h3>Two passing tests and one wrong number</h3>
+            <h3>What an independent review catches</h3>
             <p>
-              I gave Architect a JavaScript example and a mock report saying
-              both tests passed. A manual quantity of <code>0</code> should
-              override the suggested <code>6</code>. The single-row test used
-              zero. The batch test used two.
+              Say a form suggests a quantity of <code>6</code> and I enter{' '}
+              <code>0</code>. Saving one row with{' '}
+              <code>quantity ?? suggested</code> keeps my zero. Saving a batch
+              with <code>quantity || suggested</code> replaces it with six.
             </p>
             <p>
-              Architect tried zero in both paths. The single row returned{' '}
-              <strong>0</strong> with <code>quantity ?? suggested</code>. The
-              batch returned <strong>6</strong> because{' '}
-              <code>quantity || suggested</code> treats zero as missing.
-            </p>
-            <p>
-              Architect rejected the fix and flagged a skipped database test. We
-              still didn’t know which value got saved.
+              A test that uses zero only for single rows misses the bug.
+              Architect checks the same input in both paths and asks for
+              evidence of what the database actually stores.
             </p>
 
             <h3>When a worker goes quiet</h3>
@@ -226,9 +221,10 @@ export default function CodingWorkflow() {
           <section>
             <h2>Inside a Lead Engineer session</h2>
             <p>
-              Take the missing ID. Making it optional would satisfy TypeScript,
-              but the user still couldn’t open the record. Here’s how I’d split
-              the work:
+              I answer the question on my phone:{' '}
+              <em>“Keep the ID required. Fix the API response.”</em> Making the
+              ID optional would silence TypeScript, but the user still couldn’t
+              open the record.
             </p>
             <ol className="list-decimal space-y-3 pl-6 marker:font-bold">
               <li>
@@ -247,28 +243,23 @@ export default function CodingWorkflow() {
               </li>
             </ol>
             <p className="mt-4">
-              That’s enough for me to reply from my phone:{' '}
-              <em>“Keep the ID required. Fix the response.”</em>
-            </p>
-            <p>
-              I allow up to four Leads across independent projects and six
-              subagents per Lead, one level deep. Changes to the same code stay
-              with one Lead.
+              I run up to four Leads across independent projects. Each Lead can
+              use up to six subagents, one level deep. Changes to the same code
+              stay with one Lead.
             </p>
 
             <h3>Which model gets the job?</h3>
             <p>
-              I use GPT-6.3 Astra at medium effort for Orchestrator and high for
-              Architect and the Lead. GPT-6.1 Terra handles exploration; GPT-6.2
-              Sol handles implementation and review. Archivist uses Terra for
-              lookups and Astra for its weekly review.
+              Orchestrator and Architect use GPT-6.3 Astra at medium effort. The
+              Lead uses Astra at high effort. GPT-6.1 Terra handles exploration,
+              and GPT-6.2 Sol handles implementation and review. Archivist uses
+              Terra for lookups and Astra for its weekly review.
             </p>
             <p>
               Treasurer and Sentinel run locally on{' '}
               <Link href="/log/2026/qwen4-strata">Qwen4-35B-A3B in Strata</Link>
-              . I switched from Muse because long chats were slow to resume. For
-              code changes, these bots send Orchestrator a stripped-down
-              example, such as a financial calculation with made-up numbers.
+              . When a task needs a code change, they send Orchestrator a
+              minimal example with sensitive details removed.
             </p>
 
             <h3>Rules, skills, and command output</h3>
@@ -287,17 +278,9 @@ export default function CodingWorkflow() {
           <section>
             <h2>What OMP remembers</h2>
             <p>
-              My first Phoenix test reported success, but Chrome showed{' '}
-              <code>about:blank</code>. Separate commands kept losing the
-              connection. With one <code>browser stream</code> process, I
-              verified that GitHub Releases loaded in a background tab.
-            </p>
-            <p>
-              Browser discovery returned a 404 on my PC, but a direct WebSocket
-              worked. Since the address can change when Chrome restarts, I used
-              OMP’s <code>learn</code> tool to save how to find it. NexusWindows
-              only approves a new prompt for the local connection I just
-              started.
+              Chrome’s debugging address can change every time it restarts. I
+              use OMP’s <code>learn</code> tool to save the steps for finding
+              the current address rather than the address itself.
             </p>
             <dl className="space-y-3">
               <div>
@@ -317,8 +300,9 @@ export default function CodingWorkflow() {
               <div>
                 <dt className="font-bold">Reusable skills</dt>
                 <dd>
-                  I turn repeatable procedures into skills, like attaching to
-                  Chrome, checking navigation, and closing only the test tab.
+                  My browser skill keeps one Phoenix <code>browser stream</code>{' '}
+                  open, verifies the page in Chrome, and closes only the test
+                  tab. NexusWindows handles the connection prompt.
                 </dd>
               </div>
             </dl>
@@ -338,27 +322,24 @@ export default function CodingWorkflow() {
           </section>
 
           <section>
-            <h2>What survives a fresh install</h2>
+            <h2>How I back up and restore the setup</h2>
             <p>
-              When I added Architect, my backup script still listed four bots.
-              Every backup could succeed and still leave out my code reviewer.
+              Each snapshot includes all five Orca bot profiles, their
+              instructions and schedules, my OMP settings and skills, memory
+              databases, and shared notes.
             </p>
             <p>
-              Windows Task Scheduler checks for changes hourly while I’m signed
-              in and takes a full snapshot each afternoon. I store the recovery
-              scripts in a private GitHub repo and the <code>age</code>
-              -encrypted snapshots in GitHub Releases.
+              While I’m signed in, Windows Task Scheduler checks for changes
+              hourly and runs a full backup every afternoon. The script encrypts
+              each snapshot with <code>age</code> and uploads it to GitHub
+              Releases in a private repository. I keep the recovery key outside
+              Git.
             </p>
             <p>
-              Each snapshot includes all five bot profiles, instructions,
-              schedules, OMP settings, skills, memory databases, and shared
-              notes. I keep the recovery key outside Git. On a new PC, I sign in
-              again and download the model weights separately.
-            </p>
-            <p>
-              I tested the fix by restoring both four- and five-bot snapshots.
-              Once a month, I restore a snapshot to a temporary folder and check
-              the files and databases.
+              Once a month, the restore script downloads a snapshot, restores it
+              to a temporary folder, and checks the files and databases. On a
+              new PC, the script also downloads the model weights. I sign back
+              in and reconnect my devices.
             </p>
           </section>
         </article>

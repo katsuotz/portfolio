@@ -194,7 +194,7 @@ export function AgentHierarchy() {
         y={190}
         width={166}
         label="Architect"
-        detail="Astra · High"
+        detail="Astra · Medium"
         primary
       />
       <Node
