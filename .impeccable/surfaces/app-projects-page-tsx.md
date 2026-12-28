@@ -7,7 +7,7 @@ related_targets: ["components/home/project.tsx","components/home/project-item.ts
 
 ## Scope
 
-Experience: the sixteen existing projects and three personal tools. All and Professional retain the screenshot gallery and dialogs. Personal shows a compact ruled list linking directly to GitHub. The three filters use shareable URL fragments and show project counts.
+Experience: the sixteen existing projects and three personal tools. All and Professional retain the screenshot gallery and dialogs. Personal shows a compact ruled list linking to Pod Control on Orca Marketplace and the other tools on GitHub. The three filters use shareable URL fragments and show project counts.
 
 ## Direction contract
 

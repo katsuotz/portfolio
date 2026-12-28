@@ -17,7 +17,7 @@ OWN-WORLD: Expressive monochrome illustration, a custom Katsuotz wordmark and fo
 
 REFERENCE: Use the existing manga eyes and the spark in the O as the source for print textures, framing and motion.
 
-STORY: Visitors follow the About arrow to the introduction, browse four selected projects beginning with Shieldbase AI, then scan two personal tools, experience, education, recognition, skills, photography, and contact links. Personal projects uses ruled rows linking directly to GitHub, with View all opening the Personal filter on /projects.
+STORY: Visitors follow the About arrow to the introduction, browse four selected projects beginning with Shieldbase AI, then scan two personal tools, experience, education, recognition, skills, photography, and contact links. Personal projects uses ruled rows linking to Pod Control on Orca Marketplace and Simple Model Picker on GitHub, with View all opening the Personal filter on /projects.
 
 FIRST VIEWPORT: The masthead and hero fill the viewport. Keep the name, wordmark, role and labeled About arrow legible as one composition. Frame the identity with eyes on wide screens and stack the artwork above it on narrower screens. Preserve the complete illustration and identity with reduced motion.
 
