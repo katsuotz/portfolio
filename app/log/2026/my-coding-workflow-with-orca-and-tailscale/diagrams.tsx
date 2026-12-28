@@ -1,4 +1,3 @@
-import { DiscordLogoIcon } from '@phosphor-icons/react/dist/ssr'
 import { editorialType } from '@/lib/editorial-typography'
 import { cn } from '@/lib/utils'
 
@@ -113,13 +112,7 @@ export function Infrastructure() {
         <path d="M61 59V74H186V59 M125 74V153 M125 189V229 M42 247H19V390H103V409" />
         <path d="M120 146l5 6 5-6 M120 222l5 6 5-6 M98 402l5 6 5-6" />
       </g>
-      <DiscordLogoIcon
-        x={315}
-        y={-2}
-        size={36}
-        weight="fill"
-        className="text-slate-500 dark:text-slate-400"
-      />
+      <image href="/discord.svg" x="316.75" y="4" width="32.5" height="24" />
       <g fontWeight="bold">
         <text x="61" y="50">
           Android
