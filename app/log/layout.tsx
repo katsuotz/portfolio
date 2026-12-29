@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import FooterLog from '@/components/home/footer-log'
+import { ThemeEffects } from '@/components/home/hero-eyes'
 import ToggleDarkMode from '@/components/home/toggle-dark-mode'
 import { editorialType } from '@/lib/editorial-typography'
 import { cn } from '@/lib/utils'
@@ -70,6 +71,7 @@ export default function LogLayout({ children }: { children: React.ReactNode }) {
         </nav>
         <ToggleDarkMode />
       </header>
+      <ThemeEffects />
       {children}
       <FooterLog />
     </div>

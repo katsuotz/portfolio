@@ -33,6 +33,7 @@ export default function Banner() {
             <use href="#wordmark-t" x="350" />
             <path d="M592 3H674V25L621 172H674V197H591V175L644 28H592Z" />
             <path
+              id="wordmark-spark"
               className={styles.spark}
               d="M459 49C457 90 455 97 438 100C455 103 457 110 459 151C461 110 463 103 480 100C463 97 461 90 459 49Z"
             />

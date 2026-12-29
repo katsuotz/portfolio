@@ -103,6 +103,10 @@
   opacity: 0.94;
 }
 
+:global(html[data-theme-motion='hero']) .eye::after {
+  opacity: 0;
+}
+
 .spark {
   opacity: 0;
   transform-box: fill-box;

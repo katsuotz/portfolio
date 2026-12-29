@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { editorialFontVariables } from '@/lib/editorial-fonts'
 import BackToTop from '@/components/home/back-to-top'
 import Footer from '@/components/home/footer'
+import { ThemeEffects } from '@/components/home/hero-eyes'
 import Navbar, { type EditorialRoute } from '@/components/home/navbar'
 import { cn } from '@/lib/utils'
 import { editorialType } from '@/lib/editorial-typography'
@@ -32,6 +33,7 @@ export default function EditorialShell({
         Skip to content
       </a>
       <Navbar route={route} />
+      <ThemeEffects hasHero={route === 'home'} />
       <main id="main-content">{children}</main>
       {showBackToTop && <BackToTop variant="editorial" />}
       <Footer variant="editorial" />

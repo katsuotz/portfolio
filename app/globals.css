@@ -121,6 +121,40 @@ html:has(.home-editorial) body {
   background: var(--color-paper);
 }
 
+html[data-theme-motion] .home-editorial {
+  transition: none;
+}
+html[data-theme-motion='panel'] #theme-effects {
+  view-transition-name: theme-fx;
+}
+html[data-theme-motion]::view-transition {
+  position: fixed;
+  overflow: clip;
+  pointer-events: none;
+}
+html[data-theme-motion]::view-transition-group(*),
+html[data-theme-motion]::view-transition-old(*),
+html[data-theme-motion]::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-motion]::view-transition-group(theme-fx) {
+  z-index: 2;
+}
+html[data-theme-motion='hero'] #hero-artwork {
+  view-transition-name: theme-eyes;
+}
+html[data-theme-motion='hero']::view-transition-old(theme-eyes) {
+  opacity: 0;
+}
+html[data-theme-motion='hero']::view-transition-group(theme-eyes) {
+  z-index: 1;
+  mix-blend-mode: difference;
+}
+html[data-theme-motion='hero']::view-transition-new(theme-eyes) {
+  filter: brightness(0) invert(1);
+}
+
 .home-editorial {
   --font-home-display: var(--font-home-sans);
   --home-canvas: var(--color-paper);

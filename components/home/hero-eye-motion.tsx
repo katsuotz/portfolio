@@ -7,6 +7,12 @@ const eyes = [
   { side: 'right', x: 0.586, y: 0.443, direction: -1 },
 ] as const
 
+export function eyePosition(drawing: SVGSVGElement, index: number) {
+  const { left, top, width, height } = drawing.getBoundingClientRect()
+  const { x, y, direction } = eyes[index]
+  return { x: left + x * width, y: top + y * height, width, height, direction }
+}
+
 export default function HeroEyeMotion() {
   useEffect(() => {
     const artwork = document.getElementById('hero-artwork')
@@ -33,10 +39,9 @@ export default function HeroEyeMotion() {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
         const positions = drawings.map((drawing, index) => {
-          const { left, top, width, height } = drawing.getBoundingClientRect()
-          const eye = eyes[index]
-          const x = (event.clientX - left - eye.x * width) / (width / 2)
-          const y = (event.clientY - top - eye.y * height) / (height / 3)
+          const eye = eyePosition(drawing, index)
+          const x = (event.clientX - eye.x) / (eye.width / 2)
+          const y = (event.clientY - eye.y) / (eye.height / 3)
 
           return {
             drawing,
