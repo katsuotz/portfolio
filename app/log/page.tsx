@@ -4,6 +4,8 @@ import BackToTop from '@/components/home/back-to-top'
 import Link from 'next/link'
 import ToggleDarkMode from '@/components/home/toggle-dark-mode'
 import FooterLog from '@/components/home/footer-log'
+import { orcaArticle } from './2026/orca'
+
 export default function Log() {
   return (
     <>
@@ -18,8 +20,8 @@ export default function Log() {
           <div>
             <h2>2026</h2>
             <p>
-              <Link href="/log/2026/my-coding-workflow-with-orca-and-tailscale">
-                🔗 How I Run Orca on My Home Server and Connect with Tailscale{' '}
+              <Link href={orcaArticle.url}>
+                🔗 {orcaArticle.title}{' '}
                 <time dateTime="2026-12-25">(2026/12/25)</time>
               </Link>
             </p>

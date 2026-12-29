@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import ArticleStructuredData from '@/components/seo/article-structured-data'
+import { orcaArticle } from '../orca'
 
-const headline = 'How I Run Orca on My Home Server and Connect with Tailscale'
+const { title: headline, url } = orcaArticle
 const description =
-  'I run Orca and Oh My Pi on my Windows PC, review code over Tailscale, and use local hybrid search to trace my agents’ answers to past decisions.'
-const url = '/log/2026/my-coding-workflow-with-orca-and-tailscale'
+  'I run local models and four AI agents on my Windows home server. Here’s how I use Orca, Tailscale, and a Second Brain to work across devices and revisit decisions.'
 const datePublished = '2026-12-25'
 const dateModified = '2026-12-29'
 const image = '/about-finisher.webp'

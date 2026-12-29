@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { orcaArticle } from './log/2026/orca'
 
 export const dynamic = 'force-static'
 
@@ -11,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/showcase',
     '/photography',
     '/log',
-    '/log/2026/my-coding-workflow-with-orca-and-tailscale',
+    orcaArticle.url,
     '/log/2026/qwen4-strata',
     '/log/2026/windows-home-server',
     '/log/2025/full-stack-web-performance-optimization-frontend-backend-database-strategies',
