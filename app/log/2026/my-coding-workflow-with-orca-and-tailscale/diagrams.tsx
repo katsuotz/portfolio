@@ -98,7 +98,7 @@ export function Infrastructure() {
     <Diagram
       id="infrastructure"
       title="How I reach Orca on my home server"
-      description="My Windows PC is the home server. It runs Orca and KatsuBot. My phone and laptop connect to Orca over Tailscale. Discord connects through KatsuBot. OMP uses Docker, Phoenix, NexusWindows, local Qwen4 through Strata, and cloud models. Encrypted backups go to GitHub Releases."
+      description="My Windows PC is the home server. It runs Orca and KatsuBot. My phone and laptop connect to Orca over Tailscale. Discord connects through KatsuBot. OMP uses Docker, BrowserOS neo, NexusWindows, local Qwen4 through Strata, and cloud models. Encrypted backups go to GitHub Releases."
       caption="Everything inside the dotted line runs on my Windows PC. I can still check on jobs through Discord if I can’t reach the server over Tailscale."
       height={448}
     >
@@ -147,7 +147,7 @@ export function Infrastructure() {
       <Node x={125} y={247} width={166} label="Oh My Pi" primary />
       <Node x={333} y={247} width={140} label="Strata" detail="Qwen4" />
       <Node x={78} y={333} width={100} label="Docker" />
-      <Node x={198} y={333} width={112} label="Phoenix" />
+      <Node x={198} y={333} width={112} label="BrowserOS" />
       <Node x={342} y={333} width={148} label="NexusWindows" />
       <Node x={103} y={427} width={174} label="Cloud models" />
       <Node x={303} y={427} width={194} label="GitHub Releases" />

@@ -19,6 +19,7 @@ const keywords = [
   'agent skills',
   'Mnemopi',
   'Windows home server',
+  'BrowserOS neo',
   'browser automation',
 ]
 
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     description,
     url,
     publishedTime: datePublished,
-    modifiedTime: '2026-12-28',
+    modifiedTime: '2026-12-29',
     images: [image],
   },
   twitter: {

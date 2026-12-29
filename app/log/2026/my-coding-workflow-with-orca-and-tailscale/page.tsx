@@ -23,7 +23,7 @@ export default function CodingWorkflow() {
               )}
             >
               <time dateTime="2026-12-25">2026/12/25</time> · Updated{' '}
-              <time dateTime="2026-12-28">2026/12/28</time>
+              <time dateTime="2026-12-29">2026/12/29</time>
             </div>
           </header>
 
@@ -56,8 +56,8 @@ export default function CodingWorkflow() {
                 <tr>
                   <th scope="row">Home server (Windows PC)</th>
                   <td>
-                    Host Orca and run builds, Docker containers, Chrome, and a
-                    local language model.
+                    Host Orca and run builds, Docker containers, BrowserOS neo,
+                    and a local language model.
                   </td>
                 </tr>
                 <tr>
@@ -87,8 +87,8 @@ export default function CodingWorkflow() {
                   <td>Run Qwen4 locally for two of my bots.</td>
                 </tr>
                 <tr>
-                  <th scope="row">Phoenix</th>
-                  <td>Test web flows in my open Chrome session.</td>
+                  <th scope="row">BrowserOS neo</th>
+                  <td>Let OMP test web flows in its own background tabs.</td>
                 </tr>
                 <tr>
                   <th scope="row">NexusWindows</th>
@@ -273,15 +273,28 @@ export default function CodingWorkflow() {
               OMP loads full skill instructions only when needed. RTK shortens
               Git and test output. If a failure is unclear, I read the raw log.
             </p>
+
+            <h3>What can I check from my phone?</h3>
+            <p>
+              I asked OMP to open a demo site and send me a screenshot on
+              Discord. I got a picture of the sign-in form instead of the
+              dashboard. That told me the site was up and the browser needed
+              a login before I could check anything behind it.
+            </p>
+            <p>
+              I use{' '}
+              <a href="https://docs.browseros.com/neo/mcp">BrowserOS neo</a>{' '}
+              for these checks. I added its local MCP address to{' '}
+              <code>~/.omp/agent/mcp.json</code>. You can find the address
+              under <em>Connected agents</em> in BrowserOS. My global{' '}
+              <code>AGENTS.md</code> tells OMP and its subagents to keep related
+              checks in one BrowserOS task. They can take a screenshot and
+              close their tabs without touching mine.
+            </p>
           </section>
 
           <section>
             <h2>What OMP remembers</h2>
-            <p>
-              Chrome’s debugging address can change every time it restarts. I
-              use OMP’s <code>learn</code> tool to save the steps for finding
-              the current address rather than the address itself.
-            </p>
             <dl className="space-y-3">
               <div>
                 <dt className="font-bold">Project memory</dt>
@@ -300,9 +313,9 @@ export default function CodingWorkflow() {
               <div>
                 <dt className="font-bold">Reusable skills</dt>
                 <dd>
-                  My browser skill keeps one Phoenix <code>browser stream</code>{' '}
-                  open, verifies the page in Chrome, and closes only the test
-                  tab. NexusWindows handles the connection prompt.
+                  I use OMP’s <code>learn</code> tool to save steps I can repeat.
+                  For a browser check, I want the agent to verify the account
+                  and page each time, even if I was signed in yesterday.
                 </dd>
               </div>
             </dl>
