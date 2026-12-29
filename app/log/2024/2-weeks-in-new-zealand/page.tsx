@@ -1,7 +1,5 @@
-'use client'
-
-import BackToTop from '@/components/home/back-to-top'
 import Image from 'next/image'
+import { EntryFooter, EntryHeader, JumpLinks } from '@/app/log/entry'
 import {
   Carousel,
   CarouselContent,
@@ -9,29 +7,22 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel'
-import ToggleDarkMode from '@/components/home/toggle-dark-mode'
-import FooterLog from '@/components/home/footer-log'
-import { cn } from '@/lib/utils'
-import { editorialType } from '@/lib/editorial-typography'
 
 export default function TwoWeeksNewZealand() {
   return (
     <>
-      <ToggleDarkMode />
-      <div className="relative flex flex-col justify-center items-center lg:pt-12 pt-12 lg:pb-20 pb-12">
-        <div className="container max-w-[900px] flex flex-col gap-4">
-          <h1 className="text-3xl sm:text-3xl text-center font-bold flex justify-center items-center text-blue-500 [text-shadow:1px_1px_0_rgb(255_255_255/100%)]">
-            {/*<CableCarIcon className="w-8 h-8 sm:w-10 sm:h-10 mr-4"/>*/}
-            Exploring New Zealand's South Island in 2 Weeks
-          </h1>
-          <p
-            className={cn(
-              'text-center text-slate-600 dark:text-white/80',
-              editorialType.secondary
-            )}
-          >
-            2024/11/30
-          </p>
+      <main id="main-content">
+        <article>
+          <EntryHeader
+            title="Exploring New Zealand's South Island in 2 Weeks"
+            published="2024-11-30"
+          />
+          <JumpLinks>
+            <a href="#itinerary">Itinerary</a>
+            <a href="#budget">Budget</a>
+            <a href="#highlights">Highlights</a>
+            <a href="#tips">Tips</a>
+          </JumpLinks>
           <section>
             <div className="px-8 lg:px-0">
               <Carousel>
@@ -189,9 +180,7 @@ export default function TwoWeeksNewZealand() {
               </Carousel>
             </div>
 
-            <h2 className="text-lg font-bold flex items-center text-blue-500">
-              Itinerary Overview
-            </h2>
+            <h2 id="itinerary">Itinerary Overview</h2>
             <p>Here’s my two weeks itinerary plan:</p>
             <ul className="pl-6 text-gray-600 dark:text-gray-300 list-disc list-inside">
               <li>
@@ -250,15 +239,13 @@ export default function TwoWeeksNewZealand() {
               </div>
             </div>
 
-            <h2 className="text-lg font-bold flex items-center text-blue-500">
-              Budget Breakdown
-            </h2>
+            <h2 id="budget">Budget Breakdown</h2>
 
             <span className="italic text-gray-600 dark:text-gray-300">
               Rate: 1 NZD = IDR 9.700
             </span>
 
-            <h3 className="font-bold">1. Flights (Round Trip)</h3>
+            <h3>1. Flights (Round Trip)</h3>
             <p>
               <strong>Cost:</strong> IDR 11.500.000
             </p>
@@ -267,7 +254,7 @@ export default function TwoWeeksNewZealand() {
               transit in Melbourne. Early booking helped me secure this price.
             </p>
 
-            <h3 className="font-bold">2. Campervan Rental</h3>
+            <h3>2. Campervan Rental</h3>
             <p>
               <strong>Daily Rate:</strong> IDR 700.000–1.400.000
               <br />
@@ -282,7 +269,7 @@ export default function TwoWeeksNewZealand() {
               persons.
             </p>
 
-            <h3 className="font-bold">3. Fuel</h3>
+            <h3>3. Fuel</h3>
             <p>
               <strong>Total Cost:</strong> IDR 1.000.000
             </p>
@@ -292,7 +279,7 @@ export default function TwoWeeksNewZealand() {
               reasonable.
             </p>
 
-            <h3 className="font-bold">4. Food</h3>
+            <h3>4. Food</h3>
             <p>
               <strong>Daily Budget:</strong> IDR 71.000–107.000
               <br />
@@ -303,7 +290,7 @@ export default function TwoWeeksNewZealand() {
               occasional indulgences in local eateries.
             </p>
 
-            <h3 className="font-bold">5. Campsites</h3>
+            <h3>5. Campsites</h3>
             <p>
               While many campsites in New Zealand are free, I occasionally opted
               for paid sites with better facilities or stunning views.
@@ -313,7 +300,7 @@ export default function TwoWeeksNewZealand() {
               <br />
             </p>
 
-            <h3 className="font-bold">6. Activities</h3>
+            <h3>6. Activities</h3>
             <p>
               One of the highlights of the South Island is the range of free
               activities, such as hiking. However, I also splurged on a few
@@ -352,8 +339,8 @@ export default function TwoWeeksNewZealand() {
           </section>
 
           <section>
-            <h3 className="font-bold mb-2">Grand Total</h3>
-            <table className="[&_td]:border [&_td]:border-slate-400 [&_td]:px-2 [&_th]:border [&_th]:border-slate-400 dark:[&_td]:border-white dark:[&_th]:border-white">
+            <h3>Grand Total</h3>
+            <table>
               <tbody>
                 <tr>
                   <th>Expense</th>
@@ -403,10 +390,8 @@ export default function TwoWeeksNewZealand() {
               ></iframe>
             </div>
 
-            <h2 className="text-lg font-bold flex items-center text-blue-500">
-              Highlights of the Journey
-            </h2>
-            <h3 className="font-bold">Free Activities</h3>
+            <h2 id="highlights">Highlights of the Journey</h2>
+            <h3>Free Activities</h3>
             <ul>
               <li>
                 Hiking: The Hooker Valley Track, trails in Arthur’s Pass, etc.
@@ -414,7 +399,7 @@ export default function TwoWeeksNewZealand() {
               <li>Scenic Views: Lake Pukaki, Tekapo, and Wanaka</li>
             </ul>
 
-            <h3 className="font-bold mt-5">Paid Adventures</h3>
+            <h3>Paid Adventures</h3>
             <ul>
               <li>
                 Skydiving and Helicopter Rides: These offered unparalleled views
@@ -432,9 +417,7 @@ export default function TwoWeeksNewZealand() {
           </section>
 
           <section>
-            <h2 className="text-lg font-bold flex items-center text-blue-500">
-              Tips
-            </h2>
+            <h2 id="tips">Tips</h2>
             <ul className="pl-6 text-gray-600 dark:text-gray-300 list-disc list-inside">
               <li>
                 <strong>Mix Free and Paid Activities:</strong> Enjoy hiking and
@@ -463,9 +446,7 @@ export default function TwoWeeksNewZealand() {
           </section>
 
           <footer>
-            <h2 className="text-lg font-bold flex items-center text-blue-500">
-              Final Thoughts
-            </h2>
+            <h2>Final Thoughts</h2>
             <p>
               Traveling to New Zealand’s South Island is a dream come true, and
               with proper planning, it’s achievable even on a budget. Whether
@@ -492,11 +473,14 @@ export default function TwoWeeksNewZealand() {
               </p>
             </div>
           </div>
-        </div>
-      </div>
-
-      <BackToTop />
-      <FooterLog />
+        </article>
+      </main>
+      <EntryFooter
+        related={{
+          url: '/log/2026/windows-home-server',
+          title: 'How I Set Up a Windows Home Server for Photos and Files',
+        }}
+      />
     </>
   )
 }

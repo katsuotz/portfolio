@@ -1,0 +1,92 @@
+@reference '../globals.css';
+
+.log {
+  --log-link: var(--color-blue-700);
+  --log-rule: var(--color-slate-400);
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+:global(.dark) .log {
+  --log-link: var(--color-blue-400);
+  --log-rule: var(--color-slate-600);
+}
+
+.log :is(a, button, summary):focus-visible {
+  @apply outline-2 outline-offset-4 outline-(--log-link);
+}
+
+.log article a,
+.log main > p a,
+.log > nav a {
+  @apply text-(--log-link) underline decoration-1 underline-offset-4 hover:text-foreground hover:decoration-2;
+}
+
+.log article :is(h2, h3) {
+  @apply mb-3 scroll-mt-6 font-bold text-balance;
+}
+
+.log article h2 {
+  @apply mt-10 text-[1.25rem] leading-snug text-(--log-link) sm:text-[1.5rem];
+}
+
+.log article h3 {
+  @apply mt-7 text-[1.125rem] leading-snug text-foreground sm:text-[1.25rem];
+}
+
+.log article p {
+  @apply mb-4;
+}
+
+.log article p code {
+  @apply bg-slate-100 px-1;
+}
+
+:global(.dark) .log article p code {
+  @apply bg-slate-800;
+}
+
+.log article iframe {
+  @apply max-w-full;
+}
+
+.log article img + :is(p, figcaption) {
+  @apply mt-3;
+}
+
+.log article table {
+  @apply my-5 w-full border-collapse text-left tabular-nums;
+}
+
+.log article :where(th, td) {
+  @apply border border-(--log-rule) p-2 sm:px-3;
+}
+
+@media (width >= 40rem) {
+  .tree li {
+    position: relative;
+  }
+
+  .tree li::before,
+  .tree li::after {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    pointer-events: none;
+    border-color: var(--log-rule);
+  }
+
+  .tree li::before {
+    inset-block: 0;
+    border-left-width: 1px;
+  }
+
+  .tree li:last-child::before {
+    height: 1.375rem;
+  }
+
+  .tree li::after {
+    top: 1.375rem;
+    width: 1.25rem;
+    border-top-width: 1px;
+  }
+}

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function MovedArticle() {
   return (
-    <main>
+    <main id="main-content">
       <meta httpEquiv="refresh" content={`0;url=${orcaArticle.url}`} />
       <p>
         This article has moved to{' '}

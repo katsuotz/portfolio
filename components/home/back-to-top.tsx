@@ -2,6 +2,7 @@
 
 import { ArrowSquareUpIcon } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
+import { cn } from '@/lib/utils'
 
 export default function BackToTop({
   variant = 'default',
@@ -40,23 +41,26 @@ export default function BackToTop({
 
   return (
     <div
-      className={`fixed right-5 bottom-5 z-50 transition-all duration-500 sm:right-10 sm:bottom-10 ${showBackToTop ? 'visible translate-y-0 opacity-100' : 'invisible pointer-events-none translate-y-10 opacity-0'}`}
+      className={cn(
+        variant === 'editorial'
+          ? 'fixed right-5 bottom-5 z-50 transition-all duration-500 sm:right-10 sm:bottom-10'
+          : 'absolute top-6 right-0 z-10 lg:fixed lg:right-10 lg:top-auto lg:bottom-10 lg:motion-safe:transition-opacity',
+        showBackToTop
+          ? 'visible translate-y-0 opacity-100'
+          : 'invisible pointer-events-none translate-y-10 opacity-0'
+      )}
     >
       <button
         onClick={scrollToTop}
         className={
           variant === 'editorial'
             ? 'group flex size-12 cursor-pointer items-center justify-center border border-[var(--home-line)] bg-[color-mix(in_srgb,var(--home-surface-raised)_88%,transparent)] text-[var(--home-muted)] shadow-lg backdrop-blur-md transition-[color,background-color,border-color,transform] hover:-translate-y-1 hover:border-[var(--home-accent)] hover:text-[var(--home-accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--home-accent)] motion-reduce:transform-none motion-reduce:transition-none'
-            : 'group flex cursor-pointer items-center justify-center rounded-2xl border border-white/5 bg-white/2 p-3 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-all duration-300 hover:scale-110 hover:border-violet-500/30 hover:bg-white/4 active:scale-95'
+            : 'grid size-11 cursor-pointer place-items-center border border-slate-400 bg-background text-blue-700 hover:border-current active:text-blue-900 dark:border-slate-600 dark:text-blue-400 dark:hover:border-current dark:active:text-blue-200'
         }
         aria-label="Back to top"
       >
         <ArrowSquareUpIcon
-          className={
-            variant === 'editorial'
-              ? 'size-5'
-              : 'h-6 w-6 text-gray-500 transition-colors group-hover:text-violet-400'
-          }
+          className={variant === 'editorial' ? 'size-5' : 'size-6'}
           weight="light"
         />
       </button>

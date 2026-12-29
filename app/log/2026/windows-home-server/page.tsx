@@ -1,14 +1,13 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import BackToTop from '@/components/home/back-to-top'
-import ToggleDarkMode from '@/components/home/toggle-dark-mode'
+import Link from 'next/link'
+import { EntryFooter, EntryHeader, JumpLinks } from '@/app/log/entry'
+import { orcaArticle } from '../orca'
 import ArticleStructuredData from '@/components/seo/article-structured-data'
 import { editorialType } from '@/lib/editorial-typography'
 import { cn } from '@/lib/utils'
 
-const title = 'How I Set Up a Windows Home Server'
-const subject = 'for Photos and Files'
-const headline = `${title} ${subject}`
+const headline = 'How I Set Up a Windows Home Server for Photos and Files'
 const description =
   'I used Immich and Windows file sharing on my everyday PC. Here’s how I split storage between two drives, kept the containers within 4 GiB, and tested the setup.'
 const path = '/log/2026/windows-home-server'
@@ -60,22 +59,13 @@ export default function WindowsHomeServerLog() {
         articleSection="Software engineering"
         keywords={keywords}
       />
-      <ToggleDarkMode />
-      <main className="mx-auto max-w-[820px] px-2 pt-12 pb-20 sm:px-8">
-        <article className="[&_p_code]:bg-slate-100 [&_p_code]:px-1 [&_p_code]:text-[0.94em] dark:[&_p_code]:bg-slate-800">
-          <header className="mb-7 text-center">
-            <h1 className="text-balance text-3xl leading-tight font-bold text-blue-700 dark:text-blue-400">
-              {title} <span className="sm:block">{subject}</span>
-            </h1>
-            <p
-              className={cn(
-                'mt-3 text-slate-600 dark:text-slate-300',
-                editorialType.secondary
-              )}
-            >
-              Irfan Fakhri · <time dateTime={published}>2026/12/23</time>
-            </p>
-          </header>
+      <main id="main-content">
+        <article>
+          <EntryHeader
+            title={headline}
+            published={published}
+            author="Irfan Fakhri"
+          />
 
           <p>
             To find this photo on my phone, I’d scroll straight to November
@@ -97,7 +87,9 @@ export default function WindowsHomeServerLog() {
                 editorialType.secondary
               )}
             >
-              Lake Tekapo, New Zealand · November 2024
+              <Link href="/log/2024/2-weeks-in-new-zealand">
+                Lake Tekapo, New Zealand · November 2024
+              </Link>
             </figcaption>
           </figure>
 
@@ -122,8 +114,14 @@ export default function WindowsHomeServerLog() {
             volumes.
           </p>
 
+          <JumpLinks>
+            <a href="#storage">Storage</a>
+            <a href="#memory">Memory limits</a>
+            <a href="#import">Import and restart</a>
+          </JumpLinks>
+
           <section>
-            <h2>1. Split the storage</h2>
+            <h2 id="storage">1. Split the storage</h2>
             <p>
               Scrolling through a month of photos means loading lots of small
               previews. Opening one original is a different job. I had a hard
@@ -205,7 +203,7 @@ CREATE EXTENSION IF NOT EXISTS earthdistance CASCADE;`}</code>
           </section>
 
           <section>
-            <h2>3. Set a memory limit per container</h2>
+            <h2 id="memory">3. Set a memory limit per container</h2>
             <p>
               I took the Compose file for Immich 4.0.1 and removed the bundled
               database and its entry under <code>depends_on</code>. I joined the
@@ -297,7 +295,7 @@ docker stats --no-stream`}</code>
           </section>
 
           <section>
-            <h2>5. Test a small import and a restart</h2>
+            <h2 id="import">5. Test a small import and a restart</h2>
             <p>
               I uploaded two test photos and a short video in one batch. The
               first photo had a capture date in March 2019. The second had no
@@ -341,7 +339,7 @@ docker stats --no-stream`}</code>
           </section>
         </article>
       </main>
-      <BackToTop />
+      <EntryFooter related={orcaArticle} />
     </>
   )
 }

@@ -1,7 +1,5 @@
-'use client'
-
-import BackToTop from '@/components/home/back-to-top'
 import Image from 'next/image'
+import { EntryFooter, EntryHeader, JumpLinks } from '@/app/log/entry'
 import {
   Carousel,
   CarouselContent,
@@ -9,29 +7,18 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel'
-import ToggleDarkMode from '@/components/home/toggle-dark-mode'
-import FooterLog from '@/components/home/footer-log'
 import { cn } from '@/lib/utils'
 import { editorialType } from '@/lib/editorial-typography'
 
 export default function EslOneKualaLumpur() {
   return (
     <>
-      <ToggleDarkMode />
-      <section className="relative flex flex-col justify-center items-center lg:pt-12 pt-12 lg:pb-20 pb-12">
-        <div className="container max-w-[900px] flex flex-col gap-4">
-          <h1 className="text-3xl sm:text-3xl text-center font-bold flex justify-center items-center text-blue-500 [text-shadow:1px_1px_0_rgb(255_255_255/100%)]">
-            {/*<CableCarIcon className="w-8 h-8 sm:w-10 sm:h-10 mr-4"/>*/}
-            ESL One Kuala Lumpur Experience
-          </h1>
-          <p
-            className={cn(
-              'text-center text-slate-600 dark:text-white/80',
-              editorialType.secondary
-            )}
-          >
-            2023/12/17
-          </p>
+      <main id="main-content">
+        <article>
+          <EntryHeader
+            title="ESL One Kuala Lumpur Experience"
+            published="2023-12-17"
+          />
 
           <p>
             A few months ago beore ESL One Kuala Lumpur 2023, my friend and I
@@ -42,10 +29,15 @@ export default function EslOneKualaLumpur() {
             Bali Major, we thought, why not give it a try?
           </p>
 
+          <JumpLinks>
+            <a href="#tickets">Tickets</a>
+            <a href="#venue">Venue</a>
+            <a href="#watching">Watching experience</a>
+            <a href="#vlog">Vlog</a>
+          </JumpLinks>
+
           <div>
-            <h4 className="text-lg font-bold flex items-center text-blue-500">
-              Ticket Comparison
-            </h4>
+            <h2 id="tickets">Ticket Comparison</h2>
             <p className={cn('font-bold', editorialType.secondary)}>
               Bali Major Standard Ticket: ~IDR 7,200,000
             </p>
@@ -59,9 +51,7 @@ export default function EslOneKualaLumpur() {
           </div>
 
           <div>
-            <h4 className="text-lg font-bold flex items-center text-blue-500">
-              Place to Stay
-            </h4>
+            <h2>Place to Stay</h2>
             <p>
               I stayed near the venue at an Airbnb called Arte Mont Kiara. It’s
               about a 10-minute walk to the ESL One KL venue at the Malaysia
@@ -104,9 +94,7 @@ export default function EslOneKualaLumpur() {
           </div>
 
           <div>
-            <h4 className="text-lg font-bold flex items-center text-blue-500">
-              Venue
-            </h4>
+            <h2 id="venue">Venue</h2>
             <p>
               This was my first time attending an e-sports event with such a big
               stage. There were so many things to see live. From my seat, I
@@ -173,9 +161,7 @@ export default function EslOneKualaLumpur() {
           </div>
 
           <div>
-            <h4 className="text-lg font-bold flex items-center text-blue-500">
-              Watching Experience
-            </h4>
+            <h2 id="watching">Watching Experience</h2>
             <p>
               This was the best live event I’ve ever attended, with so many cool
               effects for big ultimates. The caster’s enthusiasm was amazing,
@@ -195,9 +181,7 @@ export default function EslOneKualaLumpur() {
           </div>
 
           <div>
-            <h4 className="text-lg font-bold flex items-center text-blue-500">
-              Booth, Foods, and Merch
-            </h4>
+            <h2>Booth, Foods, and Merch</h2>
             <p>The booths, food, and merchandise were fantastic at ESL One.</p>
             <p>
               The booths offered various activities like airbrush tattoos, Intel
@@ -234,9 +218,7 @@ export default function EslOneKualaLumpur() {
           </div>
 
           <div>
-            <h4 className="text-lg font-bold flex items-center text-blue-500">
-              Vlog
-            </h4>
+            <h2 id="vlog">Vlog</h2>
             <p>
               While in KL, I streamed my walk from the apartment to the venue.
               You can check out the VOD from my stream below. It was a wonderful
@@ -253,11 +235,9 @@ export default function EslOneKualaLumpur() {
               </a>
             </p>
           </div>
-        </div>
-      </section>
-
-      <BackToTop />
-      <FooterLog />
+        </article>
+      </main>
+      <EntryFooter />
     </>
   )
 }

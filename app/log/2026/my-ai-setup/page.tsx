@@ -1,9 +1,5 @@
 import Link from 'next/link'
-import BackToTop from '@/components/home/back-to-top'
-import FooterLog from '@/components/home/footer-log'
-import ToggleDarkMode from '@/components/home/toggle-dark-mode'
-import { editorialType } from '@/lib/editorial-typography'
-import { cn } from '@/lib/utils'
+import { EntryFooter, EntryHeader, JumpLinks } from '@/app/log/entry'
 import { orcaArticle } from '../orca'
 import {
   AgentHierarchy,
@@ -15,23 +11,13 @@ import {
 export default function CodingWorkflow() {
   return (
     <>
-      <ToggleDarkMode />
-      <main className="flex justify-center pt-12 pb-12 lg:pb-20">
-        <article className="w-full max-w-[72ch] px-1 sm:px-4 [&_h2]:text-balance [&_h3]:text-balance">
-          <header className="mb-8 text-center">
-            <h1 className="mb-4 text-3xl font-bold text-balance text-blue-500 [text-shadow:1px_1px_0_rgb(255_255_255/100%)]">
-              {orcaArticle.title}
-            </h1>
-            <div
-              className={cn(
-                'text-slate-600 dark:text-white/80',
-                editorialType.secondary
-              )}
-            >
-              <time dateTime="2026-12-25">2026/12/25</time> · Updated{' '}
-              <time dateTime="2026-12-29">2026/12/29</time>
-            </div>
-          </header>
+      <main id="main-content">
+        <article>
+          <EntryHeader
+            title={orcaArticle.title}
+            published="2026-12-25"
+            updated="2026-12-29"
+          />
 
           <p>
             I can start a build from my laptop, close the lid, and review the
@@ -46,8 +32,14 @@ export default function CodingWorkflow() {
             open the same workspace from my laptop or Android phone.
           </p>
 
+          <JumpLinks>
+            <a href="#setup">What runs where</a>
+            <a href="#second-brain">Second Brain</a>
+            <a href="#try-it">Try it yourself</a>
+          </JumpLinks>
+
           <section>
-            <h2>What runs where</h2>
+            <h2 id="setup">What runs where</h2>
             <table className="text-sm leading-relaxed sm:text-base [&_th]:align-top [&_th]:wrap-normal [&_td]:align-top">
               <caption className="sr-only">
                 My home server and the tools I use to work remotely
@@ -346,7 +338,7 @@ export default function CodingWorkflow() {
           </section>
 
           <section>
-            <h2>How my Second Brain works</h2>
+            <h2 id="second-brain">How my Second Brain works</h2>
             <p>
               Project memory helps an agent pick up where it left off. My Second
               Brain answers a different question: why did I make that decision,
@@ -541,7 +533,7 @@ export default function CodingWorkflow() {
           </section>
 
           <section>
-            <h2>Try it with your own project</h2>
+            <h2 id="try-it">Try it with your own project</h2>
             <p>
               I put the four <code>SOUL.md</code> templates, the Auto-Learn
               settings, and the review prompts in the{' '}
@@ -583,8 +575,13 @@ export default function CodingWorkflow() {
           </section>
         </article>
       </main>
-      <BackToTop />
-      <FooterLog />
+      <EntryFooter
+        related={{
+          url: '/log/2026/qwen4-strata',
+          title:
+            'How I Got Qwen4 Uncensored Running on Windows with Strata and a 16 GB GPU',
+        }}
+      />
     </>
   )
 }

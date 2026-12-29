@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import type { ReactNode } from 'react'
-import BackToTop from '@/components/home/back-to-top'
-import ToggleDarkMode from '@/components/home/toggle-dark-mode'
+import { EntryFooter, EntryHeader, JumpLinks } from '@/app/log/entry'
+import { orcaArticle } from '../orca'
 import ArticleStructuredData from '@/components/seo/article-structured-data'
 import { editorialType } from '@/lib/editorial-typography'
 import { cn } from '@/lib/utils'
@@ -140,22 +140,13 @@ export default function QwenStrataLog() {
         articleSection="Software engineering"
         keywords={keywords}
       />
-      <ToggleDarkMode />
-      <main className="mx-auto max-w-[820px] px-2 pt-12 pb-20 sm:px-8">
-        <article className="[&_p_code]:bg-slate-100 [&_p_code]:px-1 [&_p_code]:text-[0.94em] dark:[&_p_code]:bg-slate-800 [&_a]:underline [&_a]:underline-offset-4">
-          <header className="mb-7 text-center">
-            <h1 className="text-balance text-3xl leading-tight font-bold text-blue-700 dark:text-blue-400">
-              {headline}
-            </h1>
-            <p
-              className={cn(
-                'mt-3 text-slate-600 dark:text-slate-300',
-                editorialType.secondary
-              )}
-            >
-              Irfan Fakhri · <time dateTime={published}>2026/12/23</time>
-            </p>
-          </header>
+      <main id="main-content">
+        <article>
+          <EntryHeader
+            title={headline}
+            published={published}
+            author="Irfan Fakhri"
+          />
           <p>
             I asked Qwen4 to count from 1 to 200. Twice. Both times I ran out of
             tokens while it was still thinking.
@@ -167,10 +158,11 @@ export default function QwenStrataLog() {
             the copy I’d already downloaded. I had an RTX 4080 SUPER with 16 GB
             of VRAM and 64 GB of system RAM to work with.
           </p>
-          <p>
-            <a href="#benchmarks">Jump to the speed benchmarks</a> or{' '}
-            <a href="#recall">see what Qwen remembered after compaction</a>.
-          </p>
+          <JumpLinks>
+            <a href="#benchmarks">Speed benchmarks</a>
+            <a href="#recall">Recall after compaction</a>
+            <a href="#qwen-recall">Recall extension</a>
+          </JumpLinks>
 
           <section>
             <h2>1. Find out what’s in the two files</h2>
@@ -351,9 +343,7 @@ $request = @{
           </section>
 
           <section>
-            <h2 id="benchmarks" className="scroll-mt-6">
-              4. Benchmarks on the RTX 4080 SUPER
-            </h2>
+            <h2 id="benchmarks">4. Benchmarks on the RTX 4080 SUPER</h2>
             <p>
               On December 23 I timed a task I’d actually give Pi. I had it read
               two configuration files, compare four settings and tell me which
@@ -502,9 +492,7 @@ $request = @{
           </section>
 
           <section>
-            <h2 id="recall" className="scroll-mt-6">
-              What survived a long conversation?
-            </h2>
+            <h2 id="recall">What survived a long conversation?</h2>
             <p>
               My fictional project, Orion, had a cluster called{' '}
               <code>C5C808</code>. Near the end of a 200K-token conversation, I
@@ -620,9 +608,7 @@ $request = @{
               it logged 167,545 tokens just before compaction. The next
               inventory export would have pushed the total past 196,608.
             </p>
-            <h3 id="qwen-recall" className="scroll-mt-6">
-              Download the Oh My Pi recall extension
-            </h3>
+            <h3 id="qwen-recall">Download the Oh My Pi recall extension</h3>
             <p>
               <a
                 href="/log/qwen4-strata/qwen-recall.ts"
@@ -660,7 +646,7 @@ $request = @{
           </section>
         </article>
       </main>
-      <BackToTop />
+      <EntryFooter related={orcaArticle} />
     </>
   )
 }

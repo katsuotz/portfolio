@@ -1,30 +1,21 @@
-'use client'
-
-import BackToTop from '@/components/home/back-to-top'
 import Image from 'next/image'
-import ToggleDarkMode from '@/components/home/toggle-dark-mode'
-import FooterLog from '@/components/home/footer-log'
-import { cn } from '@/lib/utils'
-import { editorialType } from '@/lib/editorial-typography'
+import { EntryFooter, EntryHeader, JumpLinks } from '@/app/log/entry'
 
 export default function TwoWeeksNewZealand() {
   return (
     <>
-      <ToggleDarkMode />
-      <div className="relative flex flex-col justify-center items-center lg:pt-12 pt-12 lg:pb-20 pb-12">
-        <div className="container max-w-[900px] flex flex-col gap-4">
-          <h1 className="text-3xl sm:text-3xl text-center font-bold flex justify-center items-center text-blue-500 [text-shadow:1px_1px_0_rgb(255_255_255/100%)]">
-            🚀 Full-Stack Web Performance Optimization: Frontend, Backend, and
-            Database Strategies
-          </h1>
-          <p
-            className={cn(
-              'text-center text-slate-600 dark:text-white/80',
-              editorialType.secondary
-            )}
-          >
-            2025/07/14
-          </p>
+      <main id="main-content">
+        <article>
+          <EntryHeader
+            title="Full-Stack Web Performance Optimization: Frontend, Backend, and Database Strategies"
+            published="2025-07-14"
+          />
+          <JumpLinks>
+            <a href="#server">Server</a>
+            <a href="#backend">Backend</a>
+            <a href="#frontend">Frontend</a>
+            <a href="#obstacles">Obstacles</a>
+          </JumpLinks>
           <section>
             <h2>Introduction</h2>
             <p>
@@ -95,8 +86,8 @@ export default function TwoWeeksNewZealand() {
               </tbody>
             </table>
 
-            <article>
-              <h3>Server Optimization</h3>
+            <section>
+              <h3 id="server">Server Optimization</h3>
               <p>
                 I'm not an expert in this area, but I’ll do my best to explain
                 what I’ve learned — this part of the system was actually handled
@@ -124,10 +115,10 @@ export default function TwoWeeksNewZealand() {
                 delivering static files from the nearest edge location, so users
                 don’t hit our servers directly every time they visit the site.
               </p>
-            </article>
+            </section>
 
-            <article>
-              <h3>Backend Optimization</h3>
+            <section>
+              <h3 id="backend">Backend Optimization</h3>
               <p>
                 For the backend, we chose <b>Golang</b> for this web app because
                 it offers significantly better performance and lower memory
@@ -150,10 +141,10 @@ export default function TwoWeeksNewZealand() {
                 to API responses; we also use it to offload frequently queried
                 metadata and improve response times across the app.
               </p>
-            </article>
+            </section>
 
-            <article>
-              <h3>Frontend Optimization</h3>
+            <section>
+              <h3 id="frontend">Frontend Optimization</h3>
               <p>
                 You might wonder — why didn’t we choose React, especially when
                 it’s everywhere? For this project, we went with <b>Vue.js</b>{' '}
@@ -185,11 +176,11 @@ export default function TwoWeeksNewZealand() {
                 aren’t under my direct control, so I can’t fully verify the
                 CI/CD optimizations there.
               </p>
-            </article>
+            </section>
           </section>
 
           <section>
-            <h2>Obstacles</h2>
+            <h2 id="obstacles">Obstacles</h2>
             <p>
               The registration process ran smoothly overall thanks to our chosen
               tech stack — though we did face issues during the{' '}
@@ -237,11 +228,9 @@ export default function TwoWeeksNewZealand() {
               or ask about any part of this post!
             </p>
           </footer>
-        </div>
-      </div>
-
-      <BackToTop />
-      <FooterLog />
+        </article>
+      </main>
+      <EntryFooter />
     </>
   )
 }

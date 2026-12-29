@@ -246,56 +246,6 @@ html:has(.home-editorial) body {
   border-radius: 999px;
 }
 
-/* Legacy log presentation. */
-.log {
-  @apply rounded-lg p-4 dark:text-gray-300;
-  font-family: ui-monospace, Consolas, monospace;
-  overflow-wrap: anywhere;
-}
-.log p,
-.log img {
-  margin-bottom: 1rem;
-}
-.log a {
-  @apply text-blue-700 dark:text-blue-400;
-}
-.log a:hover {
-  @apply text-blue-900 underline underline-offset-4 dark:text-white;
-}
-.log h2 {
-  @apply text-xl;
-}
-.log h3 {
-  @apply text-lg;
-}
-.log h2,
-.log h3 {
-  @apply mt-6 mb-2 font-bold text-blue-500;
-}
-.log table {
-  @apply my-4 w-full border-collapse text-left;
-}
-.log th,
-.log td {
-  @apply border border-gray-600 px-3 py-2;
-}
-.log-nav a,
-.footer a {
-  @apply dark:text-white;
-}
-.glass-card-enhanced {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-}
-.dark .glass-card-enhanced {
-  background: rgba(15, 23, 42, 0.6);
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-}
-
 @media (max-width: 48rem) {
   .home-editorial footer a[href^='mailto:'] {
     overflow-wrap: anywhere;
