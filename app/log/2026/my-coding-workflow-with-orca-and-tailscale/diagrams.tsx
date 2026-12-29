@@ -291,3 +291,67 @@ export function KnowledgeFlow() {
     </Diagram>
   )
 }
+
+export function RetrievalFlow() {
+  return (
+    <Diagram
+      id="retrieval-flow"
+      title="How Oh My Pi searches for past decisions"
+      description="An Orca bot chat can request a lookup automatically or manually. A Git worktree uses manual lookup. The Oh My Pi extension asks the local search service over a Windows named pipe. The service uses the current bot or worktree index, combines keyword and semantic search, reranks the matches, and returns file and line references."
+      caption="The search service stays on the PC. Each lookup searches one index: the current bot’s allowed sources or the current worktree."
+      height={370}
+    >
+      <g className={route} strokeWidth="1.8">
+        <path d="M104 60V84H316V60 M210 84V112 M205 105l5 6 5-6" />
+        <path d="M202 168V210 M197 203l5 6 5-6 M218 210V168 M213 175l5-6 5 6" />
+      </g>
+      <g className={wire} strokeWidth="1.5">
+        <path d="M210 266V292H104V310 M210 292H316V310" />
+      </g>
+      <Node
+        x={104}
+        y={32}
+        width={196}
+        label="Orca bot chat"
+        detail="Auto or manual"
+      />
+      <Node
+        x={316}
+        y={32}
+        width={196}
+        label="Git worktree"
+        detail="Manual only"
+      />
+      <Node
+        x={210}
+        y={140}
+        width={284}
+        label="Oh My Pi extension"
+        detail="local_search"
+        primary
+      />
+      <Node
+        x={210}
+        y={238}
+        width={284}
+        label="Local search service"
+        detail="BM25 + BGE-M3 → mMARCO"
+        primary
+      />
+      <Node
+        x={104}
+        y={338}
+        width={196}
+        label="Bot index"
+        detail="Allowed sources"
+      />
+      <Node
+        x={316}
+        y={338}
+        width={196}
+        label="Worktree index"
+        detail="Docs + symbols"
+      />
+    </Diagram>
+  )
+}

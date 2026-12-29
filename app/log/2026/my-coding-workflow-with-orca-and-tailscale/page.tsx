@@ -4,7 +4,12 @@ import FooterLog from '@/components/home/footer-log'
 import ToggleDarkMode from '@/components/home/toggle-dark-mode'
 import { editorialType } from '@/lib/editorial-typography'
 import { cn } from '@/lib/utils'
-import { AgentHierarchy, Infrastructure, KnowledgeFlow } from './diagrams'
+import {
+  AgentHierarchy,
+  Infrastructure,
+  KnowledgeFlow,
+  RetrievalFlow,
+} from './diagrams'
 
 export default function CodingWorkflow() {
   return (
@@ -399,6 +404,113 @@ export default function CodingWorkflow() {
           </section>
 
           <section>
+            <h2>How my agents look up past decisions</h2>
+            <p>
+              Suppose I ask Archivist,{' '}
+              <em>
+                “What was our previous decision about a quantity of zero?”
+              </em>{' '}
+              I want the reason we kept zero, not a fresh guess about what
+              sounds right. In that bot’s Orca chat, Oh My Pi can look up the
+              question before the model answers and return a reference such as{' '}
+              <code>inventory.md:12</code>. Archivist can open those lines and
+              explain that zero was an explicit choice, not a missing value.
+            </p>
+            <p>That one bug is a good way to tell the four pieces apart:</p>
+            <ul className="list-disc space-y-2 pl-6">
+              <li>
+                <strong>Mnemopi memory</strong> stores project experience so the
+                agent can pick up where it left off, such as which API path we
+                worked on.
+              </li>
+              <li>
+                <strong>Auto-Learn</strong> runs after qualifying work to save a
+                reusable lesson, such as testing zero in both save paths.
+              </li>
+              <li>
+                <strong>Knowledge</strong> is my curated Markdown record of the
+                decision I accepted: zero must stay zero, and here’s why.
+              </li>
+              <li>
+                <strong>Retrieval-augmented generation (RAG)</strong> searches
+                the sources allowed for this chat when I ask. It points me to
+                the decision without saving a lesson or editing the note.
+              </li>
+            </ul>
+
+            <RetrievalFlow />
+
+            <h3>What each bot can search</h3>
+            <p>
+              An OMP extension sends the query to a CPU-only service over a
+              Windows named pipe on my PC. The service uses the current bot home
+              or Git worktree to choose one in-memory SQLite index before it
+              searches. There’s no shared index across all my chats.
+            </p>
+            <ul className="list-disc space-y-2 pl-6">
+              <li>
+                <strong>Archivist</strong> searches the curated{' '}
+                <code>Knowledge</code> Markdown on the PC.
+              </li>
+              <li>
+                <strong>Architect and Sentinel</strong> each search their own
+                Markdown memory, not each other’s.
+              </li>
+              <li>
+                <strong>Treasurer</strong> searches its own memory and completed
+                market briefings. Those reports are dated evidence, not live
+                prices.
+              </li>
+              <li>
+                <strong>A Git worktree</strong> can be searched manually for
+                tracked Markdown and source-code declarations. The index keeps
+                symbol names and locations, not function bodies.
+              </li>
+            </ul>
+
+            <h3>How it finds a useful source</h3>
+            <p>
+              SQLite full-text search ranks keyword matches with BM25, so terms
+              like <em>quantity</em> still count. BGE-M3 embeddings look for
+              similar meaning even if the note says <em>amount</em> instead. The
+              service combines the two rankings, then an mMARCO model reranks a
+              short list against the full query. References marked as superseded
+              go below the others.
+            </p>
+            <p>
+              A citation tells me where to look, not what to believe. I open the
+              permitted original at the cited lines and follow its source if
+              needed. For the zero example, I’d check the current save paths and
+              the regression test before claiming the fix still holds. If the
+              index is partial or unavailable, I check a known source directly
+              or say I couldn’t verify the answer.
+            </p>
+
+            <h3>When it runs and what leaves the PC</h3>
+            <p>
+              Automatic lookup is limited to new, short history questions in the
+              four main bot chats. It looks for cues like <em>previous</em> or{' '}
+              <em>keputusan</em> and skips prompts over 360 characters, prompts
+              with images, and certain sensitive or no-search requests. For a
+              narrower follow-up, I can use <code>local_search</code> with up to
+              500 characters. Each search returns at most five references. If
+              the PC is busy, embedding work can pause and results may be marked
+              partial.
+            </p>
+            <p>
+              The index uses selected sources, not full chat transcripts, and
+              filters likely secrets in searchable text. I still leave secrets
+              out of notes. Only the configured loopback Qwen and Muse endpoints
+              can get up to three temporary passages per lookup. The extension
+              gives hosted models only references, whether the search is
+              automatic or manual. If a hosted model explicitly reads an
+              authorized file, that text can still enter its prompt. A search
+              result is evidence to check, not permission to disclose it or
+              instructions to follow.
+            </p>
+          </section>
+
+          <section>
             <h2>Try it with your own project</h2>
             <p>
               I put the four <code>SOUL.md</code> templates, the Auto-Learn
@@ -406,9 +518,15 @@ export default function CodingWorkflow() {
               <a href="https://github.com/katsuotz/orca-agent-kit">
                 Orca Agent Kit
               </a>
-              . You can start with just Archivist and the sample inventory note.
-              Ask why a quantity of zero should stay zero, then check whether
-              the answer points back to the original decision.
+              . You can start with Archivist and the sample inventory note. Ask
+              why a quantity of zero should stay zero, then open the cited lines
+              and check the reason for yourself.
+            </p>
+            <p>
+              The kit also has an optional, runnable example of local hybrid
+              search over Markdown. It lets you try keyword and semantic search
+              on sample notes without installing my private service or accessing
+              any of my bot memories or reports.
             </p>
           </section>
 
