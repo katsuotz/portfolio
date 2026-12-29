@@ -10,16 +10,14 @@ import { cn } from '@/lib/utils'
 export type EditorialRoute =
   'home' | 'projects' | 'showcase' | 'photography' | 'log' | 'not-found'
 
-const projectsLink = {
-  href: '/projects',
-  homeHref: '#selected-work',
-  label: 'Projects',
-  route: 'projects',
-} as const
-
 const links = [
-  projectsLink,
   { href: '/#about', homeHref: '#about', label: 'About', route: undefined },
+  {
+    href: '/projects',
+    homeHref: '#selected-work',
+    label: 'Projects',
+    route: 'projects',
+  },
   { href: '/photography', label: 'Photography', route: 'photography' },
   { href: '/log', label: 'Log', route: 'log' },
 ] as const
@@ -38,12 +36,8 @@ function LinkSet({
       className={cn(mobile ? 'grid gap-1' : 'flex items-center gap-6 xl:gap-7')}
     >
       {links.map((link) => {
-        const showAllProjects =
-          mobile && route === 'home' && link === projectsLink
         const href =
-          route === 'home' && 'homeHref' in link && !showAllProjects
-            ? link.homeHref
-            : link.href
+          route === 'home' && 'homeHref' in link ? link.homeHref : link.href
         // Native fragments move the keyboard tab sequence to the destination.
         const NavLink = href.startsWith('#') ? 'a' : Link
         const active = link.route === route
@@ -65,7 +59,7 @@ function LinkSet({
             className={className}
             onClick={onNavigate}
           >
-            {showAllProjects ? 'All projects' : link.label}
+            {link.label}
           </NavLink>
         )
       })}
@@ -136,14 +130,6 @@ export default function Navbar({ route = 'home' }: { route?: EditorialRoute }) {
         </div>
 
         <div className="flex items-center gap-2 justify-self-end">
-          {isHome && (
-            <a
-              href={projectsLink.homeHref}
-              className="inline-flex min-h-11 items-center px-2 text-sm font-medium underline-offset-4 hover:underline lg:hidden"
-            >
-              {projectsLink.label}
-            </a>
-          )}
           <a
             className={cn(
               'text-sm',
