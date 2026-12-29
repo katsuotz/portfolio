@@ -333,6 +333,11 @@ export default function CodingWorkflow() {
               doesn’t guarantee a useful lesson.
             </p>
             <p>
+              If a check fails, I edit the code, and the same check passes, OMP
+              flags a possible lesson. I still need to explain the cause and
+              show that the fix worked. A flaky test can pass on a retry.
+            </p>
+            <p>
               I use <code>learn</code> to save a specific finding. For a
               repeatable procedure, I can turn it into a skill. For example, a
               BrowserOS neo check could verify the account and page, capture the
@@ -364,11 +369,11 @@ export default function CodingWorkflow() {
               the note so two agents don’t overwrite each other.
             </p>
             <p>
-              Each entry has a date and a reference to the original session or
-              lesson. When I revisit the project, I start at{' '}
-              <code>Knowledge/Index.md</code>, open the matching section, and
-              follow the reference if a claim conflicts with the current code. A
-              saved Auto-Learn lesson never becomes a shared note on its own.
+              I start at <code>Knowledge/Index.md</code>. Each decision links
+              back to a dated session or lesson. When I change my mind, I mark
+              only the old decision as superseded and keep its evidence. That
+              lets me answer both “What applies now?” and “Why did we do it that
+              way?”
             </p>
 
             <h3>What Archivist checks</h3>
@@ -377,15 +382,17 @@ export default function CodingWorkflow() {
               completed days on both machines. It reads filtered excerpts of
               user and assistant messages from Orca’s search index and lessons
               saved through <code>learn</code>. It skips raw tool output and
-              ordinary auto-retained memories. If my laptop is offline, that day
-              stays open for the laptop even if the PC review finished.
+              ordinary auto-retained memories. Archivist advances each source’s
+              review checkpoint only after saving the review. If my laptop is
+              offline, its checkpoint stays put even if the PC review finished.
             </p>
             <p>
               <strong>On Mondays at 09:00 WIB</strong>, Archivist reviews the
               previous week. It merges duplicate reports, checks conflicting
               claims against their sources, and looks for recurring mistakes.
-              The same session on two machines counts once. If a newer decision
-              replaces an older one, I keep the date and reason for the change.
+              The same session on two machines counts once. A monthly audit
+              flags duplicates and older material for review. It never deletes a
+              memory just because it’s old.
             </p>
 
             <h3>How the notes reach my laptop</h3>
@@ -475,8 +482,7 @@ export default function CodingWorkflow() {
               like <em>quantity</em> still count. BGE-M3 embeddings look for
               similar meaning even if the note says <em>amount</em> instead. The
               service combines the two rankings, then an mMARCO model reranks a
-              short list against the full query. References marked as superseded
-              go below the others.
+              short list against the full query.
             </p>
             <p>
               A citation tells me where to look, not what to believe. I open the
@@ -493,21 +499,44 @@ export default function CodingWorkflow() {
               four main bot chats. It looks for cues like <em>previous</em> or{' '}
               <em>keputusan</em> and skips prompts over 360 characters, prompts
               with images, and certain sensitive or no-search requests. For a
-              narrower follow-up, I can use <code>local_search</code> with up to
-              500 characters. Each search returns at most five references. If
-              the PC is busy, embedding work can pause and results may be marked
-              partial.
+              narrower follow-up, I can use <code>local_search</code>. Explicit
+              search returns up to five results.
             </p>
             <p>
               The index uses selected sources, not full chat transcripts, and
               filters likely secrets in searchable text. I still leave secrets
-              out of notes. Only the configured loopback Qwen and Muse endpoints
-              can get up to three temporary passages per lookup. The extension
-              gives hosted models only references, whether the search is
-              automatic or manual. If a hosted model explicitly reads an
-              authorized file, that text can still enter its prompt. A search
-              result is evidence to check, not permission to disclose it or
-              instructions to follow.
+              out of notes. Only my local Qwen endpoint gets temporary passages.
+              Hosted models get references, though an authorized file they
+              explicitly open can still enter their prompt.
+            </p>
+
+            <h3>When search should return nothing</h3>
+            <p>
+              The old search could return five references to a question my notes
+              couldn’t answer. I’m testing a version that can return none. It
+              leaves superseded decisions and daily and weekly reports out of
+              routine searches, but I can still ask for their history. Automatic
+              lookup gets at most three documents and 600 tokens.
+            </p>
+            <p>
+              For 14 days, both versions run on the same queries. Only the
+              original results reach the chat. I’ll review the comparison before
+              deciding whether to switch.
+            </p>
+            <p>
+              In a separate test, I ran 100 queries in English, Indonesian, or a
+              mix of both. Average context fell from 836 to 404 tokens, but p95
+              retrieval time rose from 112 to 213 ms. The new search found the
+              expected evidence in the first three results for 88 of 89
+              answerable questions and in the first five for all 89.
+            </p>
+            <p>
+              It returned nothing for all 10 unrelated questions, refused the
+              out-of-scope request, and surfaced no stale guidance in the
+              current-answer checks. I used some holdout cases to tune the
+              search, so this is a regression test, not an independent
+              evaluation. It measures whether I found the evidence, not whether
+              the model gave a good answer.
             </p>
           </section>
 
