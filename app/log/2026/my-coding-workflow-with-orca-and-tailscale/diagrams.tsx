@@ -160,38 +160,32 @@ export function AgentHierarchy() {
     <Diagram
       id="agent-hierarchy"
       title="Who delegates and who reviews"
-      description="I ask Orchestrator. It routes engineering to Architect, finance to Treasurer, security to Sentinel, and past decisions to Archivist. Architect assigns a Lead Engineer, who can use an explorer, executor, and reviewer. The Lead returns the work to Architect for independent review."
-      caption="The solid blue line follows a coding request. The dashed arrow sends the result back to Architect for an independent check."
-      height={428}
+      description="I work directly with Architect, Treasurer, and Archivist. Architect can ask Archivist for a read-only lookup. Sentinel works with Architect on security issues that need code changes. Architect assigns a Lead Engineer, who can use an explorer, executor, and reviewer. Architect reviews the fix and asks me for approval."
+      caption="Blue arrows trace a coding request and its return for review. The dotted line is a read-only lookup, not an approval step."
+      height={377}
     >
       <g className={wire} strokeWidth="1.5">
-        <path d="M208 86H252 M230 86V246H252 M230 166H252 M125 325V349H68V369 M125 349H352V369 M210 349V369" />
+        <path d="M146 14H230V112H252 M230 36H252 M208 146H230V216H252" />
+        <path d="M208 129H252" strokeDasharray="2 3" />
+        <path d="M125 274V298H68V318 M125 298H352V318 M210 298V318" />
         <circle
           cx="230"
-          cy="166"
+          cy="36"
           r="2.5"
           className="fill-slate-500 dark:fill-slate-400"
         />
       </g>
       <g className={route} strokeWidth="1.8">
-        <path d="M125 29V58 M125 114V162 M125 218V269 M120 51l5 6 5-6 M120 155l5 6 5-6 M120 262l5 6 5-6" />
-        <path d="M42 297H13V190H42" strokeDasharray="5 4" />
-        <path d="m35 185 6 5-6 5" />
+        <path d="M125 29V98 M125 154V218 M120 91l5 6 5-6 M120 211l5 6 5-6" />
+        <path d="M42 246H13V126H42" strokeDasharray="5 4" />
+        <path d="m35 121 6 5-6 5" />
       </g>
       <text x="125" y="20" fontWeight="bold">
         Me
       </text>
       <Node
         x={125}
-        y={86}
-        width={166}
-        label="Orchestrator"
-        detail="Astra · Medium"
-        primary
-      />
-      <Node
-        x={125}
-        y={190}
+        y={126}
         width={166}
         label="Architect"
         detail="Astra · Medium"
@@ -199,18 +193,101 @@ export function AgentHierarchy() {
       />
       <Node
         x={125}
-        y={297}
+        y={246}
         width={166}
         label="Lead Engineer"
         detail="Astra · High"
         primary
       />
-      <Node x={334} y={86} width={164} label="Treasurer" detail="Qwen4" />
-      <Node x={334} y={166} width={164} label="Sentinel" detail="Qwen4" />
-      <Node x={334} y={246} width={164} label="Archivist" detail="Terra" />
-      <Node x={68} y={397} width={128} label="Explorer" detail="Terra" />
-      <Node x={210} y={397} width={128} label="Executor" detail="Sol" />
-      <Node x={352} y={397} width={128} label="Reviewer" detail="Sol" />
+      <Node x={334} y={36} width={164} label="Treasurer" detail="Qwen4" />
+      <Node x={334} y={126} width={164} label="Archivist" detail="Terra" />
+      <Node x={334} y={216} width={164} label="Sentinel" detail="Qwen4" />
+      <Node x={68} y={346} width={128} label="Explorer" detail="Terra" />
+      <Node x={210} y={346} width={128} label="Executor" detail="Sol" />
+      <Node x={352} y={346} width={128} label="Reviewer" detail="Sol" />
+    </Diagram>
+  )
+}
+
+export function KnowledgeFlow() {
+  return (
+    <Diagram
+      id="knowledge-flow"
+      title="From local sessions to shared project notes"
+      description="On each machine, Auto-Learn can save lessons in Mnemopi. Archivist reviews selected lessons and indexed chat excerpts from both machines. Architect records accepted decisions directly. Both paths lead to Markdown notes on the PC, mirrored locally and on the laptop over Tailscale."
+      caption="The dashed lines carry evidence for review. The blue arrows show who writes to Knowledge and where the Markdown goes."
+      height={574}
+    >
+      <g className={wire} strokeWidth="1.5">
+        <path d="M210 58V78H104V98 M210 78H316V188 M104 154V188" />
+        <path d="M99 91l5 6 5-6 M99 181l5 6 5-6 M311 181l5 6 5-6" />
+        <path d="M104 244V302 M316 244V273H104" strokeDasharray="5 4" />
+        <path d="M99 295l5 6 5-6" />
+      </g>
+      <g className={route} strokeWidth="1.8">
+        <path d="M104 358V382H316V358 M210 382V406 M210 462V486H104V514 M210 486H316V514" />
+        <path d="M205 399l5 6 5-6 M99 507l5 6 5-6 M311 507l5 6 5-6" />
+      </g>
+      <Node
+        x={210}
+        y={30}
+        width={226}
+        label="Coding sessions"
+        detail="PC or laptop"
+      />
+      <Node
+        x={104}
+        y={126}
+        width={196}
+        label="Auto-Learn"
+        detail="5+ tool calls"
+      />
+      <Node
+        x={104}
+        y={216}
+        width={196}
+        label="Mnemopi"
+        detail="Project lessons"
+      />
+      <Node
+        x={316}
+        y={216}
+        width={196}
+        label="Orca index"
+        detail="Chat excerpts"
+      />
+      <Node
+        x={104}
+        y={330}
+        width={196}
+        label="Archivist"
+        detail="Daily + weekly"
+        primary
+      />
+      <Node
+        x={316}
+        y={330}
+        width={196}
+        label="Architect"
+        detail="Accepted work"
+        primary
+      />
+      <Node
+        x={210}
+        y={434}
+        width={226}
+        label="Knowledge"
+        detail="Markdown on PC"
+        primary
+      />
+      <Node x={104} y={542} width={196} label="PC mirror" detail="Local copy" />
+      <Node
+        x={316}
+        y={542}
+        width={196}
+        label="Laptop mirror"
+        detail="Via Tailscale"
+      />
     </Diagram>
   )
 }

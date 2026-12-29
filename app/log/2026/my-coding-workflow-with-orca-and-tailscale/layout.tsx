@@ -18,6 +18,8 @@ const keywords = [
   'Discord',
   'agent skills',
   'Mnemopi',
+  'Auto-Learn',
+  'Second Brain',
   'Windows home server',
   'BrowserOS neo',
   'browser automation',

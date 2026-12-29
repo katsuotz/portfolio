@@ -4,7 +4,7 @@ import FooterLog from '@/components/home/footer-log'
 import ToggleDarkMode from '@/components/home/toggle-dark-mode'
 import { editorialType } from '@/lib/editorial-typography'
 import { cn } from '@/lib/utils'
-import { AgentHierarchy, Infrastructure } from './diagrams'
+import { AgentHierarchy, Infrastructure, KnowledgeFlow } from './diagrams'
 
 export default function CodingWorkflow() {
   return (
@@ -117,24 +117,33 @@ export default function CodingWorkflow() {
             <p>
               Discord alerts me when a worker needs a decision. In my private
               channel, I use <code>/workers</code> to see what’s running and{' '}
-              <code>/staff</code> to ask what’s blocked. KatsuBot connects to
-              Discord from the PC, so my phone can reach it without Tailscale.
-              Both routes go offline when the PC sleeps.
+              <code>/architect</code> to ask what’s blocked. I give approvals in
+              Orca, not through Discord. KatsuBot connects to Discord from the
+              PC, so my phone can reach it without Tailscale. Both routes go
+              offline when the PC sleeps.
             </p>
           </section>
 
           <section>
             <h2>Who checks the fix?</h2>
             <p>
-              I send a Linear ticket to Orchestrator. It hands the engineering
-              work to Architect, who starts a temporary OMP session for the Lead
-              Engineer.
+              I used to send Linear tickets through a separate bot that passed
+              them on to Architect. Since Architect already assigns the work and
+              reviews the fix, I cut out that extra step. Now I send the ticket
+              straight to Architect, who starts a temporary OMP session for the
+              Lead Engineer.
             </p>
             <p>
               The Lead implements and tests the fix. Before I get the result,
               Architect reads the diff, traces the affected callers, and checks
               a case the tests might have missed. If it fails, the same Lead
               gets the failing case and Architect reviews the revision.
+            </p>
+
+            <p>
+              If the Lead asks whether to push a fix, Architect asks me
+              directly. The push waits for my approval, even if every test
+              passed.
             </p>
 
             <AgentHierarchy />
@@ -155,26 +164,29 @@ export default function CodingWorkflow() {
                   <td>I set goals and approve changes.</td>
                 </tr>
                 <tr>
-                  <th scope="row">Orchestrator</th>
+                  <th scope="row">Architect</th>
                   <td>
-                    Routes requests, tracks approvals, and flags blockers.
+                    Assigns work, flags blockers, and independently checks the
+                    fix against my request.
                   </td>
                 </tr>
                 <tr>
-                  <th scope="row">Architect</th>
-                  <td>Independently checks the fix against my request.</td>
-                </tr>
-                <tr>
                   <th scope="row">Treasurer</th>
-                  <td>Prepares my morning market briefing.</td>
+                  <td>Sends my morning market briefing directly to me.</td>
                 </tr>
                 <tr>
                   <th scope="row">Sentinel</th>
-                  <td>Reviews security settings and investigates incidents.</td>
+                  <td>
+                    Investigates security issues and brings code changes to
+                    Architect.
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">Archivist</th>
-                  <td>Finds past decisions and reviews my notes.</td>
+                  <td>
+                    Maintains my notes and answers my questions about past
+                    decisions.
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">Lead Engineer</th>
@@ -250,15 +262,16 @@ export default function CodingWorkflow() {
 
             <h3>Which model gets the job?</h3>
             <p>
-              Orchestrator and Architect use GPT-6.3 Astra at medium effort. The
-              Lead uses Astra at high effort. GPT-6.1 Terra handles exploration,
-              and GPT-6.2 Sol handles implementation and review. Archivist uses
-              Terra for lookups and Astra for its weekly review.
+              Architect uses GPT-6.3 Astra at medium effort. The Lead uses Astra
+              at high effort. GPT-6.1 Terra handles exploration, and GPT-6.2 Sol
+              handles implementation and review. Archivist uses Terra for
+              lookups and Astra for its weekly review.
             </p>
             <p>
               Treasurer and Sentinel run locally on{' '}
               <Link href="/log/2026/qwen4-strata">Qwen4-35B-A3B in Strata</Link>
-              . When a task needs a code change, they send Orchestrator a
+              . I discuss finances directly with Treasurer. When Sentinel finds
+              a security issue that needs a code change, it sends Architect a
               minimal example with sensitive details removed.
             </p>
 
@@ -278,68 +291,133 @@ export default function CodingWorkflow() {
             <p>
               I asked OMP to open a demo site and send me a screenshot on
               Discord. I got a picture of the sign-in form instead of the
-              dashboard. That told me the site was up and the browser needed
-              a login before I could check anything behind it.
+              dashboard. That told me the site was up and the browser needed a
+              login before I could check anything behind it.
             </p>
             <p>
               I use{' '}
-              <a href="https://docs.browseros.com/neo/mcp">BrowserOS neo</a>{' '}
-              for these checks. I added its local MCP address to{' '}
-              <code>~/.omp/agent/mcp.json</code>. You can find the address
-              under <em>Connected agents</em> in BrowserOS. My global{' '}
+              <a href="https://docs.browseros.com/neo/mcp">BrowserOS neo</a> for
+              these checks. I added its local MCP address to{' '}
+              <code>~/.omp/agent/mcp.json</code>. You can find the address under{' '}
+              <em>Connected agents</em> in BrowserOS. My global{' '}
               <code>AGENTS.md</code> tells OMP and its subagents to keep related
-              checks in one BrowserOS task. They can take a screenshot and
-              close their tabs without touching mine.
+              checks in one BrowserOS task. They can take a screenshot and close
+              their tabs without touching mine.
             </p>
           </section>
 
           <section>
-            <h2>What OMP remembers</h2>
-            <dl className="space-y-3">
-              <div>
-                <dt className="font-bold">Project memory</dt>
-                <dd>
-                  Mnemopi automatically saves and recalls findings per project.
-                  I verify them against the current code.
-                </dd>
-              </div>
-              <div>
-                <dt className="font-bold">Auto-learn</dt>
-                <dd>
-                  I require at least five tool calls and cap the learning pass
-                  at three turns.
-                </dd>
-              </div>
-              <div>
-                <dt className="font-bold">Reusable skills</dt>
-                <dd>
-                  I use OMP’s <code>learn</code> tool to save steps I can repeat.
-                  For a browser check, I want the agent to verify the account
-                  and page each time, even if I was signed in yesterday.
-                </dd>
-              </div>
-            </dl>
-
-            <h3>What I share between machines</h3>
+            <h2>What Auto-Learn remembers</h2>
             <p>
-              I keep dated Markdown notes on the PC with the reason for each
-              decision and a link to the evidence. I mirror them to my laptop
-              over Tailscale. Archivist reviews sessions and lessons from both
-              machines daily and checks for conflicting or duplicate notes
-              weekly.
+              Yesterday’s successful login tells me very little about today’s
+              browser session. The useful lesson is to check which account is
+              active and which page loaded before trusting a screenshot.
             </p>
             <p>
-              I leave secrets out. Even a local note can reach a cloud model
-              when an agent recalls it.
+              I use Mnemopi as OMP’s local memory. Each project gets its own
+              database. OMP can retain a completed turn and recall relevant
+              context the next time I work in that project. I still check a
+              recalled fix against the code I have open.
+            </p>
+            <p>
+              Auto-Learn is a separate step. In my setup, a turn with at least
+              five tool calls qualifies for a learning pass. OMP can continue
+              automatically for up to three extra model turns to decide what’s
+              worth saving. That costs tokens, and crossing the threshold
+              doesn’t guarantee a useful lesson.
+            </p>
+            <p>
+              I use <code>learn</code> to save a specific finding. For a
+              repeatable procedure, I can turn it into a skill. For example, a
+              BrowserOS neo check could verify the account and page, capture the
+              result, and close only the tabs it opened.
+            </p>
+          </section>
+
+          <section>
+            <h2>How my Second Brain works</h2>
+            <p>
+              Project memory helps an agent pick up where it left off. My Second
+              Brain answers a different question: why did I make that decision,
+              and does it still apply? I keep the answers in a folder of
+              Markdown files called <code>Knowledge</code> on my PC. I ask
+              Archivist about past decisions directly. Architect can also ask
+              for a read-only lookup on a specific project. It gets a short
+              answer with a source, not my private notes.
+            </p>
+
+            <KnowledgeFlow />
+
+            <h3>What goes into a project note</h3>
+            <p>
+              When I accept a change, Architect records the decision, the
+              reason, and the evidence in the relevant project note. For the
+              missing ID bug, I’d want to know which API dropped the ID and
+              which test proved the fix. I don’t need a transcript of every
+              attempt. The Lead supplies evidence, and one coordinator writes
+              the note so two agents don’t overwrite each other.
+            </p>
+            <p>
+              Each entry has a date and a reference to the original session or
+              lesson. When I revisit the project, I start at{' '}
+              <code>Knowledge/Index.md</code>, open the matching section, and
+              follow the reference if a claim conflicts with the current code. A
+              saved Auto-Learn lesson never becomes a shared note on its own.
+            </p>
+
+            <h3>What Archivist checks</h3>
+            <p>
+              <strong>Every day at 08:00 WIB</strong>, Archivist checks
+              completed days on both machines. It reads filtered excerpts of
+              user and assistant messages from Orca’s search index and lessons
+              saved through <code>learn</code>. It skips raw tool output and
+              ordinary auto-retained memories. If my laptop is offline, that day
+              stays open for the laptop even if the PC review finished.
+            </p>
+            <p>
+              <strong>On Mondays at 09:00 WIB</strong>, Archivist reviews the
+              previous week. It merges duplicate reports, checks conflicting
+              claims against their sources, and looks for recurring mistakes.
+              The same session on two machines counts once. If a newer decision
+              replaces an older one, I keep the date and reason for the change.
+            </p>
+
+            <h3>How the notes reach my laptop</h3>
+            <p>
+              The PC holds the original files. After a change, the sync script
+              updates a local mirror, then sends the Markdown over Tailscale and
+              checks each file’s hash on my laptop. If I edited a mirror
+              independently, the script stops rather than overwrite that edit.
+              If the laptop is offline, the next review retries the sync.
+            </p>
+            <p>
+              The laptop sends filtered excerpts back for review. The two
+              machines keep separate Mnemopi databases. I leave secrets out of
+              both layers because a local note or recalled lesson can still
+              become part of a prompt sent to a cloud model.
+            </p>
+          </section>
+
+          <section>
+            <h2>Try it with your own project</h2>
+            <p>
+              I put the four <code>SOUL.md</code> templates, the Auto-Learn
+              settings, and the review prompts in the{' '}
+              <a href="https://github.com/katsuotz/orca-agent-kit">
+                Orca Agent Kit
+              </a>
+              . You can start with just Archivist and the sample inventory note.
+              Ask why a quantity of zero should stay zero, then check whether
+              the answer points back to the original decision.
             </p>
           </section>
 
           <section>
             <h2>How I back up and restore the setup</h2>
             <p>
-              Each snapshot includes all five Orca bot profiles, their
-              instructions and schedules, my OMP settings and skills, memory
-              databases, and shared notes.
+              I back up the profiles, instructions, and schedules for my four
+              Orca bots along with my OMP settings and skills, memory databases,
+              and shared notes.
             </p>
             <p>
               While I’m signed in, Windows Task Scheduler checks for changes
