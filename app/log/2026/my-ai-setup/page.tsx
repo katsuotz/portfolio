@@ -40,6 +40,11 @@ export default function CodingWorkflow() {
 
           <section>
             <h2 id="setup">What runs where</h2>
+            <p>
+              I use Pi and Oh My Pi (OMP) as coding agents, not as models. They
+              connect to language models and give them tools to read files, edit
+              code, and run checks. All four of my Orca bots currently use Pi.
+            </p>
             <table className="text-sm leading-relaxed sm:text-base [&_th]:align-top [&_th]:wrap-normal [&_td]:align-top">
               <caption className="sr-only">
                 My home server and the tools I use to work remotely
@@ -69,8 +74,10 @@ export default function CodingWorkflow() {
                   <td>Reach my PC over a private network.</td>
                 </tr>
                 <tr>
-                  <th scope="row">Oh My Pi (OMP)</th>
-                  <td>Run agents with skills and project memory.</td>
+                  <th scope="row">Coding agents</th>
+                  <td>
+                    Read, edit, and test code using models and project skills.
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">Linear</th>
@@ -86,7 +93,9 @@ export default function CodingWorkflow() {
                 </tr>
                 <tr>
                   <th scope="row">BrowserOS neo</th>
-                  <td>Let OMP test web flows in its own background tabs.</td>
+                  <td>
+                    Let my coding agents test web flows in background tabs.
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">NexusWindows</th>
@@ -128,8 +137,8 @@ export default function CodingWorkflow() {
               I used to send Linear tickets through a separate bot that passed
               them on to Architect. Since Architect already assigns the work and
               reviews the fix, I cut out that extra step. Now I send the ticket
-              straight to Architect, who starts a temporary OMP session for the
-              Lead Engineer.
+              straight to Architect, who starts a temporary coding agent session
+              for the Lead Engineer.
             </p>
             <p>
               The Lead implements and tests the fix. Before I get the result,
@@ -223,8 +232,8 @@ export default function CodingWorkflow() {
               Every minute, a script in Orca checks for workers that exited
               without reporting back. It alerts me in Orca and Discord instead
               of retrying a job that may have already changed files. If Orca
-              itself goes down, so does the check. I can still run OMP in a
-              terminal on the PC.
+              itself goes down, so does the check. I can still run a coding
+              agent in a terminal on the PC.
             </p>
           </section>
 
@@ -275,14 +284,15 @@ export default function CodingWorkflow() {
 
             <h3>Rules, skills, and command output</h3>
             <p>
-              My <code>AGENTS.md</code> tells OMP to preserve unrelated edits,
-              fix the component that broke the contract, and ask before a commit
-              or push. This portfolio adds two requirements: use Bun and export
-              a static site.
+              My <code>AGENTS.md</code> tells my coding agents to preserve
+              unrelated edits, fix the component that broke the contract, and
+              ask before a commit or push. This portfolio adds two requirements:
+              use Bun and export a static site.
             </p>
             <p>
-              OMP loads full skill instructions only when needed. RTK shortens
-              Git and test output. If a failure is unclear, I read the raw log.
+              My coding agents load full skill instructions only when needed.
+              RTK shortens Git and test output. If a failure is unclear, I read
+              the raw log.
             </p>
 
             <h3>What can I check from my phone?</h3>
@@ -295,12 +305,12 @@ export default function CodingWorkflow() {
             <p>
               I use{' '}
               <a href="https://docs.browseros.com/neo/mcp">BrowserOS neo</a> for
-              these checks. I added its local MCP address to{' '}
+              these checks. For OMP, I added its local MCP address to{' '}
               <code>~/.omp/agent/mcp.json</code>. You can find the address under{' '}
               <em>Connected agents</em> in BrowserOS. My global{' '}
-              <code>AGENTS.md</code> tells OMP and its subagents to keep related
-              checks in one BrowserOS task. They can take a screenshot and close
-              their tabs without touching mine.
+              <code>AGENTS.md</code> tells my agents to keep related checks in
+              one BrowserOS task. They can take a screenshot and close their
+              tabs without touching mine.
             </p>
           </section>
 
@@ -411,8 +421,8 @@ export default function CodingWorkflow() {
                 “What was our previous decision about a quantity of zero?”
               </em>{' '}
               I want the reason we kept zero, not a fresh guess about what
-              sounds right. In that bot’s Orca chat, Oh My Pi can look up the
-              question before the model answers and return a reference such as{' '}
+              sounds right. In that bot’s Orca chat, a lookup can run before the
+              model answers and return a reference such as{' '}
               <code>inventory.md:12</code>. Archivist can open those lines and
               explain that zero was an explicit choice, not a missing value.
             </p>
@@ -442,10 +452,11 @@ export default function CodingWorkflow() {
 
             <h3>What each bot can search</h3>
             <p>
-              An OMP extension sends the query to a CPU-only service over a
-              Windows named pipe on my PC. The service uses the current bot home
-              or Git worktree to choose one in-memory SQLite index before it
-              searches. There’s no shared index across all my chats.
+              In my OMP setup, a lookup extension sends queries over a Windows
+              named pipe to a CPU-only service on my PC. The service uses the
+              current bot home or Git worktree to choose one in-memory SQLite
+              index before it searches. There’s no shared index across all my
+              chats.
             </p>
             <ul className="list-disc space-y-2 pl-6">
               <li>
@@ -555,9 +566,9 @@ export default function CodingWorkflow() {
           <section>
             <h2>How I back up and restore the setup</h2>
             <p>
-              I back up the profiles, instructions, and schedules for my four
-              Orca bots along with my OMP settings and skills, memory databases,
-              and shared notes.
+              My encrypted backups include the profiles, instructions, and
+              schedules for my four Orca bots, my settings and skills for both
+              Pi and OMP, my memory databases, and my shared notes.
             </p>
             <p>
               While I’m signed in, Windows Task Scheduler checks for changes

@@ -83,10 +83,10 @@ export default function OpenBaoLog() {
           <section>
             <h2 id="sign-in">What happens when I ask it to sign in</h2>
             <p>
-              I use Orca and Oh My Pi on my desktop and laptop. Each machine has
-              its own OpenBao AppRole, a machine identity I can revoke without
-              interrupting the other device. Windows protects the local
-              credentials under my user profile.
+              I use Orca with a coding agent on both my desktop and my laptop.
+              Each machine has its own OpenBao AppRole, a machine identity I can
+              revoke without interrupting the other device. Windows protects the
+              local credentials under my user profile.
             </p>
             <p>
               When I authorize a login, a local Model Context Protocol (MCP)

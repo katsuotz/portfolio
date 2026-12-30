@@ -98,7 +98,7 @@ export function Infrastructure() {
     <Diagram
       id="infrastructure"
       title="How I reach Orca on my home server"
-      description="My Windows PC is the home server. It runs Orca and KatsuBot. My phone and laptop connect to Orca over Tailscale. Discord connects through KatsuBot. OMP uses Docker, BrowserOS neo, NexusWindows, local Qwen4 through Strata, and cloud models. Encrypted backups go to GitHub Releases."
+      description="My Windows PC is the home server. It runs Orca and KatsuBot. My phone and laptop connect to Orca over Tailscale. Discord connects through KatsuBot. My coding agents use Docker, BrowserOS neo, NexusWindows, local Qwen4 through Strata, and cloud models. Encrypted backups go to GitHub Releases."
       caption="Everything inside the dotted line runs on my Windows PC. I can still check on jobs through Discord if I can’t reach the server over Tailscale."
       height={448}
     >
@@ -144,7 +144,7 @@ export function Infrastructure() {
       </text>
       <Node x={125} y={171} width={166} label="Orca" primary />
       <Node x={333} y={171} width={140} label="KatsuBot" />
-      <Node x={125} y={247} width={166} label="Oh My Pi" primary />
+      <Node x={125} y={247} width={166} label="Coding agents" primary />
       <Node x={333} y={247} width={140} label="Strata" detail="Qwen4" />
       <Node x={78} y={333} width={100} label="Docker" />
       <Node x={198} y={333} width={112} label="BrowserOS" />
@@ -160,7 +160,7 @@ export function OpenBaoTopology() {
     <Diagram
       id="openbao-topology"
       title="Two devices, one OpenBao vault"
-      description="The Windows PC and laptop each run Orca, Oh My Pi, an MCP login tool with its own AppRole, and BrowserOS neo. Both reach OpenBao over private HTTPS through Tailscale Serve on the PC. OpenBao runs in Docker with Raft storage. Either browser can sign in to the demo app."
+      description="The Windows PC and laptop each run a coding agent in Orca, an MCP login tool with its own AppRole, and BrowserOS neo. Both reach OpenBao over private HTTPS through Tailscale Serve on the PC. OpenBao runs in Docker with Raft storage. Either browser can sign in to the demo app."
       caption="The two machines share a vault, but the sign-in session stays in the browser that submitted the form."
       height={406}
     >
@@ -186,7 +186,7 @@ export function OpenBaoTopology() {
             x={x}
             y={209}
             width={176}
-            label="Orca / OMP"
+            label="Coding agent"
             detail="MCP · AppRole"
           />
         </g>
@@ -357,8 +357,8 @@ export function RetrievalFlow() {
   return (
     <Diagram
       id="retrieval-flow"
-      title="How Oh My Pi searches for past decisions"
-      description="An Orca bot chat can request a lookup automatically or manually. A Git worktree uses manual lookup. The Oh My Pi extension asks the local search service over a Windows named pipe. The service uses the current bot or worktree index, combines keyword and semantic search, reranks the matches, and returns file and line references."
+      title="How my coding agents look up past decisions"
+      description="An Orca bot chat can request a lookup automatically or manually. A Git worktree uses manual lookup. A lookup extension asks the local search service over a Windows named pipe. The service uses the current bot or worktree index, combines keyword and semantic search, reranks the matches, and returns file and line references."
       caption="The search service stays on the PC. Each lookup searches one index: the current bot’s allowed sources or the current worktree."
       height={370}
     >
@@ -387,7 +387,7 @@ export function RetrievalFlow() {
         x={210}
         y={140}
         width={284}
-        label="Oh My Pi extension"
+        label="Lookup extension"
         detail="local_search"
         primary
       />

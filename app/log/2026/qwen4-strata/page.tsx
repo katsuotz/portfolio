@@ -11,7 +11,7 @@ import styles from './benchmarks.module.css'
 const headline =
   'How I Got Qwen4 Uncensored Running on Windows with Strata and a 16 GB GPU'
 const description =
-  'I reused the Qwen4 35B A3B model I had in Atomic Chat, got it running in Strata on an RTX 4080 SUPER, and tested it with Pi and Oh My Pi.'
+  'I reused my Qwen4 35B A3B model from Atomic Chat, ran it in Strata on an RTX 4080 SUPER, and tested it with coding agents.'
 const path = '/log/2026/qwen4-strata'
 const published = '2026-12-23'
 const image = '/log/qwen4-strata/drafting.png'
@@ -345,10 +345,10 @@ $request = @{
           <section>
             <h2 id="benchmarks">4. Benchmarks on the RTX 4080 SUPER</h2>
             <p>
-              On December 23 I timed a task I’d actually give Pi. I had it read
-              two configuration files, compare four settings and tell me which
-              one changed. The timer included launching Pi, calling the tools
-              and writing the answer.
+              On December 23 I timed a task I’d actually give a coding agent:
+              read two configuration files, compare four settings and tell me
+              which one changed. For this test, I timed Pi from launch through
+              its tool calls to the final answer.
             </p>
             <p>
               I also timed 15 requests directly against Strata, five each for

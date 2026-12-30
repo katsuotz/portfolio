@@ -4,15 +4,16 @@ import { orcaArticle } from '../orca'
 
 const { title: headline, url } = orcaArticle
 const description =
-  'I run local models and four AI agents on my Windows home server. Here’s how I use Orca, Tailscale, and a Second Brain to work across devices and revisit decisions.'
+  'I use coding agents, local models, and a Second Brain on my Windows home server. Here’s how I work across devices with Orca and Tailscale.'
 const datePublished = '2026-12-25'
 const dateModified = '2026-12-29'
 const image = '/about-finisher.webp'
 const keywords = [
   'Orca',
   'Tailscale',
-  'Oh My Pi',
   'coding agents',
+  'Pi',
+  'Oh My Pi',
   'code review',
   'Qwen4',
   'Strata',
