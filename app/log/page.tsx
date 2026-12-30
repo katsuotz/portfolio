@@ -6,6 +6,11 @@ const archive = [
   {
     year: '2026',
     entries: [
+      {
+        date: '12/30',
+        url: '/log/2026/openbao',
+        title: 'How I Use OpenBao to Keep Passwords Out of AI Chats',
+      },
       { ...orcaArticle, date: '12/25' },
       {
         date: '12/23',
