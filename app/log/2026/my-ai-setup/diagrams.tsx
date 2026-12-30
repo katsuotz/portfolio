@@ -155,6 +155,67 @@ export function Infrastructure() {
   )
 }
 
+export function OpenBaoTopology() {
+  return (
+    <Diagram
+      id="openbao-topology"
+      title="Two devices, one OpenBao vault"
+      description="The Windows PC and laptop each run Orca, Oh My Pi, an MCP login tool with its own AppRole, and BrowserOS neo. Both reach OpenBao over private HTTPS through Tailscale Serve on the PC. OpenBao runs in Docker with Raft storage. Either browser can sign in to the demo app."
+      caption="The two machines share a vault, but the sign-in session stays in the browser that submitted the form."
+      height={406}
+    >
+      <g className={wire} strokeWidth="1.5">
+        <rect x="2" y="80" width="200" height="323" strokeDasharray="3 4" />
+        <rect x="218" y="80" width="200" height="174" strokeDasharray="3 4" />
+        <path d="M102 121V112 M102 85V59H318V85 M318 112V121 M210 59V40 M205 47l5-6 5 6" />
+        <path d="M102 181V157 M97 164l5-6 5 6 M318 181V157 M313 164l5-6 5 6" />
+      </g>
+      <Node x={210} y={22} width={166} label="Demo app" />
+      <g fontWeight="bold">
+        <text x="102" y="105">
+          Windows PC
+        </text>
+        <text x="318" y="105">
+          Laptop
+        </text>
+      </g>
+      {[102, 318].map((x) => (
+        <g key={x}>
+          <Node x={x} y={139} width={176} label="BrowserOS neo" />
+          <Node
+            x={x}
+            y={209}
+            width={176}
+            label="Orca / OMP"
+            detail="MCP · AppRole"
+          />
+        </g>
+      ))}
+      <g className={route} strokeWidth="1.8">
+        <path d="M102 237V282 M97 275l5 6 5-6 M318 237V265 M318 292V300H190 M197 295l-6 5 6 5" />
+        <path d="M102 318V334 M97 327l5 6 5-6" />
+      </g>
+      <text
+        x="318"
+        y="285"
+        fontSize="0.9em"
+        className="fill-blue-700 dark:fill-blue-300"
+      >
+        Private HTTPS
+      </text>
+      <Node x={102} y={300} width={176} label="Tailscale Serve" />
+      <Node
+        x={102}
+        y={362}
+        width={176}
+        label="OpenBao"
+        detail="Docker · Raft"
+        primary
+      />
+    </Diagram>
+  )
+}
+
 export function AgentHierarchy() {
   return (
     <Diagram

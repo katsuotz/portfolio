@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { EntryFooter, EntryHeader, JumpLinks } from '@/app/log/entry'
 import ArticleStructuredData from '@/components/seo/article-structured-data'
+import { OpenBaoTopology } from '../my-ai-setup/diagrams'
 import { orcaArticle } from '../orca'
 
 const headline = 'How I Use OpenBao to Keep Passwords Out of AI Chats'
@@ -70,6 +71,8 @@ export default function OpenBaoLog() {
             account. It takes no arguments, so a prompt can’t tell it to send
             the password to a different URL.
           </p>
+
+          <OpenBaoTopology />
 
           <JumpLinks>
             <a href="#sign-in">Sign-in</a>
