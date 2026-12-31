@@ -410,6 +410,29 @@ export default function CodingWorkflow() {
               BrowserOS neo check could verify the account and page, capture the
               result, and close only the tabs it opened.
             </p>
+
+            <h3>Why I added a memory audit</h3>
+            <p>
+              A learning pass can’t see the lessons saved by earlier passes, so
+              it sometimes saves the same fact again. After six days, OMP on my
+              laptop had 256 lessons. About a quarter of them had a near-copy,
+              and only one old version had been retired. One topic had three
+              active lessons: two said I hadn’t decided yet, and the third
+              recorded my decision.
+            </p>
+            <p>
+              I now have a small skill called <code>memory-audit</code>. I run
+              it in a project’s folder. It groups similar lessons, suggests
+              which version to keep, and waits for my approval before it retires
+              the rest. If an old version has a useful detail, that detail moves
+              to the one I keep.
+            </p>
+            <p>
+              In a made-up project, it cut five lessons to three, and the
+              retired ones stopped coming back as lessons. I haven’t run it on
+              my real memory yet. It also leaves saved chat turns alone, so an
+              old statement can still be recalled from one.
+            </p>
           </section>
 
           <section>
@@ -612,7 +635,7 @@ export default function CodingWorkflow() {
             <h2 id="try-it">Try it with your own project</h2>
             <p>
               I put the four <code>SOUL.md</code> templates, the Auto-Learn
-              settings, and the review prompts in the{' '}
+              settings, the memory audit skill, and the review prompts in the{' '}
               <a href="https://github.com/katsuotz/orca-agent-kit">
                 Orca Agent Kit
               </a>
