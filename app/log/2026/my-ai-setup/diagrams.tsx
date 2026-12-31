@@ -257,7 +257,7 @@ export function AgentHierarchy() {
         y={246}
         width={166}
         label="Lead Engineer"
-        detail="Astra · High"
+        detail="Sol or Astra"
         primary
       />
       <Node x={334} y={36} width={164} label="Treasurer" detail="Qwen4" />

@@ -6,7 +6,7 @@ const { title: headline, url } = orcaArticle
 const description =
   'I use coding agents, local models, and a Second Brain on my Windows home server. Here’s how I work across devices with Orca and Tailscale.'
 const datePublished = '2026-12-25'
-const dateModified = '2026-12-29'
+const dateModified = '2026-12-31'
 const image = '/about-finisher.webp'
 const keywords = [
   'Orca',

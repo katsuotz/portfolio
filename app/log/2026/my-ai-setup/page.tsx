@@ -16,7 +16,7 @@ export default function CodingWorkflow() {
           <EntryHeader
             title={orcaArticle.title}
             published="2026-12-25"
-            updated="2026-12-29"
+            updated="2026-12-31"
           />
 
           <p>
@@ -43,7 +43,7 @@ export default function CodingWorkflow() {
             <p>
               I use Pi and Oh My Pi (OMP) as coding agents, not as models. They
               connect to language models and give them tools to read files, edit
-              code, and run checks. All four of my Orca bots currently use Pi.
+              code, and run checks. All four of my Orca bots currently use OMP.
             </p>
             <table className="text-sm leading-relaxed sm:text-base [&_th]:align-top [&_th]:wrap-normal [&_td]:align-top">
               <caption className="sr-only">
@@ -144,7 +144,9 @@ export default function CodingWorkflow() {
               The Lead implements and tests the fix. Before I get the result,
               Architect reads the diff, traces the affected callers, and checks
               a case the tests might have missed. If it fails, the same Lead
-              gets the failing case and Architect reviews the revision.
+              gets the failing case and Architect reviews the revision. If the
+              same bug fails review twice, a fresh Lead on a stronger model
+              takes over.
             </p>
 
             <p>
@@ -269,8 +271,44 @@ export default function CodingWorkflow() {
 
             <h3>Which model gets the job?</h3>
             <p>
-              Architect uses GPT-6.3 Astra at medium effort. The Lead uses Astra
-              at high effort. GPT-6.1 Terra handles exploration, and GPT-6.2 Sol
+              Architect uses GPT-6.3 Astra at medium effort. After tracing a
+              ticket, it picks one of three settings for the Lead:
+            </p>
+            <table className="text-sm leading-relaxed sm:text-base [&_th]:align-top [&_th]:wrap-normal [&_td]:align-top">
+              <caption className="sr-only">
+                How Architect picks a model for each Lead Engineer
+              </caption>
+              <thead className="bg-slate-100 dark:bg-white/10">
+                <tr>
+                  <th scope="col">Lead</th>
+                  <th scope="col">When Architect picks it</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">GPT-6.2 Sol, high effort</th>
+                  <td>
+                    The default, for a clear cause and a fix in one module.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Astra, medium effort</th>
+                  <td>
+                    The fix crosses modules or services, but the cause is known.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Astra, high effort</th>
+                  <td>
+                    The cause is still unclear, the same bug failed review
+                    twice, or the change touches permissions, security, or a
+                    data migration.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              Inside a Lead session, GPT-6.1 Terra handles exploration, and Sol
               handles implementation and review. Archivist uses Terra for
               lookups and Astra for its weekly review.
             </p>
@@ -280,6 +318,33 @@ export default function CodingWorkflow() {
               . I discuss finances directly with Treasurer. When Sentinel finds
               a security issue that needs a code change, it sends Architect a
               minimal example with sensitive details removed.
+            </p>
+
+            <h3>Why I stopped using Astra high for every Lead</h3>
+            <p>
+              In about a day, my agents used 78% of my weekly Codex limit. I
+              compared that with the token logs from both machines, and the
+              numbers matched. Valued at API prices, Leads made up 54% of the
+              usage. Every one of them ran on Astra, which costs four times as
+              much per token as Sol.
+            </p>
+            <p>
+              For Architect and the Leads, 56% of the cost came from rereading
+              long conversations from cache. Each ticket now gets a fresh Lead,
+              so it doesn’t carry the last ticket’s history. Revisions still go
+              back to the same Lead.
+            </p>
+            <p>
+              Lowering Astra’s effort won’t save much by itself. Reasoning
+              tokens were only about 2% of what the Leads cost. I use medium
+              when the cause is already known and save high for bugs that need
+              more digging.
+            </p>
+            <p>
+              I tried the new rules on a few small, made-up tickets. Architect
+              picked the expected model each time, and the fixes passed its
+              review. I still need to see whether Sol needs more revisions on
+              real work, and how much of the weekly limit this saves.
             </p>
 
             <h3>Rules, skills, and command output</h3>
