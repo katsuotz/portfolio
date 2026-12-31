@@ -155,63 +155,59 @@ export function Infrastructure() {
   )
 }
 
-export function OpenBaoTopology() {
+export function SecretctlTopology() {
   return (
     <Diagram
-      id="openbao-topology"
-      title="Two devices, one OpenBao vault"
-      description="The Windows PC and laptop each run a coding agent in Orca, an MCP login tool with its own AppRole, and BrowserOS neo. Both reach OpenBao over private HTTPS through Tailscale Serve on the PC. OpenBao runs in Docker with Raft storage. Either browser can sign in to the demo app."
-      caption="The two machines share a vault, but the sign-in session stays in the browser that submitted the form."
-      height={406}
+      id="secretctl-topology"
+      title="Two devices, one Secretctl vault"
+      description="The coding agent on the Windows PC talks to Secretctl directly. The agent on the laptop reaches it over Tailscale through a gateway on the PC that checks which device is calling. Secretctl can sign in through BrowserOS neo or pass a secret to an approved command, both on the PC."
+      caption="Requests can come from either device, but the vault, the browser login, and the commands all stay on the PC."
+      height={388}
     >
       <g className={wire} strokeWidth="1.5">
-        <rect x="2" y="80" width="200" height="323" strokeDasharray="3 4" />
-        <rect x="218" y="80" width="200" height="174" strokeDasharray="3 4" />
-        <path d="M102 121V112 M102 85V59H318V85 M318 112V121 M210 59V40 M205 47l5-6 5 6" />
-        <path d="M102 181V157 M97 164l5-6 5 6 M318 181V157 M313 164l5-6 5 6" />
+        <rect x="218" y="2" width="200" height="98" strokeDasharray="3 4" />
+        <rect x="2" y="134" width="416" height="250" strokeDasharray="3 4" />
+        <path d="M144 302V332 M139 325l5 6 5-6 M276 302V332 M271 325l5 6 5-6" />
       </g>
-      <Node x={210} y={22} width={166} label="Demo app" />
       <g fontWeight="bold">
-        <text x="102" y="105">
-          Windows PC
-        </text>
-        <text x="318" y="105">
+        <text x="318" y="25">
           Laptop
         </text>
+        <text x="102" y="156">
+          Windows PC
+        </text>
       </g>
-      {[102, 318].map((x) => (
-        <g key={x}>
-          <Node x={x} y={139} width={176} label="BrowserOS neo" />
-          <Node
-            x={x}
-            y={209}
-            width={176}
-            label="Coding agent"
-            detail="MCP · AppRole"
-          />
-        </g>
-      ))}
       <g className={route} strokeWidth="1.8">
-        <path d="M102 237V282 M97 275l5 6 5-6 M318 237V265 M318 292V300H190 M197 295l-6 5 6 5" />
-        <path d="M102 318V334 M97 327l5 6 5-6" />
+        <path d="M318 90V162 M313 155l5 6 5-6" />
+        <path d="M144 218V246 M139 239l5 6 5-6 M276 218V246 M271 239l5 6 5-6" />
       </g>
       <text
-        x="318"
-        y="285"
+        x="366"
+        y="122"
         fontSize="0.9em"
         className="fill-blue-700 dark:fill-blue-300"
       >
-        Private HTTPS
+        Tailscale
       </text>
-      <Node x={102} y={300} width={176} label="Tailscale Serve" />
+      <Node x={318} y={62} width={176} label="Coding agent" detail="MCP" />
+      <Node x={102} y={190} width={176} label="Coding agent" detail="MCP" />
       <Node
-        x={102}
-        y={362}
+        x={318}
+        y={190}
         width={176}
-        label="OpenBao"
-        detail="Docker · Raft"
+        label="Gateway"
+        detail="Checks the device"
+      />
+      <Node
+        x={210}
+        y={274}
+        width={226}
+        label="Secretctl"
+        detail="Encrypted vault"
         primary
       />
+      <Node x={102} y={350} width={176} label="BrowserOS neo" />
+      <Node x={318} y={350} width={176} label="Approved command" />
     </Diagram>
   )
 }

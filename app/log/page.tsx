@@ -7,9 +7,9 @@ const archive = [
     year: '2026',
     entries: [
       {
-        date: '12/30',
-        url: '/log/2026/openbao',
-        title: 'How I Use OpenBao to Keep Passwords Out of AI Chats',
+        date: '12/31',
+        url: '/log/2026/secretctl',
+        title: 'How I Let Coding Agents Use My Passwords Without Showing Them',
       },
       { ...orcaArticle, date: '12/25' },
       {

@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/showcase',
     '/photography',
     '/log',
-    '/log/2026/openbao',
+    '/log/2026/secretctl',
     orcaArticle.url,
     '/log/2026/qwen4-strata',
     '/log/2026/windows-home-server',
