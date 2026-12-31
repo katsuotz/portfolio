@@ -271,8 +271,9 @@ export default function CodingWorkflow() {
 
             <h3>Which model gets the job?</h3>
             <p>
-              Architect uses GPT-6.3 Astra at medium effort. After tracing a
-              ticket, it picks one of three settings for the Lead:
+              Architect runs on GPT-6.3 Astra at medium effort. For each ticket,
+              it picks the Lead’s model and effort level, which sets how much
+              the model reasons before it acts:
             </p>
             <table className="text-sm leading-relaxed sm:text-base [&_th]:align-top [&_th]:wrap-normal [&_td]:align-top">
               <caption className="sr-only">
@@ -288,17 +289,18 @@ export default function CodingWorkflow() {
                 <tr>
                   <th scope="row">GPT-6.2 Sol, high effort</th>
                   <td>
-                    The default, for a clear cause and a fix in one module.
+                    The default. The cause is clear and the fix stays in one
+                    module.
                   </td>
                 </tr>
                 <tr>
-                  <th scope="row">Astra, medium effort</th>
+                  <th scope="row">GPT-6.3 Astra, medium effort</th>
                   <td>
-                    The fix crosses modules or services, but the cause is known.
+                    The cause is clear, but the fix crosses modules or services.
                   </td>
                 </tr>
                 <tr>
-                  <th scope="row">Astra, high effort</th>
+                  <th scope="row">GPT-6.3 Astra, high effort</th>
                   <td>
                     The cause is still unclear, the same bug failed review
                     twice, or the change touches permissions, security, or a
@@ -307,6 +309,12 @@ export default function CodingWorkflow() {
                 </tr>
               </tbody>
             </table>
+            <p>
+              Architect takes a quick look at the code before choosing. If it
+              can’t open the code, it judges by how complex the ticket sounds.
+              The Lead starts right after that, and I get a one-line reason for
+              each choice.
+            </p>
             <p>
               Inside a Lead session, GPT-6.1 Terra handles exploration, and Sol
               handles implementation and review. Archivist uses Terra for
@@ -322,11 +330,10 @@ export default function CodingWorkflow() {
 
             <h3>Why I stopped using Astra high for every Lead</h3>
             <p>
-              In about a day, my agents used 78% of my weekly Codex limit. I
-              compared that with the token logs from both machines, and the
-              numbers matched. Valued at API prices, Leads made up 54% of the
-              usage. Every one of them ran on Astra, which costs four times as
-              much per token as Sol.
+              In about a day, my agents used 78% of my weekly Codex limit. The
+              token logs from both machines accounted for it. Leads made up 54%
+              of the usage at API prices. Every one of them ran on Astra, which
+              costs four times as much per token as Sol.
             </p>
             <p>
               For Architect and the Leads, 56% of the cost came from rereading
@@ -341,10 +348,28 @@ export default function CodingWorkflow() {
               more digging.
             </p>
             <p>
-              I tried the new rules on a few small, made-up tickets. Architect
-              picked the expected model each time, and the fixes passed its
-              review. I still need to see whether Sol needs more revisions on
-              real work, and how much of the weekly limit this saves.
+              I still need to see whether Sol needs more revisions on real
+              tickets, and how much of the weekly limit this saves.
+            </p>
+
+            <h3>What my first test missed</h3>
+            <p>
+              My first version of these rules passed a test on small, made-up
+              tickets. Then three real tickets came in, and Architect chose
+              Astra high for all of them. Two were recurring or unexplained
+              bugs, so that made sense. The third was about date labels on a
+              chart.
+            </p>
+            <p>
+              I had saved Astra high for unclear causes, but I never told
+              Architect to open the code first. It had only read the tickets.
+            </p>
+            <p>
+              I added the code check and tried three more made-up tickets. A
+              leftover date label went to Sol. A discount missing from both the
+              API response and the checkout page went to Astra medium. An
+              occasional duplicate email went to Astra high. The updated rules
+              haven’t been through a batch of real tickets yet.
             </p>
 
             <h3>Rules, skills, and command output</h3>
