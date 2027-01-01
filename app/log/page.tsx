@@ -7,6 +7,11 @@ const archive = [
     year: '2027',
     entries: [
       {
+        date: '01/02',
+        url: '/log/2027/second-brain',
+        title: 'My Second Brain on two machines',
+      },
+      {
         date: '01/01',
         url: '/log/2027/jev',
         title: 'Jev and the limits of delegated decisions',

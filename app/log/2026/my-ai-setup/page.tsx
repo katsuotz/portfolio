@@ -11,7 +11,7 @@ export default function MyAISetup() {
           <EntryHeader
             title={orcaArticle.title}
             published="2026-12-25"
-            updated="2027-01-01"
+            updated="2027-01-02"
             author="Irfan Fakhri"
           />
           <p>
@@ -68,9 +68,10 @@ export default function MyAISetup() {
               when I save several rows together.
             </p>
             <p>
-              I send those steps to Architect, the agent that coordinates my
-              coding work. It checks the code and starts a second agent, the
-              Lead Engineer, to work on this bug.
+              I send those steps to Architect. It picks a model for a new Lead
+              Engineer based on what we know about the bug. If two fixes pass
+              the same tests but make different trade-offs, the Lead can{' '}
+              <Link href="/log/2027/jev">ask Jev for a second opinion</Link>.
             </p>
             <p>
               If I know the field name, a text search is a good start. If all I
@@ -90,8 +91,18 @@ export default function MyAISetup() {
               without putting the password in the chat.
             </p>
             <p>
-              I decide whether to expand the scope, what to commit, and when to
-              push. Approving a commit doesn’t authorize a push.
+              “Commit the bulk fix” leaves it on my machine. “Commit and push
+              the bulk fix” covers both steps, even if a different session wrote
+              the patch. Neither request includes an unrelated edit in the same
+              file.
+            </p>
+            <p>
+              A Lead can finish in a separate Git worktree while my main
+              checkout still shows the bug. After a push, Architect checks
+              whether the target branch on the remote contains the fix. It
+              reports the state of my checkout separately. Before removing a
+              worktree, I also want to know who’s using it and what would be
+              lost.
             </p>
           </section>
           <section>
@@ -103,12 +114,11 @@ export default function MyAISetup() {
               to a different project.
             </p>
             <p>
-              OMP keeps project memory on each machine. I keep accepted
-              decisions in a separate set of Markdown notes on the PC.{' '}
-              <Link href="/log/2027/agent-memory">
-                How I maintain my Second Brain
-              </Link>{' '}
-              covers the audit, the laptop mirror, and what I back up.
+              I audit{' '}
+              <Link href="/log/2027/agent-memory">OMP’s project memory</Link> on
+              each machine. The decisions I’ve confirmed go into{' '}
+              <Link href="/log/2027/second-brain">my Second Brain</Link>, a
+              Markdown notebook I can check from either device.
             </p>
             <p>
               When I ask why we kept zero, I want a citation I can open.{' '}

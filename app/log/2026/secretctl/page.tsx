@@ -9,6 +9,7 @@ const description =
   'My coding agents can save a password, check it, and sign in to a test app with it through Secretctl. Here’s what they get back, how my laptop shares the vault, and where the protection stops.'
 const url = '/log/2026/secretctl'
 const published = '2026-12-31'
+const updated = '2027-01-01'
 const image = '/about-finisher.webp'
 const keywords = [
   'Secretctl',
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
     description,
     url,
     publishedTime: published,
+    modifiedTime: updated,
     images: [image],
   },
   twitter: {
@@ -47,6 +49,7 @@ export default function SecretctlLog() {
         description={description}
         url={url}
         datePublished={published}
+        dateModified={updated}
         image={image}
         articleSection="Software engineering"
         keywords={keywords}
@@ -56,6 +59,7 @@ export default function SecretctlLog() {
           <EntryHeader
             title={headline}
             published={published}
+            updated={updated}
             author="Irfan Fakhri"
           />
 
@@ -86,8 +90,9 @@ export default function SecretctlLog() {
             <p>
               The vault is an encrypted file on my Windows PC. Secretctl 0.8.8
               comes with 11 MCP tools. I run a local build with three more: one
-              saves a secret, one creates a test account with a generated
-              password, and one signs in through my browser.
+              saves a secret, one generates a password and saves it in a new
+              vault entry, and one signs in through my browser. Creating the
+              entry doesn’t register a user in the app.
             </p>
             <table className="text-sm leading-relaxed sm:text-base [&_th]:align-top [&_td]:align-top">
               <caption className="sr-only">
@@ -145,11 +150,16 @@ export default function SecretctlLog() {
               list. The master password stays on the PC.
             </p>
             <p>
-              At first, the gateway let the laptop read names and masked values
-              but not save anything. I opened the remaining tools today, after
-              testing them on the PC. Commands and browser logins requested from
-              the laptop still run on the PC, so this doesn’t sign in the
-              laptop’s own browser.
+              A login I request from my laptop opens the browser on my PC. I
+              could see <code>signed_in</code> and still be looking at a login
+              form on the laptop. Commands run on the PC too.
+            </p>
+            <p>
+              When an agent says it can’t sign in, I first check which tools its
+              current session can use. My <code>workflow_status</code> tool
+              looks for both the Secretctl sign-in action and BrowserOS neo.
+              Even if both are available, the agent still has to open the
+              protected page on the PC and check the account.
             </p>
           </section>
 
@@ -170,8 +180,7 @@ export default function SecretctlLog() {
                 the test account’s email, was returned.
               </li>
               <li>
-                A second attempt to create the same test account was rejected as
-                a duplicate.
+                Secretctl rejected a second vault entry with the same key.
               </li>
             </ul>
             <p>
@@ -195,8 +204,8 @@ export default function SecretctlLog() {
             </p>
             <p>
               Saving has a similar gap. If an agent makes up a password and then
-              stores it, the agent has already seen it. For test accounts, I use
-              the tool that generates the password inside Secretctl.
+              stores it, the agent has already seen it. For test credentials, I
+              have Secretctl generate the password.
             </p>
             <p>
               A signed-in browser also has every permission the account has.

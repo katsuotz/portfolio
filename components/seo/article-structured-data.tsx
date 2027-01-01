@@ -3,6 +3,7 @@ type ArticleStructuredDataProps = {
   description: string
   url: string
   datePublished: string
+  dateModified?: string
   image: string
   articleSection: string
   keywords: string[]
@@ -15,6 +16,7 @@ export default function ArticleStructuredData({
   description,
   url: articlePath,
   datePublished,
+  dateModified,
   image,
   articleSection,
   keywords,
@@ -34,6 +36,7 @@ export default function ArticleStructuredData({
     },
     image: `${siteUrl}${image}`,
     datePublished,
+    dateModified,
     author: {
       '@id': `${siteUrl}/#person`,
     },

@@ -8,6 +8,8 @@ const entry = {
   description:
     'A local search service on my Windows PC finds citations in project notes. I tested what it should return when the notes have no answer.',
   url: '/log/2027/local-rag',
+  published: '2027-01-01',
+  updated: '2027-01-02',
 }
 export const metadata = setupMetadata(entry)
 
@@ -23,7 +25,7 @@ export default function RetrievalFlowLog() {
       <p>
         That’s the job of my local retrieval-augmented generation (RAG) service.
         It can point the agent to a line like <code>inventory.md:12</code> in{' '}
-        <Link href="/log/2027/agent-memory">my Second Brain</Link>. I can open
+        <Link href="/log/2027/second-brain">my Second Brain</Link>. I can open
         it myself and check the reasoning.
       </p>
       <JumpLinks>
@@ -72,12 +74,10 @@ export default function RetrievalFlowLog() {
           against the full query.
         </p>
         <p>
-          A citation tells me where to look, not what to believe. I open the
-          permitted original at the cited lines and follow its source if needed.
-          For the zero example, I’d check the current save paths and the
-          regression test before claiming the fix still holds. If the index is
-          partial or unavailable, I check a known source directly or say I
-          couldn’t verify the answer.
+          I mark old decisions in the Markdown. The search service can filter
+          them before ranking, and the client checks the source again in case
+          I’ve edited it since indexing. I can still ask for the history of a
+          rule. A disputed or expired note stays out of both searches.
         </p>
       </section>
       <section>
@@ -91,16 +91,23 @@ export default function RetrievalFlowLog() {
           search scopes stay on the PC.
         </p>
         <p>
-          I tested both automatic lookup and an explicit search. Each returned
-          three references that I could open in the laptop mirror. If the mirror
-          is behind, the line numbers can move. I check the text before quoting
-          it.
+          My first test returned three references I could open on the laptop. In
+          a separate test, I inserted a paragraph above a match. The line number
+          still worked. It just pointed to a different decision.
+        </p>
+        <p>
+          My updated bridge sends a hash of the note the PC searched. The laptop
+          checks its copy before showing a line number. If the copies differ, it
+          drops the citation. With the older bridge still running, I get a
+          filename to check by hand.
         </p>
         <p>
           The automatic lookup looks for history cues like <em>previous</em> or{' '}
           <em>keputusan</em>. It skips prompts over 360 characters, prompts with
-          images, and certain sensitive or no-search requests. I can ask a
-          narrower question with <code>local_search</code>.
+          images, and certain sensitive or no-search requests. If I run{' '}
+          <code>local_search</code> with the same query in the same collection
+          during that turn, the extension reuses the lookup. The next question
+          starts fresh.
         </p>
         <p>
           The search extension sends cloud models file names and line numbers,
@@ -113,9 +120,9 @@ export default function RetrievalFlowLog() {
         <h2 id="results">When the right result is nothing</h2>
         <p>
           An older version could give me five citations even when none of my
-          notes answered the question. I tested a version that could return no
-          matches. It left outdated decisions and old reports out unless I
-          specifically asked about the past.
+          notes answered the question. I tested a version that could reject weak
+          matches. I run it alongside the regular search so I can compare the
+          two without feeding experimental results to the agent.
         </p>
         <p>
           I tried 100 questions in English, Indonesian, and a mix of both.

@@ -8,6 +8,7 @@ const entry = {
   description:
     'Three requests in my usage log led me to trace which coding decisions Jev could actually change. I tested the revised rules across 2,304 synthetic comparisons.',
   url: '/log/2027/jev',
+  published: '2027-01-01',
 }
 export const metadata = setupMetadata(entry)
 
@@ -193,14 +194,18 @@ export default function JevLog() {
           Jev would pick the better patch.
         </p>
         <p>
-          I now check <code>/jev stats</code> for how often an accepted
-          recommendation changed the local choice. For the quantity bug, I’d
-          still rather see a link to the decision about zero than a perfect
-          score for the patch.
+          <code>/jev stats</code> tells me when advice changed the local choice.
+          I added <code>/turbo outcomes</code> to my copy of OMP Turbo to see
+          what happened next. It groups turns by the model that answered and
+          whether the agent used Jev. I can compare time, tokens, checks and
+          corrections without saving the prompts in that report.
         </p>
         <p>
-          I started by asking why Jev wasn’t being called more often. I ended up
-          finding several places where it shouldn’t have been called at all.
+          One test caught an easy way to fool myself. An agent could write
+          “Accepted” in an example review. I now count my verdict separately
+          from what the agent reports. If I don’t give a verdict, the outcome
+          stays unknown. Harder tasks may also draw more requests for advice, so
+          a slower group alone wouldn’t tell me that Jev caused the delay.
         </p>
       </section>
     </SetupEntry>

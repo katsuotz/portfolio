@@ -6,7 +6,7 @@ const { title: headline, url } = orcaArticle
 const description =
   'Follow one bug through my Windows home server, coding agents, browser checks, and Second Brain, with links to each part of the setup.'
 const datePublished = '2026-12-25'
-const dateModified = '2027-01-01'
+const dateModified = '2027-01-02'
 const image = '/about-finisher.webp'
 const keywords = [
   'Orca',
@@ -58,6 +58,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         description={description}
         url={`https://katsuotz.com${url}`}
         datePublished={datePublished}
+        dateModified={dateModified}
         image={image}
         articleSection="Software engineering"
         keywords={keywords}

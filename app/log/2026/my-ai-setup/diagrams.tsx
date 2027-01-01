@@ -243,7 +243,7 @@ export function KnowledgeFlow() {
         y={126}
         width={196}
         label="Auto-Learn"
-        detail="Recall first on PC"
+        detail="Check recall first"
       />
       <Node
         x={104}
@@ -353,8 +353,8 @@ export function RetrievalFlow() {
     <Diagram
       id="retrieval-flow"
       title="How my laptop finds a decision stored on my PC"
-      description="The laptop sends a question over Tailscale to a bridge on the PC. The bridge limits searches to Knowledge. The PC returns file names and line numbers. I open the cited lines in the laptop’s copy of the notes."
-      caption="The laptop sends a question and gets a citation back. The notes arrive separately when I sync them. The search index stays on the PC."
+      description="The laptop sends a question to the PC over Tailscale. The bridge searches Knowledge. The laptop checks the returned note hash against its local copy before showing a line number."
+      caption="The notes and search results travel separately. A line number is only useful if both machines have the same version of the note."
       height={380}
     >
       <g className={wire} strokeWidth="1.5">
@@ -374,7 +374,7 @@ export function RetrievalFlow() {
         y={55}
         width={196}
         label="Local notes"
-        detail="Open the citation"
+        detail="Check the hash"
       />
       <text x="53" y="125">
         Query

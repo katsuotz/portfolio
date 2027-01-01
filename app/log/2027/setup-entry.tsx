@@ -4,12 +4,23 @@ import { EntryFooter, EntryHeader } from '@/app/log/entry'
 import ArticleStructuredData from '@/components/seo/article-structured-data'
 import { orcaArticle } from '../2026/orca'
 
-type Entry = { title: string; description: string; url: string }
-const published = '2027-01-01'
+type Entry = {
+  title: string
+  description: string
+  url: string
+  published: string
+  updated?: string
+}
 const image = '/about-finisher.webp'
 const keywords = ['Oh My Pi', 'coding agents', 'Orca']
 
-export function setupMetadata({ title, description, url }: Entry): Metadata {
+export function setupMetadata({
+  title,
+  description,
+  url,
+  published,
+  updated,
+}: Entry): Metadata {
   return {
     title: `${title} | Katsuotz`,
     description,
@@ -21,6 +32,7 @@ export function setupMetadata({ title, description, url }: Entry): Metadata {
       description,
       url,
       publishedTime: published,
+      modifiedTime: updated,
       images: [image],
     },
     twitter: {
@@ -36,6 +48,8 @@ export function SetupEntry({
   title,
   description,
   url,
+  published,
+  updated,
   children,
 }: Entry & { children: ReactNode }) {
   return (
@@ -45,6 +59,7 @@ export function SetupEntry({
         description={description}
         url={url}
         datePublished={published}
+        dateModified={updated}
         image={image}
         articleSection="Software engineering"
         keywords={keywords}
@@ -54,6 +69,7 @@ export function SetupEntry({
           <EntryHeader
             title={title}
             published={published}
+            updated={updated}
             author="Irfan Fakhri"
           />
           {children}
