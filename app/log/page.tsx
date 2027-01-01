@@ -8,6 +8,21 @@ const archive = [
     entries: [
       {
         date: '01/01',
+        url: '/log/2027/agent-review',
+        title: 'How I Pick a Coding Agent and Check Its Work',
+      },
+      {
+        date: '01/01',
+        url: '/log/2027/agent-memory',
+        title: 'Why I Keep Agent Memory Separate from My Second Brain',
+      },
+      {
+        date: '01/01',
+        url: '/log/2027/local-rag',
+        title: 'How My Coding Agents Find the Reason Behind a Decision',
+      },
+      {
+        date: '01/01',
         url: '/log/2027/fast-context',
         title: 'How I Made Code Search Faster in Oh My Pi Without a GPU',
       },

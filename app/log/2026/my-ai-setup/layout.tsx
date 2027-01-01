@@ -4,9 +4,9 @@ import { orcaArticle } from '../orca'
 
 const { title: headline, url } = orcaArticle
 const description =
-  'I use coding agents, local models, and a Second Brain on my Windows home server. Here’s how I work across devices with Orca and Tailscale.'
+  'Follow one bug through my Windows home server, coding agents, browser checks, and Second Brain, with links to each part of the setup.'
 const datePublished = '2026-12-25'
-const dateModified = '2026-12-31'
+const dateModified = '2027-01-01'
 const image = '/about-finisher.webp'
 const keywords = [
   'Orca',
@@ -18,12 +18,10 @@ const keywords = [
   'Qwen4',
   'Strata',
   'Discord',
-  'agent skills',
-  'Mnemopi',
-  'Auto-Learn',
+  'Fast Context',
+  'Secretctl',
   'Second Brain',
   'local RAG',
-  'hybrid search',
   'Windows home server',
   'BrowserOS neo',
   'browser automation',

@@ -217,7 +217,7 @@ export function AgentHierarchy() {
     <Diagram
       id="agent-hierarchy"
       title="Who delegates and who reviews"
-      description="I work directly with Architect, Treasurer, and Archivist. Architect can ask Archivist for a read-only lookup. Sentinel works with Architect on security issues that need code changes. Architect assigns a Lead Engineer, who can use an explorer, executor, and reviewer. Architect reviews the fix and asks me for approval."
+      description="Architect assigns a Lead Engineer, who can use an explorer, executor, and reviewer. The Lead fixes and tests the change. Architect independently verifies it. I approve commits and pushes. Archivist can supply evidence, Sentinel reports security issues, and Treasurer works separately."
       caption="Blue arrows trace a coding request and its return for review. The dotted line is a read-only lookup, not an approval step."
       height={377}
     >
@@ -354,8 +354,8 @@ export function RetrievalFlow() {
     <Diagram
       id="retrieval-flow"
       title="How my coding agents look up past decisions"
-      description="An Orca bot chat can request a lookup automatically or manually. A Git worktree uses manual lookup. A lookup extension asks the local search service over a Windows named pipe. The service uses the current bot or worktree index, combines keyword and semantic search, reranks the matches, and returns file and line references."
-      caption="The search service stays on the PC. Each lookup searches one index: the current bot’s allowed sources or the current worktree."
+      description="Orca bot chats and standalone OMP can trigger a local history search. A bot searches its permitted sources. Standalone OMP looks up past decisions in Knowledge. Manual searches on the PC can also target a worktree."
+      caption="The PC selects one index per lookup. A history question inside a checkout can still point to a decision in Knowledge."
       height={370}
     >
       <g className={route} strokeWidth="1.8">
@@ -376,8 +376,8 @@ export function RetrievalFlow() {
         x={316}
         y={32}
         width={196}
-        label="Git worktree"
-        detail="Manual only"
+        label="Standalone OMP"
+        detail="Auto or manual"
       />
       <Node
         x={210}
@@ -399,15 +399,15 @@ export function RetrievalFlow() {
         x={104}
         y={338}
         width={196}
-        label="Bot index"
-        detail="Allowed sources"
+        label="Bot or Knowledge"
+        detail="Scoped notes"
       />
       <Node
         x={316}
         y={338}
         width={196}
         label="Worktree index"
-        detail="Docs + symbols"
+        detail="Manual on PC"
       />
     </Diagram>
   )
