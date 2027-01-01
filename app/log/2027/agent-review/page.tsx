@@ -165,8 +165,14 @@ export default function AgentHierarchyLog() {
           <Link href="/log/2027/agent-memory">my Second Brain</Link>.
         </p>
         <p>
-          Passing review doesn’t authorize a commit or a push. I can approve
-          both together, but approving a commit alone leaves it on the PC.
+          Architect and the Lead work out routine technical questions together.
+          If a simulation can’t show what a model will return, the Lead runs a
+          small test on a private copy with synthetic data and existing credits.
+          The live workflow stays untouched.
+        </p>
+        <p>
+          I decide whether to expand the scope or push the fix. Passing review
+          alone doesn’t authorize a push.
         </p>
         <h3>When a worker goes quiet</h3>
         <p>

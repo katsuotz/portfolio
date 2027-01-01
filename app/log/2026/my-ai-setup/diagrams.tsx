@@ -217,7 +217,7 @@ export function AgentHierarchy() {
     <Diagram
       id="agent-hierarchy"
       title="Who delegates and who reviews"
-      description="Architect assigns a Lead Engineer, who can use an explorer, executor, and reviewer. The Lead fixes and tests the change. Architect independently verifies it. I approve commits and pushes. Archivist can supply evidence, Sentinel reports security issues, and Treasurer works separately."
+      description="Architect assigns a Lead Engineer, who can use an explorer, executor, and reviewer. The Lead fixes and tests within scope. Architect independently verifies the result. I approve scope changes and pushes. Archivist can supply evidence, Sentinel reports security issues, and Treasurer works separately."
       caption="Follow the arrows from me to Architect to the Lead. The dashed arrow brings the fix back for review. The dotted line lets Architect ask Archivist about past decisions."
       height={377}
     >

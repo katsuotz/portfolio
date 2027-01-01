@@ -108,7 +108,7 @@
 - Keep changes narrowly scoped to the request and avoid opportunistic refactors.
 - Review `git status` and `git diff` before handing off work.
 - Use semantic commit messages in the form `type: concise description`.
-- Only commit or push when the user explicitly asks.
+- Commit finished, verified work without asking.
 - Never push `master` without explicit user authorization because it triggers production deployment.
 
 <!-- BEGIN:nextjs-agent-rules -->
