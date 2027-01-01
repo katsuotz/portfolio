@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/showcase',
     '/photography',
     '/log',
-    '/log/2027/agent-review',
     '/log/2027/agent-memory',
     '/log/2027/local-rag',
     '/log/2027/fast-context',

@@ -8,11 +8,6 @@ const archive = [
     entries: [
       {
         date: '01/01',
-        url: '/log/2027/agent-review',
-        title: 'Switching between Sol and Astra for coding tickets',
-      },
-      {
-        date: '01/01',
         url: '/log/2027/agent-memory',
         title: 'Six days with OMP: 256 lessons and a lot of duplicates',
       },

@@ -212,60 +212,6 @@ export function SecretctlTopology() {
   )
 }
 
-export function AgentHierarchy() {
-  return (
-    <Diagram
-      id="agent-hierarchy"
-      title="Who delegates and who reviews"
-      description="Architect assigns a Lead Engineer, who can use an explorer, executor, and reviewer. The Lead fixes and tests within scope. Architect independently verifies the result. I approve scope changes and pushes. Archivist can supply evidence, Sentinel reports security issues, and Treasurer works separately."
-      caption="Follow the arrows from me to Architect to the Lead. The dashed arrow brings the fix back for review. The dotted line lets Architect ask Archivist about past decisions."
-      height={377}
-    >
-      <g className={wire} strokeWidth="1.5">
-        <path d="M146 14H230V112H252 M230 36H252 M208 146H230V216H252" />
-        <path d="M208 129H252" strokeDasharray="2 3" />
-        <path d="M125 274V298H68V318 M125 298H352V318 M210 298V318" />
-        <circle
-          cx="230"
-          cy="36"
-          r="2.5"
-          className="fill-slate-500 dark:fill-slate-400"
-        />
-      </g>
-      <g className={route} strokeWidth="1.8">
-        <path d="M125 29V98 M125 154V218 M120 91l5 6 5-6 M120 211l5 6 5-6" />
-        <path d="M42 246H13V126H42" strokeDasharray="5 4" />
-        <path d="m35 121 6 5-6 5" />
-      </g>
-      <text x="125" y="20" fontWeight="bold">
-        Me
-      </text>
-      <Node
-        x={125}
-        y={126}
-        width={166}
-        label="Architect"
-        detail="Astra · Medium"
-        primary
-      />
-      <Node
-        x={125}
-        y={246}
-        width={166}
-        label="Lead Engineer"
-        detail="Sol or Astra"
-        primary
-      />
-      <Node x={334} y={36} width={164} label="Treasurer" detail="Qwen4" />
-      <Node x={334} y={126} width={164} label="Archivist" detail="Terra" />
-      <Node x={334} y={216} width={164} label="Sentinel" detail="Qwen4" />
-      <Node x={68} y={346} width={128} label="Explorer" detail="Terra" />
-      <Node x={210} y={346} width={128} label="Executor" detail="Sol" />
-      <Node x={352} y={346} width={128} label="Reviewer" detail="Sol" />
-    </Diagram>
-  )
-}
-
 export function KnowledgeFlow() {
   return (
     <Diagram

@@ -91,11 +91,9 @@ export default function KnowledgeFlowLog() {
         <KnowledgeFlow />
         <h3>What goes into a project note</h3>
         <p>
-          The{' '}
-          <Link href="/log/2027/agent-review">agent that fixed the bug</Link>{' '}
-          supplies the evidence. Architect adds the reason for the rule, the
-          code that preserves zero, and the test that covers bulk edits. I don’t
-          need a transcript of every attempt.
+          The agent that fixed the bug supplies the evidence. Architect adds the
+          reason for the rule, the code that preserves zero, and the test that
+          covers bulk edits. I don’t need a transcript of every attempt.
         </p>
         <p>
           I start at <code>Knowledge/Index.md</code>. Each decision links back

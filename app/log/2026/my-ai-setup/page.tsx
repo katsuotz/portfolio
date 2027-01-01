@@ -90,13 +90,8 @@ export default function MyAISetup() {
               without putting the password in the chat.
             </p>
             <p>
-              I still decide whether to expand the scope or push the fix. I
-              wrote up{' '}
-              <Link href="/log/2027/agent-review">
-                how I choose a model for the ticket and what the second check
-                catches
-              </Link>
-              , including a case where a passing test would miss the bug.
+              I decide whether to expand the scope, what to commit, and when to
+              push. Approving a commit doesn’t authorize a push.
             </p>
           </section>
           <section>
