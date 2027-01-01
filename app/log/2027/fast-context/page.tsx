@@ -217,8 +217,12 @@ export default function FastContextLog() {
               <strong>“What delays an update until I stop typing?”</strong> The
               word “typing” might never appear in the function. I use{' '}
               <code>semantic_grep</code> to look for code with a similar
-              meaning. ColGrep runs the LateOn-Code model on my CPU and searches
-              an index for this checkout.
+              meaning. ColGrep runs{' '}
+              <a href="https://huggingface.co/lightonai/LateOn-Code">
+                lightonai/LateOn-Code
+              </a>{' '}
+              on my CPU to turn the question into a vector representation it can
+              compare against the code indexed for this checkout.
             </p>
             <p>
               <strong>“Which screens call that hook?”</strong> Now I need to
@@ -232,12 +236,20 @@ export default function FastContextLog() {
               also keep the best text match per file. Otherwise a dozen lines
               from one busy file can crowd out the other places worth reading.
             </p>
+            <h2>How a better first match can save a round trip</h2>
             <p>
-              The index has a different job from <code>AGENTS.md</code>. I ran{' '}
-              <code>omp render-system</code> from two repositories and saw both
-              my global instructions and each project’s own rules. One project
-              points to a separate guide for each feature. Seeing that pointer
-              in the prompt doesn’t tell me whether the agent opened the guide.
+              Say I want to change how long the app waits after I stop typing.
+              If the first result is a screen that calls the hook, I might find
+              a delay there. If the screen uses the default, I still have to
+              follow the import to see what that default is. Put the hook and
+              its caller side by side and the agent can read both in one round.
+            </p>
+            <p>
+              That’s why I tested Fast Context against semantic search alone.
+              Across 12 questions, semantic search put the file I expected in
+              the top five four times. Fast Context did it seven times. That
+              gave the agent three more chances to start with the right file
+              instead of trying another search.
             </p>
           </section>
           <section>
@@ -312,9 +324,17 @@ export default function FastContextLog() {
               </tbody>
             </table>
             <p>
-              The median search took 57% less time. I wouldn’t claim the agent
-              writes code 57% faster. These timings stop when the tool returns
-              file locations, before the agent reads a single line.
+              Fast Context returned results in 57% less time at the median. The
+              same seven targets made the top five, but one moved from third to
+              first. It was the question about restoring a browser tab’s title
+              when leaving a page. An agent reading results in order could skip
+              two files on that question.
+            </p>
+            <p>
+              I measured the search time and the ranking separately. The clock
+              stopped when Fast Context returned the file locations. Whether the
+              agent actually skips those extra reads is what I’d need to measure
+              in a full coding session.
             </p>
             <p>
               One question exposed a flaw in my scorecard. I asked where a UTC
