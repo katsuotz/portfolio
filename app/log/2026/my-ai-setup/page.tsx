@@ -20,15 +20,15 @@ export default function MyAISetup() {
             home.
           </p>
           <p>
-            The part I care about is what happens when I come back. Can I see
-            what the agent changed? Did anyone try the fix in a browser? And if
-            I ask about it next week, can I find the reason we chose that fix?
+            When I come back, I want to see what changed, whether the fix worked
+            in a browser, and why we chose it. Here’s how I follow one bug from
+            the first report to a note I can find again next week.
           </p>
           <JumpLinks>
-            <a href="#setup">The setup</a>
-            <a href="#work">One bug</a>
+            <a href="#setup">Devices</a>
+            <a href="#work">Bug fix</a>
             <a href="#second-brain">Memory</a>
-            <a href="#try-it">Try it</a>
+            <a href="#try-it">Sample project</a>
           </JumpLinks>
           <section>
             <h2 id="setup">What runs where</h2>
@@ -39,14 +39,15 @@ export default function MyAISetup() {
               </Link>{' '}
               holds my working copies of the code. I use{' '}
               <a href="https://orca.dev/">Orca</a> to keep terminals, agents,
-              and diffs together. My laptop and phone connect over{' '}
+              and code changes together. My laptop and phone reach the PC over a
+              private network I set up with{' '}
               <a href="https://tailscale.com/">Tailscale</a>.
             </p>
             <Infrastructure />
             <p>
               Pi and Oh My Pi (OMP) are the programs that give a model tools to
               read files, edit code, and run checks. I use cloud models for much
-              of the coding. For local inference I run{' '}
+              of the coding. On the PC itself, I run{' '}
               <Link href="/log/2026/qwen4-strata">
                 Qwen4 on a 16 GB GPU with Strata
               </Link>
@@ -62,10 +63,14 @@ export default function MyAISetup() {
           <section>
             <h2 id="work">What happens when I report a bug</h2>
             <p>
-              Suppose I enter a quantity of zero and the app saves six. I send
-              the example straight to Architect, the agent that coordinates my
-              coding work. It checks the code and picks a Lead Engineer for that
-              ticket.
+              Suppose a form suggests six items. I enter zero and save. The
+              number stays at zero when I edit one row, but jumps back to six
+              when I save several rows together.
+            </p>
+            <p>
+              I send those steps to Architect, the agent that coordinates my
+              coding work. It checks the code and starts a second agent, the
+              Lead Engineer, to work on this bug.
             </p>
             <p>
               If I know the field name, a text search is a good start. If all I
@@ -76,9 +81,9 @@ export default function MyAISetup() {
               and returns a short list of files to read.
             </p>
             <p>
-              The Lead can fix and test the problem within scope. Architect then
-              tries the change independently, including the path through the
-              browser. If that needs a login,{' '}
+              The Lead fixes the bulk save and runs the tests. Architect then
+              tries both kinds of save in a browser and checks that zero
+              survives a reload. If the app needs a login,{' '}
               <Link href="/log/2026/secretctl">
                 Secretctl signs in through BrowserOS neo
               </Link>{' '}

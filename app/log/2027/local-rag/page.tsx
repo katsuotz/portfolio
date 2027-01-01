@@ -34,13 +34,15 @@ export default function RetrievalFlowLog() {
       <section>
         <h2 id="scope">Which notes can this chat search?</h2>
         <p>
-          On the PC, an Oh My Pi (OMP) extension talks to a CPU search service
-          through a Windows named pipe. It chooses the source before ranking any
-          results. A question about a past decision in a standalone OMP session
-          can now search my curated Knowledge automatically, even from a Git
-          checkout or a folder without Git.
+          I keep the decisions I’ve confirmed in a folder called{' '}
+          <code>Knowledge</code>. When I ask Oh My Pi (OMP) about a past
+          decision outside a bot chat, it can search those notes automatically.
+          That works even if I’m currently in a folder full of source code.
         </p>
-        <RetrievalFlow />
+        <p>
+          In a bot chat, the bot’s role determines which files it can search.
+          The search service picks one collection before it looks for matches.
+        </p>
         <ul className="list-disc space-y-2 pl-6">
           <li>
             <strong>Archivist</strong> searches the curated{' '}
@@ -80,6 +82,7 @@ export default function RetrievalFlowLog() {
       </section>
       <section>
         <h2 id="laptop">What changes when I ask from my laptop</h2>
+        <RetrievalFlow />
         <p>
           The laptop has a copy of the Markdown, but it doesn’t run a second
           search engine. A client sends the query over Tailscale to a bridge on
@@ -100,33 +103,48 @@ export default function RetrievalFlowLog() {
           narrower question with <code>local_search</code>.
         </p>
         <p>
-          The hook gives hosted models references rather than injecting the
-          matched passages. If the agent then reads a file, its contents can
-          still enter the conversation. I keep secrets out of my notes.
+          The search extension sends cloud models file names and line numbers,
+          not the matching paragraphs. If the agent opens a file, the text it
+          reads can still enter the conversation. I keep secrets out of my
+          notes.
         </p>
       </section>
       <section>
         <h2 id="results">When the right result is nothing</h2>
         <p>
-          An older version could return five citations even when none of my
-          notes answered the question. I tested a version that could abstain. It
-          kept superseded decisions and dated reports out of ordinary lookups
-          unless I asked for history.
+          An older version could give me five citations even when none of my
+          notes answered the question. I tested a version that could return no
+          matches. It left outdated decisions and old reports out unless I
+          specifically asked about the past.
         </p>
         <p>
-          In a separate test, I ran 100 queries in English, Indonesian, or a mix
-          of both. Average context fell from 836 to 404 tokens, but p95
-          retrieval time rose from 112 to 213 ms. The new search found the
-          expected evidence in the first three results for 88 of 89 answerable
-          questions and in the first five for all 89.
+          I tried 100 questions in English, Indonesian, and a mix of both.
+          Here’s how the new search handled each group.
+        </p>
+        <ul className="list-disc space-y-2 pl-6">
+          <li>
+            <strong>89 with an answer:</strong> the right source appeared in the
+            first three results for 88 questions and in the first five for all
+            89.
+          </li>
+          <li>
+            <strong>10 unrelated questions:</strong> all ten came back without a
+            match.
+          </li>
+          <li>
+            <strong>One request outside the allowed collection:</strong> the
+            service refused it.
+          </li>
+        </ul>
+        <p>
+          The tradeoff was speed. The average amount of text returned fell from
+          836 to 404 tokens. But the time needed to finish 95% of searches rose
+          from 112 to 213 milliseconds.
         </p>
         <p>
-          It returned nothing for all 10 unrelated questions, refused the
-          out-of-scope request, and surfaced no stale guidance in the
-          current-answer checks. I used some holdout cases to tune the search,
-          so this is a regression test, not an independent evaluation. It
-          measures whether I found the evidence, not whether the model gave a
-          good answer.
+          I used some of these questions to tune the search. Repeating them
+          helps me spot regressions, but it doesn’t tell me how well the system
+          handles new questions or whether the model answers correctly.
         </p>
         <p>
           To try the idea without my private notes, the{' '}

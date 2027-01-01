@@ -30,14 +30,18 @@ export default function AgentHierarchyLog() {
         <a href="#approval">Approval</a>
       </JumpLinks>
       <section>
-        <h2 id="model">What I check before starting a Lead</h2>
+        <h2 id="model">How I choose a model for each ticket</h2>
         <p>
-          I used to pass tickets through another bot on the way to Architect.
-          Now I send them directly. Architect checks the likely source of the
-          bug and how far the fix reaches. Unless I’ve picked a model myself, a
-          small local tool called <code>jev_lead</code> takes those categories,
-          without the ticket text, and returns a model and effort level for a
-          fresh Lead Engineer session.
+          I send each ticket directly to Architect. It checks two things: can we
+          explain the bug, and how many parts of the app need to change? Then it
+          starts a fresh coding agent for that ticket. I call that agent the
+          Lead Engineer.
+        </p>
+        <p>
+          Unless I pick the model myself, a local tool called{' '}
+          <code>jev_lead</code> uses those two answers to recommend a model and
+          how much time it should spend reasoning. It never needs the ticket
+          text.
         </p>
         <table className="text-sm leading-relaxed sm:text-base [&_th]:align-top [&_th]:wrap-normal [&_td]:align-top">
           <caption className="sr-only">
@@ -45,7 +49,7 @@ export default function AgentHierarchyLog() {
           </caption>
           <thead className="bg-slate-100 dark:bg-white/10">
             <tr>
-              <th scope="col">Lead</th>
+              <th scope="col">Model and effort</th>
               <th scope="col">When Architect picks it</th>
             </tr>
           </thead>
@@ -79,10 +83,10 @@ export default function AgentHierarchyLog() {
         </p>
         <h3>Why I care about the cost of an old conversation</h3>
         <p>
-          In about a day, my agents used 78% of my weekly Codex limit. The token
-          logs from both machines accounted for it. Leads made up 54% of the
-          usage at API prices. Every one of them ran on Astra, which at the
-          rates I used cost four times as much per token as Sol.
+          In about a day, my agents used 78% of my weekly Codex limit. To see
+          where it went, I priced the tokens from both machines at the API rates
+          at the time. Lead sessions accounted for 54% of that estimated cost.
+          They all used Astra, then four times the price of Sol per token.
         </p>
         <p>
           For Architect and the Leads, 56% of the cost came from rereading long
@@ -91,9 +95,9 @@ export default function AgentHierarchyLog() {
           the same Lead.
         </p>
         <p>
-          Lowering Astra’s effort won’t save much by itself. Reasoning tokens
-          were only about 2% of what the Leads cost. I use medium when the cause
-          is already known and save high for bugs that need more digging.
+          Reasoning tokens accounted for only about 2% of the Leads’ estimated
+          cost. That’s why I changed which model gets the ticket instead of just
+          turning down Astra’s reasoning effort.
         </p>
         <p>
           After adding the code check, I tried three synthetic tickets. The
@@ -105,9 +109,7 @@ export default function AgentHierarchyLog() {
         </p>
       </section>
       <section>
-        <h2 id="review">
-          One person owns the edit. Someone else tries the fix.
-        </h2>
+        <h2 id="review">The Lead fixes the bug. Architect tests it again.</h2>
         <p>
           The Lead decides how to make and test a change within scope. If two
           tasks touch the same code, Architect settles who edits it. The other
@@ -115,44 +117,37 @@ export default function AgentHierarchyLog() {
         </p>
         <AgentHierarchy />
         <p>
-          Take a record that won’t open because its ID is missing. Making the ID
-          optional would silence TypeScript. It wouldn’t let me open the record.
+          Imagine a form that suggests a quantity of six. I type zero. Saving
+          one row works, but saving several at once puts six back. Here’s how
+          I’d split the work inside the Lead’s session.
         </p>
         <ol className="list-decimal space-y-3 pl-6 marker:font-bold">
           <li>
-            <strong>Trace it.</strong> An <code>explorer</code> finds the
-            screens that need the ID. A <code>deep_explorer</code> follows it
-            from the database query to the API response.
+            <strong>Find the difference.</strong> An explorer using Terra
+            follows the value through both save buttons. The single-row handler
+            uses <code>quantity ?? suggested</code>. The bulk handler uses{' '}
+            <code>quantity || suggested</code>.
           </li>
           <li>
-            <strong>Fix it.</strong> If the query returns the ID but the
-            response drops it, a <code>quality_executor</code> fixes the mapping
-            and adds a regression test.
+            <strong>Fix the fallback.</strong> In JavaScript, <code>||</code>{' '}
+            treats zero as a reason to use the suggestion. The executor using
+            Sol changes the bulk handler to <code>??</code>, which uses the
+            suggestion only for <code>null</code> or <code>undefined</code>.
           </li>
           <li>
-            <strong>Check it.</strong> A read-only reviewer checks other API
-            callers and verifies that previously working records still open.
+            <strong>Check both cases.</strong> A read-only reviewer using Sol
+            checks that the tests cover an explicit zero and a missing value. A
+            test for a single row alone would have passed before the fix.
           </li>
         </ol>
+        <h3>What the browser check adds</h3>
         <p>
-          Inside a Lead session, I use Terra to explore and Sol to implement or
-          review. The Lead reports the revision, the checks, and what happened.
-          Architect reads the diff and tests the behavior independently. For a
-          web flow, that means opening the matching revision in BrowserOS neo
-          and starting where a user would. If the check requires a login, I use{' '}
-          <Link href="/log/2026/secretctl">Secretctl</Link>.
-        </p>
-        <h3>What an independent review catches</h3>
-        <p>
-          Say a form suggests a quantity of <code>6</code> and I enter{' '}
-          <code>0</code>. Saving one row with <code>quantity ?? suggested</code>{' '}
-          keeps my zero. Saving a batch with <code>quantity || suggested</code>{' '}
-          replaces it with six.
-        </p>
-        <p>
-          A test that uses zero only for single rows misses the bug. Architect
-          checks the same input in both paths and asks for evidence of what the
-          database actually stores.
+          The Lead reports which revision it tested and what passed. Architect
+          opens that revision in BrowserOS neo, using{' '}
+          <Link href="/log/2026/secretctl">Secretctl for sign-in</Link> if
+          needed. It saves zero both ways, reloads the page, and checks the
+          stored quantity. Seeing zero in the input before saving proves very
+          little.
         </p>
         <p>
           When the check fails, the same Lead gets the failing case. If the same

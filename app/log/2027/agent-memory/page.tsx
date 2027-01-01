@@ -20,8 +20,9 @@ export default function KnowledgeFlowLog() {
         Two said I hadn’t made up my mind. The third said I had.
       </p>
       <p>
-        All three described a real moment. Only one could tell the next agent
-        what to do.
+        All three were true when I wrote them. Now I keep two kinds of records:
+        lessons an agent can reuse and decisions I’ve confirmed. Only the second
+        kind tells the next agent which rule applies today.
       </p>
       <JumpLinks>
         <a href="#lessons">Lessons</a>
@@ -37,17 +38,15 @@ export default function KnowledgeFlowLog() {
           I can reuse.
         </p>
         <p>
-          I use Mnemopi as OMP’s local memory. Each project gets its own
-          database. OMP can retain a completed turn and recall relevant context
-          the next time I work in that project. I still check a recalled fix
-          against the code I have open.
+          Mnemopi stores past conversations in a separate database for each
+          project on each machine. When I reopen a project, OMP can recall a
+          previous fix. I still check it against the code I have open.
         </p>
         <p>
-          Auto-Learn is a separate step. In my setup, a turn with at least five
-          tool calls qualifies for a learning pass. OMP can continue
-          automatically for up to three extra model turns to decide what’s worth
-          saving. That costs tokens, and crossing the threshold doesn’t
-          guarantee a useful lesson.
+          Auto-Learn looks for a reusable lesson in that work. If the agent
+          calls tools at least five times while answering me, OMP can make up to
+          three more model requests to decide what to save. Those requests cost
+          tokens even if there’s no useful lesson.
         </p>
         <p>
           If a check fails, I edit the code, and the same check passes, OMP
@@ -75,26 +74,28 @@ export default function KnowledgeFlowLog() {
         </p>
       </section>
       <section>
-        {' '}
-        <h2 id="second-brain">How my Second Brain works</h2>
+        <h2 id="second-brain">Where I keep the decisions I’ve made</h2>
         <p>
-          Project memory helps an agent pick up where it left off. My Second
-          Brain answers a different question: why did I make that decision, and
-          does it still apply? I keep the answers in a folder of Markdown files
-          called <code>Knowledge</code> on my PC. I ask Archivist about past
-          decisions directly. Architect can also ask for a read-only lookup on a
-          specific project. It gets a short answer with a source, not my private
-          notes.
+          My Second Brain is a folder of Markdown notes called{' '}
+          <code>Knowledge</code> on my PC. For a quantity field, the testing
+          lesson might be “try zero in both save paths.” The decision is more
+          specific: “In this app, zero is a valid quantity. Don’t replace it
+          with the suggested value.”
+        </p>
+        <p>
+          Two agents maintain these notes. Architect coordinates the coding work
+          and records decisions I accept. Archivist checks past sessions for
+          anything we missed. I can ask Archivist directly, or Architect can
+          request a short answer with a source for one project.
         </p>
         <KnowledgeFlow />
         <h3>What goes into a project note</h3>
         <p>
-          When I accept a lasting change, the coordinator on my PC records the
-          decision, the reason, and the evidence in the relevant project note.
-          For a quantity field, I’d record why zero is valid, where the API
-          preserves it, and which test covers bulk edits. I don’t need a
-          transcript of every attempt. The Lead supplies evidence, and one
-          coordinator writes the note so two agents don’t overwrite each other.
+          The{' '}
+          <Link href="/log/2027/agent-review">agent that fixed the bug</Link>{' '}
+          supplies the evidence. Architect adds the reason for the rule, the
+          code that preserves zero, and the test that covers bulk edits. I don’t
+          need a transcript of every attempt.
         </p>
         <p>
           I start at <code>Knowledge/Index.md</code>. Each decision links back
@@ -104,21 +105,27 @@ export default function KnowledgeFlowLog() {
         </p>
         <h3>What Archivist checks</h3>
         <p>
-          <strong>Every day at 08:00 WIB</strong>, Archivist checks completed
-          days on both machines. It reads filtered excerpts of user and
-          assistant messages from Orca’s search index and lessons saved through{' '}
-          <code>learn</code>. It skips raw tool output and ordinary
+          One scheduled review finished while older days were still waiting. I
+          now check which dates it covered. Archivist starts with yesterday on
+          the PC, then goes back to unfinished dates. After a rescan I could
+          account for December 24 through 30.
+        </p>
+        <p>
+          <strong>Daily at 08:00 Jakarta time</strong>, Archivist checks
+          completed days on both machines. It reads filtered excerpts of user
+          and assistant messages from Orca’s search index and lessons saved
+          through <code>learn</code>. It skips raw tool output and ordinary
           auto-retained memories. Archivist advances each source’s review
           checkpoint only after saving the review. If my laptop is offline, its
           checkpoint stays put even if the PC review finished.
         </p>
         <p>
-          <strong>On Mondays at 09:00 WIB</strong>, Archivist reviews the
-          previous week. It merges duplicate reports, checks conflicting claims
-          against their sources, and looks for recurring mistakes. The same
-          session on two machines counts once. A monthly audit flags duplicates
-          and older material for review. It never deletes a memory just because
-          it’s old.
+          <strong>On Mondays at 09:00 Jakarta time</strong>, Archivist reviews
+          the previous week. It merges duplicate reports, checks conflicting
+          claims against their sources, and looks for recurring mistakes. The
+          same session on two machines counts once. A monthly audit flags
+          duplicates and older material for review. It never deletes a memory
+          just because it’s old.
         </p>
         <h3>How the notes reach my laptop</h3>
         <p>
@@ -133,12 +140,6 @@ export default function KnowledgeFlowLog() {
           keep separate Mnemopi databases. I leave secrets out of both layers
           because a local note or recalled lesson can still become part of a
           prompt sent to a cloud model.
-        </p>
-        <p>
-          I learned to check the dates covered by a review. One scheduled run
-          finished while older days were still waiting. Archivist now starts
-          with yesterday on the PC and then goes back to the unfinished dates.
-          After a rescan I could account for December 24 through 30.
         </p>
         <p>
           The laptop gets the notes. It doesn’t inherit my PC’s global coding

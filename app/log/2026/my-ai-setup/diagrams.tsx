@@ -99,7 +99,7 @@ export function Infrastructure() {
       id="infrastructure"
       title="How I reach Orca on my home server"
       description="My Windows PC is the home server. It runs Orca and KatsuBot. My phone and laptop connect to Orca over Tailscale. Discord connects through KatsuBot. My coding agents use Docker, BrowserOS neo, NexusWindows, local Qwen4 through Strata, and cloud models. Encrypted backups go to GitHub Releases."
-      caption="Everything inside the dotted line runs on my Windows PC. I can still check on jobs through Discord if I can’t reach the server over Tailscale."
+      caption="The dotted box is my Windows PC. Orca lets me work on it remotely. KatsuBot sends status updates to Discord even when my phone is off Tailscale."
       height={448}
     >
       <g className={wire} strokeWidth="1.6" strokeLinejoin="round">
@@ -218,7 +218,7 @@ export function AgentHierarchy() {
       id="agent-hierarchy"
       title="Who delegates and who reviews"
       description="Architect assigns a Lead Engineer, who can use an explorer, executor, and reviewer. The Lead fixes and tests the change. Architect independently verifies it. I approve commits and pushes. Archivist can supply evidence, Sentinel reports security issues, and Treasurer works separately."
-      caption="Blue arrows trace a coding request and its return for review. The dotted line is a read-only lookup, not an approval step."
+      caption="Follow the arrows from me to Architect to the Lead. The dashed arrow brings the fix back for review. The dotted line lets Architect ask Archivist about past decisions."
       height={377}
     >
       <g className={wire} strokeWidth="1.5">
@@ -353,61 +353,57 @@ export function RetrievalFlow() {
   return (
     <Diagram
       id="retrieval-flow"
-      title="How my coding agents look up past decisions"
-      description="Orca bot chats and standalone OMP can trigger a local history search. A bot searches its permitted sources. Standalone OMP looks up past decisions in Knowledge. Manual searches on the PC can also target a worktree."
-      caption="The PC selects one index per lookup. A history question inside a checkout can still point to a decision in Knowledge."
-      height={370}
+      title="How my laptop finds a decision stored on my PC"
+      description="The laptop sends a question over Tailscale to a bridge on the PC. The bridge limits searches to Knowledge. The PC returns file names and line numbers. I open the cited lines in the laptop’s copy of the notes."
+      caption="The laptop sends a question and gets a citation back. The notes arrive separately when I sync them. The search index stays on the PC."
+      height={380}
     >
-      <g className={route} strokeWidth="1.8">
-        <path d="M104 60V84H316V60 M210 84V112 M205 105l5 6 5-6" />
-        <path d="M202 168V210 M197 203l5 6 5-6 M218 210V168 M213 175l5-6 5 6" />
-      </g>
       <g className={wire} strokeWidth="1.5">
-        <path d="M210 266V292H104V310 M210 292H316V310" />
+        <rect x="3" y="181" width="414" height="196" strokeDasharray="4 4" />
+        <path d="M200 270V304 M195 297l5 6 5-6 M220 304V270 M215 277l5-6 5 6" />
       </g>
-      <Node
-        x={104}
-        y={32}
-        width={196}
-        label="Orca bot chat"
-        detail="Auto or manual"
-      />
+      <g className={route} strokeWidth="1.8">
+        <path d="M104 84V192H167V213 M162 206l5 6 5-6" />
+        <path d="M253 213V192H316V84 M311 91l5-6 5 6" />
+      </g>
+      <text x="210" y="18" fontWeight="bold">
+        Laptop
+      </text>
+      <Node x={104} y={55} width={196} label="OMP" detail="Ask a question" />
       <Node
         x={316}
-        y={32}
+        y={55}
         width={196}
-        label="Standalone OMP"
-        detail="Auto or manual"
+        label="Local notes"
+        detail="Open the citation"
       />
+      <text x="53" y="125">
+        Query
+      </text>
+      <text x="210" y="125" fontWeight="bold">
+        Tailscale
+      </text>
+      <text x="368" y="125">
+        Citation
+      </text>
+      <text x="210" y="171" fontWeight="bold">
+        Windows PC
+      </text>
       <Node
         x={210}
-        y={140}
-        width={284}
-        label="Lookup extension"
-        detail="local_search"
+        y={242}
+        width={300}
+        label="Search bridge"
+        detail="Paired laptop only"
         primary
       />
       <Node
         x={210}
-        y={238}
-        width={284}
+        y={334}
+        width={300}
         label="Local search service"
-        detail="BM25 + BGE-M3 → mMARCO"
+        detail="Knowledge notes only"
         primary
-      />
-      <Node
-        x={104}
-        y={338}
-        width={196}
-        label="Bot or Knowledge"
-        detail="Scoped notes"
-      />
-      <Node
-        x={316}
-        y={338}
-        width={196}
-        label="Worktree index"
-        detail="Manual on PC"
       />
     </Diagram>
   )
