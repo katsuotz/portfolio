@@ -38,26 +38,33 @@ export default function KnowledgeFlowLog() {
           I can reuse.
         </p>
         <p>
-          Mnemopi stores past conversations in a separate database for each
-          project on each machine. When I reopen a project, OMP can recall a
-          previous fix. I still check it against the code I have open.
+          Mnemopi keeps a separate database of lessons for each project on each
+          machine. When I reopen a project, OMP can recall a previous fix. I
+          still check it against the code I have open.
+        </p>
+        <h3>Why I turned off background capture on my PC</h3>
+        <p>
+          After five tool calls, OMP used to make up to three more model
+          requests to decide what to save. That background task could write a
+          lesson, but it couldn’t use <code>recall</code> to see whether the
+          project already had one.
         </p>
         <p>
-          Auto-Learn looks for a reusable lesson in that work. If the agent
-          calls tools at least five times while answering me, OMP can make up to
-          three more model requests to decide what to save. Those requests cost
-          tokens even if there’s no useful lesson.
+          I kept Auto-Learn on. Now the agent checks memory while it’s still
+          working on my request. My extension checks for a source and blocks
+          matching text in the results. It can still miss two sentences that say
+          the same thing in different words.
         </p>
         <p>
-          If a check fails, I edit the code, and the same check passes, OMP
-          flags a possible lesson. I still need to explain the cause and show
-          that the fix worked. A flaky test can pass on a retry.
+          For a bug fix, the extension looks for a failed check, an edit, and a
+          pass on the same check. The agent still has to explain why the edit
+          fixed the bug. A flaky test can pass on a retry.
         </p>
         <p>
-          I use <code>learn</code> to save a specific finding. For a repeatable
-          procedure, I can turn it into a skill. For example, a BrowserOS neo
-          check could verify the account and page, capture the result, and close
-          only the tabs it opened.
+          I also removed two skills that gave agents more leeway with
+          credentials than I intended. One even told an agent to put a password
+          in a shared instruction file. On my PC, agents now need a direct
+          request from me to create or update a skill.
         </p>
         <h3>What a memory audit can fix</h3>
         <p>
@@ -67,10 +74,20 @@ export default function KnowledgeFlowLog() {
           old version has a useful detail, that detail moves to the one I keep.
         </p>
         <p>
-          I tried it on five synthetic lessons. Three survived, and the retired
-          versions stopped appearing as lessons. The original chat turns were
-          still there, so an old claim could still surface in recall. That’s why
-          I don’t use the most frequently repeated memory as the final word.
+          I ran it on this portfolio’s project memory on my PC. One lesson said
+          the arrow on my homepage pointed to my projects. The arrow now takes
+          you to About. Another lesson still described a blinking animation bug
+          I’d already fixed.
+        </p>
+        <p>
+          I went from 20 active lessons to 9. The next scan found no groups of
+          similar lessons. That’s a different count from the 256 on my laptop:
+          this audit covered one project on one machine.
+        </p>
+        <p>
+          Editing a lesson can leave an old fact that Mnemopi extracted from it.
+          When a rule changes, I save the replacement, retire the old source,
+          then search for the old claim again to see what comes back.
         </p>
       </section>
       <section>
@@ -158,8 +175,9 @@ export default function KnowledgeFlowLog() {
         </p>{' '}
         <p>
           My encrypted backups include the profiles, instructions, and schedules
-          for my four Orca bots, my settings and skills for both Pi and OMP, my
-          memory databases, and my shared notes.
+          for my Orca bots, my settings and skills for both Pi and OMP, my
+          memory databases, and my shared notes. An older snapshot can bring
+          back a skill I removed, so I check the skills before loading them.
         </p>
         <p>
           While I’m signed in, Windows Task Scheduler checks for changes hourly

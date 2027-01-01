@@ -243,7 +243,7 @@ export function KnowledgeFlow() {
         y={126}
         width={196}
         label="Auto-Learn"
-        detail="5+ tool calls"
+        detail="Recall first on PC"
       />
       <Node
         x={104}

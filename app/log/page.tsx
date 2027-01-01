@@ -8,6 +8,11 @@ const archive = [
     entries: [
       {
         date: '01/01',
+        url: '/log/2027/jev',
+        title: 'Jev and the limits of delegated decisions',
+      },
+      {
+        date: '01/01',
         url: '/log/2027/agent-memory',
         title: 'Six days with OMP: 256 lessons and a lot of duplicates',
       },
