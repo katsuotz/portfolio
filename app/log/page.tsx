@@ -4,6 +4,16 @@ import styles from './log.module.css'
 
 const archive = [
   {
+    year: '2027',
+    entries: [
+      {
+        date: '01/01',
+        url: '/log/2027/fast-context',
+        title: 'How I Made Code Search Faster in Oh My Pi Without a GPU',
+      },
+    ],
+  },
+  {
     year: '2026',
     entries: [
       {

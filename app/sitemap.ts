@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/showcase',
     '/photography',
     '/log',
+    '/log/2027/fast-context',
     '/log/2026/secretctl',
     orcaArticle.url,
     '/log/2026/qwen4-strata',
