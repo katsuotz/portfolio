@@ -98,7 +98,7 @@ export function Infrastructure() {
     <Diagram
       id="infrastructure"
       title="What runs on my laptop and what stays on my PC"
-      description="My laptop runs OMP and keeps a copy of my Second Brain. Both my laptop and phone reach Orca on the PC over Tailscale. Discord connects through KatsuBot. On the PC, Fast Context searches project code and Local RAG searches my Second Brain. Agents use Secretctl, BrowserOS neo, Docker, NexusWindows, Qwen4 through Strata and cloud models. The Jev Router checks decisions locally before optionally consulting the Jev API. Encrypted backups go to GitHub Releases."
+      description="My laptop runs OMP and keeps a copy of my Second Brain. Both my laptop and phone reach Orca on the PC over Tailscale. Discord connects through KatsuBot. On the PC, Fast Context uses LateOn-Code for semantic code search. Local RAG searches my Second Brain. Agents use Secretctl, BrowserOS neo, Docker, NexusWindows, Qwen4 through Strata and cloud models. The Jev Router checks decisions locally before optionally consulting the Jev API. Encrypted backups go to GitHub Releases."
       caption="The dotted box is my PC. The dashed blue arrow is optional: the Jev Router can settle a choice locally without contacting the Jev API."
       height={600}
     >
@@ -107,7 +107,7 @@ export function Infrastructure() {
         <path d="M59 25h4 M170 24V6h32v18 M165 24h42l-4 4h-34z" />
         <path d="M333 59V170 M198 188H222 M198 255H222" />
         <path d="M115 283V297H210V441 M198 337H222 M198 405H222" />
-        <path d="M77 459V441H312V459 M177 441V449" />
+        <path d="M72 459V441H316V459 M179 441V449" />
         <rect x="2" y="143" width="416" height="376" strokeDasharray="3 4" />
         <path d="M215 519V540 M210 533l5 6 5-6" />
       </g>
@@ -177,7 +177,7 @@ export function Infrastructure() {
         y={337}
         width={166}
         label="Fast Context"
-        detail="Project code"
+        detail="LateOn-Code"
       />
       <Node
         x={305}
@@ -194,9 +194,9 @@ export function Infrastructure() {
         label="BrowserOS neo"
         detail="Browser tests"
       />
-      <Node x={77} y={477} width={90} label="Docker" />
-      <Node x={177} y={477} width={90} label="Strata" detail="Qwen4" />
-      <Node x={312} y={477} width={152} label="NexusWindows" />
+      <Node x={72} y={477} width={80} label="Docker" />
+      <Node x={179} y={477} width={114} label="Local LLM" detail="Qwen4" />
+      <Node x={316} y={477} width={144} label="NexusWindows" />
       <Node x={62} y={568} width={120} label="Cloud LLMs" detail="Coding" />
       <Node
         x={215}
