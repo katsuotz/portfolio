@@ -295,6 +295,49 @@ export function KnowledgeFlow() {
   )
 }
 
+export function JevTopology() {
+  return (
+    <Diagram
+      id="jev-topology"
+      title="Where Jev fits in an OMP task"
+      description="The Architect consults jev_lead for a model and effort before assigning a task to a coding agent. The agent can use jev_rerank to rank passages or jev_decide to compare options. The three runs below led to verification, further inspection, or a pause for approval."
+      caption="The Architect assigns the work. Jev recommends a model, ranks evidence or compares options. Approval stays with me."
+      height={362}
+    >
+      <g className={wire} strokeWidth="1.6">
+        <path d="M178 40H240 M90 58V128 M178 146H240 M90 164V236" />
+        <path d="M233 35l6 5-6 5 M85 121l5 6 5-6 M233 141l6 5-6 5 M85 229l5 6 5-6" />
+      </g>
+      <Node x={90} y={40} width={176} label="Architect" />
+      <Node
+        x={329}
+        y={40}
+        width={178}
+        label="jev_lead"
+        detail="Model + effort"
+        primary
+      />
+      <Node x={90} y={146} width={176} label="Coding agent" />
+      <Node
+        x={329}
+        y={146}
+        width={178}
+        label="jev_rerank"
+        detail="Rank passages"
+        primary
+      />
+      <Node x={210} y={254} width={416} label="jev_decide" primary />
+      <g className={route} strokeWidth="1.6">
+        <path d="M210 272V310 M68 310V288H352V310" />
+        <path d="M63 303l5 6 5-6 M205 303l5 6 5-6 M347 303l5 6 5-6" />
+      </g>
+      <Node x={68} y={328} width={132} label="Choose A" />
+      <Node x={210} y={328} width={132} label="Inspect" />
+      <Node x={352} y={328} width={132} label="Hold" />
+    </Diagram>
+  )
+}
+
 export function RetrievalFlow() {
   return (
     <Diagram

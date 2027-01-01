@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { JevTopology } from '@/app/log/2026/my-ai-setup/diagrams'
 import { JumpLinks } from '@/app/log/entry'
 import { SetupEntry, setupMetadata } from '../setup-entry'
 
@@ -29,6 +30,7 @@ export default function JevLog() {
         <a href="#evidence">Evidence</a>
         <a href="#routing">Model selection</a>
       </JumpLinks>
+      <JevTopology />
       <section>
         <h2 id="comparison">Two options, three different answers</h2>
         <p>
