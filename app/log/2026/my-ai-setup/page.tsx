@@ -43,11 +43,16 @@ export default function MyAISetup() {
               private network I set up with{' '}
               <a href="https://tailscale.com/">Tailscale</a>.
             </p>
+            <p>
+              I can also run Oh My Pi (OMP) on the laptop itself. It has its own
+              project memory and a copy of my Second Brain. Before I close the
+              lid, I check which machine is running the build.
+            </p>
             <Infrastructure />
             <p>
-              Pi and Oh My Pi (OMP) are the programs that give a model tools to
-              read files, edit code, and run checks. I use cloud models for much
-              of the coding. On the PC itself, I run{' '}
+              Pi and OMP give the model tools to read files, edit code, and run
+              checks. I use cloud models for much of the coding. On the PC, I
+              run{' '}
               <Link href="/log/2026/qwen4-strata">
                 Qwen4 on a 16 GB GPU with Strata
               </Link>

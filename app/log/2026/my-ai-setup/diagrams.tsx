@@ -97,20 +97,22 @@ export function Infrastructure() {
   return (
     <Diagram
       id="infrastructure"
-      title="How I reach Orca on my home server"
-      description="My Windows PC is the home server. It runs Orca and KatsuBot. My phone and laptop connect to Orca over Tailscale. Discord connects through KatsuBot. My coding agents use Docker, BrowserOS neo, NexusWindows, local Qwen4 through Strata, and cloud models. Encrypted backups go to GitHub Releases."
-      caption="The dotted box is my Windows PC. Orca lets me work on it remotely. KatsuBot sends status updates to Discord even when my phone is off Tailscale."
-      height={448}
+      title="What runs on my laptop and what stays on my PC"
+      description="My laptop runs OMP and keeps a copy of my Second Brain. Both my laptop and phone reach Orca on the PC over Tailscale. Discord connects through KatsuBot. The PC hosts the original notes, Local RAG, Secretctl, BrowserOS neo, Docker, NexusWindows and Qwen4 through Strata. Agents also use cloud models. Encrypted backups go to GitHub Releases."
+      caption="I can read my notes on the laptop offline. To search the index or sign in through Secretctl, I need a connection to the PC inside the dotted line."
+      height={580}
     >
       <g className={wire} strokeWidth="1.6" strokeLinejoin="round">
         <rect x="53" y="3" width="16" height="26" rx="3" />
         <path d="M59 25h4 M170 24V6h32v18 M165 24h42l-4 4h-34z" />
-        <path d="M333 59V153 M208 171H263 M208 247H263 M125 265V291H78V315 M125 291H342V315 M198 291V315 M303 373V409" />
-        <rect x="2" y="123" width="416" height="250" strokeDasharray="3 4" />
+        <path d="M333 59V170 M205 188H238 M205 255H238" />
+        <path d="M122 273V299H222V463 M205 337H238 M205 405H238 M205 463H238" />
+        <rect x="2" y="143" width="416" height="357" strokeDasharray="3 4" />
+        <path d="M310 500V520 M305 513l5 6 5-6" />
       </g>
       <g className={route} strokeWidth="1.8">
-        <path d="M61 59V74H186V59 M125 74V153 M125 189V229 M42 247H19V390H103V409" />
-        <path d="M120 146l5 6 5-6 M120 222l5 6 5-6 M98 402l5 6 5-6" />
+        <path d="M61 59V94H186V81 M122 94V170 M122 206V237 M39 255H19V517H103V530" />
+        <path d="M117 163l5 6 5-6 M117 230l5 6 5-6 M98 523l5 6 5-6" />
       </g>
       <image href="/discord.svg" x="316.75" y="4" width="32.5" height="24" />
       <g fontWeight="bold">
@@ -120,12 +122,21 @@ export function Infrastructure() {
         <text x="186" y="50">
           Laptop
         </text>
+        <text
+          x="186"
+          y="72"
+          fontWeight="normal"
+          fontSize="0.9em"
+          className="fill-slate-600 dark:fill-slate-300"
+        >
+          OMP + note mirror
+        </text>
         <text x="333" y="50">
           Discord
         </text>
         <text
-          x="139"
-          y="103"
+          x="136"
+          y="121"
           textAnchor="start"
           className="fill-blue-700 dark:fill-blue-300"
         >
@@ -133,24 +144,51 @@ export function Infrastructure() {
         </text>
       </g>
       <rect
-        x="212"
-        y="119"
+        x="205"
+        y="135"
         width="114"
-        height="9"
+        height="16"
         className="fill-background"
       />
-      <text x="269" y="129" fontSize="0.9em">
-        Home server
+      <text x="262" y="148" fontSize="0.9em">
+        Windows PC
       </text>
-      <Node x={125} y={171} width={166} label="Orca" primary />
-      <Node x={333} y={171} width={140} label="KatsuBot" />
-      <Node x={125} y={247} width={166} label="Coding agents" primary />
-      <Node x={333} y={247} width={140} label="Strata" detail="Qwen4" />
-      <Node x={78} y={333} width={100} label="Docker" />
-      <Node x={198} y={333} width={112} label="BrowserOS" />
-      <Node x={342} y={333} width={148} label="NexusWindows" />
-      <Node x={103} y={427} width={174} label="Cloud models" />
-      <Node x={303} y={427} width={194} label="GitHub Releases" />
+      <Node x={122} y={188} width={166} label="Orca" primary />
+      <Node x={321} y={188} width={166} label="KatsuBot" />
+      <Node x={122} y={255} width={166} label="Coding agents" primary />
+      <Node x={321} y={255} width={166} label="Strata" detail="Qwen4" />
+      <Node
+        x={122}
+        y={337}
+        width={166}
+        label="Second Brain"
+        detail="Original notes"
+      />
+      <Node
+        x={321}
+        y={337}
+        width={166}
+        label="Local RAG"
+        detail="Search index"
+      />
+      <Node x={122} y={405} width={166} label="Secretctl" detail="Vault" />
+      <Node
+        x={321}
+        y={405}
+        width={166}
+        label="BrowserOS neo"
+        detail="Browser tests"
+      />
+      <Node x={122} y={463} width={166} label="Docker" />
+      <Node x={321} y={463} width={166} label="NexusWindows" />
+      <Node x={103} y={548} width={174} label="Cloud models" />
+      <Node
+        x={310}
+        y={548}
+        width={202}
+        label="GitHub Releases"
+        detail="Encrypted backup"
+      />
     </Diagram>
   )
 }
