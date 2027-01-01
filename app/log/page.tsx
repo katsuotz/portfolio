@@ -9,22 +9,22 @@ const archive = [
       {
         date: '01/01',
         url: '/log/2027/agent-review',
-        title: 'How I Pick a Coding Agent and Check Its Work',
+        title: 'Switching between Sol and Astra for coding tickets',
       },
       {
         date: '01/01',
         url: '/log/2027/agent-memory',
-        title: 'Why I Keep Agent Memory Separate from My Second Brain',
+        title: 'Six days with OMP: 256 lessons and a lot of duplicates',
       },
       {
         date: '01/01',
         url: '/log/2027/local-rag',
-        title: 'How My Coding Agents Find the Reason Behind a Decision',
+        title: 'Local RAG: 100 questions for my project notes',
       },
       {
         date: '01/01',
         url: '/log/2027/fast-context',
-        title: 'How I Made Code Search Faster in Oh My Pi Without a GPU',
+        title: 'Fast Context: 7,410 files, CPU only',
       },
     ],
   },
@@ -34,19 +34,18 @@ const archive = [
       {
         date: '12/31',
         url: '/log/2026/secretctl',
-        title: 'How I Let Coding Agents Use My Passwords Without Showing Them',
+        title: 'Moving agent logins to Secretctl',
       },
       { ...orcaArticle, date: '12/25' },
       {
         date: '12/23',
         url: '/log/2026/qwen4-strata',
-        title:
-          'How I Got Qwen4 Uncensored Running on Windows with Strata and a 16 GB GPU',
+        title: 'Qwen4 in Strata on an RTX 4080 SUPER',
       },
       {
         date: '12/23',
         url: '/log/2026/windows-home-server',
-        title: 'How I Set Up a Windows Home Server for Photos and Files',
+        title: 'Immich and file sharing on my Windows PC',
       },
     ],
   },

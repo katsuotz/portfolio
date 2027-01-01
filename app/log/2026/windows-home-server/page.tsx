@@ -7,7 +7,7 @@ import ArticleStructuredData from '@/components/seo/article-structured-data'
 import { editorialType } from '@/lib/editorial-typography'
 import { cn } from '@/lib/utils'
 
-const headline = 'How I Set Up a Windows Home Server for Photos and Files'
+const headline = 'Immich and file sharing on my Windows PC'
 const description =
   'I used Immich and Windows file sharing on my everyday PC. Here’s how I split storage between two drives, kept the containers within 4 GiB, and tested the setup.'
 const path = '/log/2026/windows-home-server'

@@ -1,5 +1,4 @@
 export const orcaArticle = {
-  title:
-    'Inside My Personal AI Setup: Local Models, Coding Agents, and a Second Brain',
+  title: 'My AI setup at home',
   url: '/log/2026/my-ai-setup',
 }

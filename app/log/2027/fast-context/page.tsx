@@ -3,7 +3,7 @@ import { EntryFooter, EntryHeader, JumpLinks } from '@/app/log/entry'
 import ArticleStructuredData from '@/components/seo/article-structured-data'
 import { orcaArticle } from '../../2026/orca'
 
-const headline = 'How I Made Code Search Faster in Oh My Pi Without a GPU'
+const headline = 'Fast Context: 7,410 files, CPU only'
 const description =
   'I built a local search tool for Oh My Pi and tested it on 7,410 indexed files. The biggest win was knowing when to skip work.'
 const url = '/log/2027/fast-context'

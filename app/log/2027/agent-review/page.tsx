@@ -4,7 +4,7 @@ import { AgentHierarchy } from '@/app/log/2026/my-ai-setup/diagrams'
 import { SetupEntry, setupMetadata } from '../setup-entry'
 
 const entry = {
-  title: 'How I Pick a Coding Agent and Check Its Work',
+  title: 'Switching between Sol and Astra for coding tickets',
   description:
     'A ticket about a date label taught me to look at the code before choosing a model. Here’s how my Lead Engineer and Architect test a fix independently.',
   url: '/log/2027/agent-review',

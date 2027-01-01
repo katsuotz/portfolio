@@ -4,7 +4,7 @@ import ArticleStructuredData from '@/components/seo/article-structured-data'
 import { SecretctlTopology } from '../my-ai-setup/diagrams'
 import { orcaArticle } from '../orca'
 
-const headline = 'How I Let Coding Agents Use My Passwords Without Showing Them'
+const headline = 'Moving agent logins to Secretctl'
 const description =
   'My coding agents can save a password, check it, and sign in to a test app with it through Secretctl. Here’s what they get back, how my laptop shares the vault, and where the protection stops.'
 const url = '/log/2026/secretctl'

@@ -8,8 +8,7 @@ import { editorialType } from '@/lib/editorial-typography'
 import { cn } from '@/lib/utils'
 import styles from './benchmarks.module.css'
 
-const headline =
-  'How I Got Qwen4 Uncensored Running on Windows with Strata and a 16 GB GPU'
+const headline = 'Qwen4 in Strata on an RTX 4080 SUPER'
 const description =
   'I reused my Qwen4 35B A3B model from Atomic Chat, ran it in Strata on an RTX 4080 SUPER, and tested it with coding agents.'
 const path = '/log/2026/qwen4-strata'

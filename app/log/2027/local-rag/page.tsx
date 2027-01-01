@@ -4,7 +4,7 @@ import { RetrievalFlow } from '@/app/log/2026/my-ai-setup/diagrams'
 import { SetupEntry, setupMetadata } from '../setup-entry'
 
 const entry = {
-  title: 'How My Coding Agents Find the Reason Behind a Decision',
+  title: 'Local RAG: 100 questions for my project notes',
   description:
     'A local search service on my Windows PC finds citations in project notes. I tested what it should return when the notes have no answer.',
   url: '/log/2027/local-rag',

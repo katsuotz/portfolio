@@ -4,7 +4,7 @@ import { KnowledgeFlow } from '@/app/log/2026/my-ai-setup/diagrams'
 import { SetupEntry, setupMetadata } from '../setup-entry'
 
 const entry = {
-  title: 'Why I Keep Agent Memory Separate from My Second Brain',
+  title: 'Six days with OMP: 256 lessons and a lot of duplicates',
   description:
     'I found three active lessons about one decision. Here’s how I review OMP memory, keep a shared Markdown record, and check what reaches my laptop.',
   url: '/log/2027/agent-memory',

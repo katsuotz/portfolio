@@ -478,7 +478,7 @@ export default function TwoWeeksNewZealand() {
       <EntryFooter
         related={{
           url: '/log/2026/windows-home-server',
-          title: 'How I Set Up a Windows Home Server for Photos and Files',
+          title: 'Immich and file sharing on my Windows PC',
         }}
       />
     </>
