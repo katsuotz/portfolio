@@ -98,21 +98,23 @@ export function Infrastructure() {
     <Diagram
       id="infrastructure"
       title="What runs on my laptop and what stays on my PC"
-      description="My laptop runs OMP and keeps a copy of my Second Brain. Both my laptop and phone reach Orca on the PC over Tailscale. Discord connects through KatsuBot. The PC hosts the original notes, Local RAG, Secretctl, BrowserOS neo, Docker, NexusWindows and Qwen4 through Strata. Agents also use cloud models. Encrypted backups go to GitHub Releases."
-      caption="I can read my notes on the laptop offline. To search the index or sign in through Secretctl, I need a connection to the PC inside the dotted line."
-      height={580}
+      description="My laptop runs OMP and keeps a copy of my Second Brain. Both my laptop and phone reach Orca on the PC over Tailscale. Discord connects through KatsuBot. On the PC, Fast Context searches project code and Local RAG searches my Second Brain. Agents use Secretctl, BrowserOS neo, Docker, NexusWindows, Qwen4 through Strata and cloud models. The Jev Router checks decisions locally before optionally consulting the Jev API. Encrypted backups go to GitHub Releases."
+      caption="The dotted box is my PC. The dashed blue arrow is optional: the Jev Router can settle a choice locally without contacting the Jev API."
+      height={600}
     >
       <g className={wire} strokeWidth="1.6" strokeLinejoin="round">
         <rect x="53" y="3" width="16" height="26" rx="3" />
         <path d="M59 25h4 M170 24V6h32v18 M165 24h42l-4 4h-34z" />
-        <path d="M333 59V170 M205 188H238 M205 255H238" />
-        <path d="M122 273V299H222V463 M205 337H238 M205 405H238 M205 463H238" />
-        <rect x="2" y="143" width="416" height="357" strokeDasharray="3 4" />
-        <path d="M310 500V520 M305 513l5 6 5-6" />
+        <path d="M333 59V170 M198 188H222 M198 255H222" />
+        <path d="M115 283V297H210V441 M198 337H222 M198 405H222" />
+        <path d="M77 459V441H312V459 M177 441V449" />
+        <rect x="2" y="143" width="416" height="376" strokeDasharray="3 4" />
+        <path d="M215 519V540 M210 533l5 6 5-6" />
       </g>
       <g className={route} strokeWidth="1.8">
-        <path d="M61 59V94H186V81 M122 94V170 M122 206V237 M39 255H19V517H103V530" />
-        <path d="M117 163l5 6 5-6 M117 230l5 6 5-6 M98 523l5 6 5-6" />
+        <path d="M61 59V94H186V81 M115 94V170 M115 206V227 M32 255H16V529H62V540" />
+        <path d="M388 255H404V529H365V540" strokeDasharray="5 4" />
+        <path d="M110 163l5 6 5-6 M110 220l5 6 5-6 M57 533l5 6 5-6 M360 533l5 6 5-6" />
       </g>
       <image href="/discord.svg" x="316.75" y="4" width="32.5" height="24" />
       <g fontWeight="bold">
@@ -153,42 +155,57 @@ export function Infrastructure() {
       <text x="262" y="148" fontSize="0.9em">
         Windows PC
       </text>
-      <Node x={122} y={188} width={166} label="Orca" primary />
-      <Node x={321} y={188} width={166} label="KatsuBot" />
-      <Node x={122} y={255} width={166} label="Coding agents" primary />
-      <Node x={321} y={255} width={166} label="Strata" detail="Qwen4" />
+      <Node x={115} y={188} width={166} label="Orca" primary />
+      <Node x={305} y={188} width={166} label="KatsuBot" />
       <Node
-        x={122}
-        y={337}
+        x={115}
+        y={255}
         width={166}
-        label="Second Brain"
-        detail="Original notes"
+        label="Coding agents"
+        detail="Pi and OMP"
+        primary
       />
       <Node
-        x={321}
+        x={305}
+        y={255}
+        width={166}
+        label="Jev Router"
+        detail="Local rules"
+      />
+      <Node
+        x={115}
+        y={337}
+        width={166}
+        label="Fast Context"
+        detail="Project code"
+      />
+      <Node
+        x={305}
         y={337}
         width={166}
         label="Local RAG"
-        detail="Search index"
+        detail="Second Brain"
       />
-      <Node x={122} y={405} width={166} label="Secretctl" detail="Vault" />
+      <Node x={115} y={405} width={166} label="Secretctl" detail="Vault" />
       <Node
-        x={321}
+        x={305}
         y={405}
         width={166}
         label="BrowserOS neo"
         detail="Browser tests"
       />
-      <Node x={122} y={463} width={166} label="Docker" />
-      <Node x={321} y={463} width={166} label="NexusWindows" />
-      <Node x={103} y={548} width={174} label="Cloud models" />
+      <Node x={77} y={477} width={90} label="Docker" />
+      <Node x={177} y={477} width={90} label="Strata" detail="Qwen4" />
+      <Node x={312} y={477} width={152} label="NexusWindows" />
+      <Node x={62} y={568} width={120} label="Cloud LLMs" detail="Coding" />
       <Node
-        x={310}
-        y={548}
-        width={202}
+        x={215}
+        y={568}
+        width={174}
         label="GitHub Releases"
         detail="Encrypted backup"
       />
+      <Node x={365} y={568} width={106} label="Jev API" detail="Advice" />
     </Diagram>
   )
 }

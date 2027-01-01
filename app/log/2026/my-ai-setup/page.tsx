@@ -73,18 +73,21 @@ export default function MyAISetup() {
               when I save several rows together.
             </p>
             <p>
-              I send those steps to Architect. It picks a model for a new Lead
-              Engineer based on what we know about the bug. If two fixes pass
-              the same tests but make different trade-offs, the Lead can{' '}
-              <Link href="/log/2027/jev">ask Jev for a second opinion</Link>.
-            </p>
-            <p>
-              If I know the field name, a text search is a good start. If all I
-              know is that bulk edits lose a value,{' '}
+              I send those steps to Architect. It uses local rules to pick a
+              model for the Lead Engineer. If I know the field name, the Lead
+              can start with a text search. If all I know is that bulk edits
+              lose a value,{' '}
               <Link href="/log/2027/fast-context">
                 Fast Context searches by behavior
               </Link>{' '}
-              and returns a short list of files to read.
+              and ranks the files locally.
+            </p>
+            <p>
+              If two fixes pass the same tests but make different trade-offs,
+              the Lead can{' '}
+              <Link href="/log/2027/jev">ask Jev for a second opinion</Link>.
+              For that comparison, the router sends categories such as effort
+              and impact. The code and the bug report stay out of the request.
             </p>
             <p>
               The Lead fixes the bulk save and runs the tests. Architect then
