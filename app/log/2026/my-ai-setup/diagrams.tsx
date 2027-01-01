@@ -299,41 +299,51 @@ export function JevTopology() {
   return (
     <Diagram
       id="jev-topology"
-      title="Where Jev fits in an OMP task"
-      description="The Architect consults jev_lead for a model and effort before assigning a task to a coding agent. The agent can use jev_rerank to rank passages or jev_decide to compare options. The three runs below led to verification, further inspection, or a pause for approval."
-      caption="The Architect assigns the work. Jev recommends a model, ranks evidence or compares options. Approval stays with me."
-      height={362}
+      title="Which decisions reach the Jev provider?"
+      description="The Architect selects a Lead locally. The coding agent ranks passages locally and compares options with jev_decide. Clear choices, missing facts and approvals stay local. Only equally supported options with competing advantages can reach Jev."
+      caption="Only the blue branch can send a request. Jev sees categories, not the task, code or test results. Approval stays with me."
+      height={350}
     >
       <g className={wire} strokeWidth="1.6">
-        <path d="M178 40H240 M90 58V128 M178 146H240 M90 164V236" />
-        <path d="M233 35l6 5-6 5 M85 121l5 6 5-6 M233 141l6 5-6 5 M85 229l5 6 5-6" />
+        <path d="M178 32H240 M90 50V100 M178 118H240 M90 136V182" />
+        <path d="M233 27l6 5-6 5 M85 93l5 6 5-6 M233 113l6 5-6 5 M85 175l5 6 5-6" />
+        <path d="M210 218V246H100V280 M95 273l5 6 5-6" />
       </g>
-      <Node x={90} y={40} width={176} label="Architect" />
+      <Node x={90} y={32} width={176} label="Architect" />
       <Node
         x={329}
-        y={40}
+        y={32}
         width={178}
         label="jev_lead"
-        detail="Model + effort"
-        primary
+        detail="Local dispatch"
       />
-      <Node x={90} y={146} width={176} label="Coding agent" />
+      <Node x={90} y={118} width={176} label="Coding agent" />
       <Node
         x={329}
-        y={146}
+        y={118}
         width={178}
         label="jev_rerank"
-        detail="Rank passages"
+        detail="Local ranking"
+      />
+      <Node x={210} y={200} width={416} label="jev_decide" />
+      <g className={route} strokeWidth="1.6">
+        <path d="M210 246H320V280 M315 273l5 6 5-6" />
+      </g>
+      <Node
+        x={100}
+        y={308}
+        width={196}
+        label="Local rules"
+        detail="Pick, inspect, hold"
+      />
+      <Node
+        x={320}
+        y={308}
+        width={196}
+        label="Jev provider"
+        detail="Trade-offs only"
         primary
       />
-      <Node x={210} y={254} width={416} label="jev_decide" primary />
-      <g className={route} strokeWidth="1.6">
-        <path d="M210 272V310 M68 310V288H352V310" />
-        <path d="M63 303l5 6 5-6 M205 303l5 6 5-6 M347 303l5 6 5-6" />
-      </g>
-      <Node x={68} y={328} width={132} label="Choose A" />
-      <Node x={210} y={328} width={132} label="Inspect" />
-      <Node x={352} y={328} width={132} label="Hold" />
     </Diagram>
   )
 }
